@@ -1,5 +1,5 @@
 import { useAppSelector } from "@hooks/hooks";
-import { useCallback, useState } from "react";
+import { useCallback, type Dispatch, type SetStateAction } from "react";
 import { useGetMessagesQuery } from "@api/slices/Chat/chatSlice";
 import type { Conversation } from "@utils/types";
 import useHandleUnreadMessages from "./hook/useHandleUnreadMessages";
@@ -16,18 +16,24 @@ const skeletonItems = Array.from({ length: 20 }, () => ({
   width: Math.random() * 150 + 40,
 }));
 
-interface MessagesPage {
+export interface MessagesPage {
   cursor?: string;
   direction?: "UP" | "DOWN";
   jumpToLatest?: boolean;
 }
 
-const Messages = ({ conversation }: { conversation: Conversation }) => {
+interface IMessages {
+  conversation: Conversation;
+  /** The last page requested in each conversation. */
+  pages: Record<string, MessagesPage>;
+  setPages: Dispatch<SetStateAction<Record<string, MessagesPage>>>;
+  /** Where the reader left each conversation. */
+  snapshots: Map<string, VListSnapshot>;
+}
+
+const Messages = ({ conversation, pages, setPages, snapshots }: IMessages) => {
   const user = useAppSelector((state) => state.auth.user);
-  const [queryParams, setQueryParams] = useState<Record<string, MessagesPage>>(
-    {},
-  );
-  const currentQueryParams = queryParams[conversation.id] || {};
+  const currentPage = pages[conversation.id] || {};
   // currentData, not data: data still holds the previous chat while a new one loads.
   const {
     currentData: data,
@@ -36,13 +42,12 @@ const Messages = ({ conversation }: { conversation: Conversation }) => {
     refetch,
   } = useGetMessagesQuery({
     conversationId: conversation.id,
-    ...currentQueryParams,
+    ...currentPage,
   });
 
   const loadMessages = (page: MessagesPage) =>
-    setQueryParams((prev) => ({ ...prev, [conversation.id]: page }));
+    setPages((prev) => ({ ...prev, [conversation.id]: page }));
 
-  const [snapshots] = useState(() => new Map<string, VListSnapshot>());
   const saveSnapshot = useCallback(
     (listId: string, snapshot: VListSnapshot) => {
       snapshots.set(listId, snapshot);
@@ -93,7 +98,7 @@ const Messages = ({ conversation }: { conversation: Conversation }) => {
           onJumpToLatest={() => {
             resetUnreadMessagesCount(conversation.id);
             // The same arguments would not start a request on their own.
-            if (currentQueryParams.jumpToLatest) refetch();
+            if (currentPage.jumpToLatest) refetch();
             else loadMessages({ jumpToLatest: true });
           }}
           renderItem={(item, itemsBuffer, virtualizer) => {
@@ -131,7 +136,7 @@ const Messages = ({ conversation }: { conversation: Conversation }) => {
           }}
         />
       )}
-      {(!data || (isFetching && !queryParams[conversation.id])) && (
+      {(!data || (isFetching && !pages[conversation.id])) && (
         <div className={styles.overlay}>
           {skeletonItems.map((item, index) => (
             <MessageSkeleton

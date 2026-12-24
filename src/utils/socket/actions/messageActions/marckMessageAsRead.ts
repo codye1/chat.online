@@ -1,7 +1,10 @@
 import {
+  getConversation,
   updateConversation,
   updateConversationsState,
 } from "@api/slices/helpers/ConversationsManage";
+import { getMessages } from "@api/slices/helpers/MessagesManage";
+import store from "@redux/store";
 import socket from "@utils/socket/socket";
 
 // i use @id @default(cuid()) so message ids are strings and sortable
@@ -32,12 +35,24 @@ const markMessageAsRead = (
   conversationId: string,
   lastReadMessageId: string,
 ) => {
+  const previousId = getConversation(conversationId)?.lastReadId;
+  if (previousId && lastReadMessageId <= previousId) return;
+
   emitMessageReadDebounced(conversationId, lastReadMessageId);
+
+  // Everything above is read too, even if it was scrolled past too fast to see.
+  const userId = store.getState().auth.user.id;
+  const readCount = (getMessages(conversationId) ?? []).filter(
+    ({ id, sender }) =>
+      sender.id !== userId &&
+      id <= lastReadMessageId &&
+      (!previousId || id > previousId),
+  ).length;
 
   updateConversationsState((draft) => {
     const convo = draft.byId[conversationId];
     if (convo) {
-      convo.unreadMessages = Math.max(0, convo.unreadMessages - 1);
+      convo.unreadMessages = Math.max(0, convo.unreadMessages - readCount);
     }
   });
 
@@ -45,7 +60,7 @@ const markMessageAsRead = (
     if (conversation) {
       conversation.unreadMessages = Math.max(
         0,
-        conversation.unreadMessages - 1,
+        conversation.unreadMessages - readCount,
       );
       conversation.lastReadId = lastReadMessageId;
     }

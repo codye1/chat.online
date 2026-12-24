@@ -321,7 +321,7 @@ const VList = ({
       <ScrollToBottom
         component={vlistRef.current}
         unreadCount={unseenItemsCount}
-        conversationId={listId}
+        hasMoreDown={hasMoreDown}
         onClick={scrollToBottom}
       />
     </>

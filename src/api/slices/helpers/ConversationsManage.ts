@@ -14,6 +14,15 @@ const getConversationsState = () => {
   return chatSlice.endpoints.getConversations.select(undefined)(state)?.data;
 };
 
+const getConversation = (conversationId: string) => {
+  const state = store.getState() as RootState;
+
+  return chatSlice.endpoints.getConversation.select({
+    recipientId: null,
+    conversationId,
+  })(state)?.data;
+};
+
 const updateConversationsState = (
   updateFn: (state: ConversationsState) => void,
 ) => {
@@ -243,6 +252,7 @@ export {
   addToFolder,
   removeFromFolder,
   updateConversation,
+  getConversation,
   getConversationsState,
   upsertConversation,
   deleteConversationFromState,
