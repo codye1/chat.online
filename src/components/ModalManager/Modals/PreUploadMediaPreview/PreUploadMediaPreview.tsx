@@ -82,7 +82,13 @@ const PreUploadMediaPreview = ({
 
   return (
     <Modal
-      title={isReplacing ? "Replace media" : "Send media"}
+      title={
+        isReplacing
+          ? "Replace media"
+          : messageToEdit
+            ? "Add media"
+            : "Send media"
+      }
       closeButton
       className={styles.panel}
       onClickOutside={() => {
