@@ -3,7 +3,10 @@ import styles from "./ConversationsList.module.css";
 import Input from "@components/Input/Input";
 import { useState } from "react";
 import AllConversations from "./components/AllConversations/AllConversations";
-import { useSearchQuery } from "@api/slices/Chat/chatSlice";
+import {
+  useConversationsQuery,
+  useSearchQuery,
+} from "@api/slices/Chat/chatSlice";
 import closeIcon from "@assets/close.svg";
 import SearchMenu from "./components/SearchMenu/SearchMenu";
 import ResizableSection from "@components/ResizableSection/ResizableSection";
@@ -23,7 +26,7 @@ const ConversationsList = () => {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 500);
   const [showDrawer, setShowDrawer] = useState(false);
-  const { data: searchResults } = useSearchQuery(
+  const { currentData: searchResults } = useSearchQuery(
     { query: debouncedSearch },
     {
       skip: debouncedSearch.trim().length === 0,
@@ -31,6 +34,15 @@ const ConversationsList = () => {
     },
   );
   const [view, setView] = useState<views>("CONVERSATIONS");
+  const { data: conversationsState } = useConversationsQuery();
+  const [selectedFolderId, setSelectedFolderId] = useState("ACTIVE");
+
+  // The open folder can be deleted; show all chats then.
+  const activeFolderId = conversationsState.folders.some(
+    (folder) => folder.id === selectedFolderId,
+  )
+    ? selectedFolderId
+    : "ACTIVE";
 
   const onCloseClick = () => {
     setView("CONVERSATIONS");
@@ -91,9 +103,22 @@ const ConversationsList = () => {
       {(() => {
         switch (view) {
           case "SEARCH":
-            return <SearchMenu searchResults={searchResults} />;
+            return (
+              <SearchMenu
+                searchResults={
+                  // Older results stay only while the query is being extended.
+                  search.startsWith(debouncedSearch) ? searchResults : undefined
+                }
+              />
+            );
           case "CONVERSATIONS":
-            return <AllConversations setView={setView} />;
+            return (
+              <AllConversations
+                setView={setView}
+                activeFolderId={activeFolderId}
+                setActiveFolderId={setSelectedFolderId}
+              />
+            );
           case "ARCHIVED":
             return <ArchivedConversations />;
           default:

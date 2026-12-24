@@ -37,7 +37,12 @@ const EditFolder = ({ folder }: IEditFolder) => {
 
         <Button
           onClick={async () => {
-            await renameFolder({ folderId: folder.id, newTitle: title });
+            const result = await renameFolder({
+              folderId: folder.id,
+              newTitle: title,
+            });
+            if (result.error) return;
+
             updateConversationsState((state) => {
               const folderToUpdate = state.folders.find(
                 (f) => f.id === folder.id,

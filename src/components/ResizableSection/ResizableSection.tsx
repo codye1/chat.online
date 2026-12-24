@@ -30,14 +30,13 @@ const ResizableSection = ({
   }, []);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
     const startX = e.clientX;
     const startWidth = width;
 
     const handleMouseMove = (e: MouseEvent) => {
       const newWidth = startWidth + (e.clientX - startX);
-      if (newWidth >= minWidth && newWidth <= maxWidth) {
-        setWidth(newWidth);
-      }
+      setWidth(Math.min(maxWidth, Math.max(minWidth, newWidth)));
     };
 
     const handleMouseUp = () => {

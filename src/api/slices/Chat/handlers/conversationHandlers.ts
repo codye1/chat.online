@@ -30,6 +30,7 @@ const onLastSeenAtUpdate = (data: onLastSeenAtUpdateData) => {
       conversation.otherParticipant.id === userId
     ) {
       conversation.lastSeenAt = lastSeenAt;
+      conversation.otherParticipant.lastSeenAt = lastSeenAt;
     }
   });
 };

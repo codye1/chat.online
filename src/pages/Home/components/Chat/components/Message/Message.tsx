@@ -146,7 +146,10 @@ const Message = ({
       {showContextMenu && message.status === "SENT" && (
         <ContextMenu
           isOpen={showContextMenu}
-          onClose={() => setShowContextMenu(false)}
+          onClose={() => {
+            setShowContextMenu(false);
+            setMediaForContextMenu(undefined);
+          }}
           position={mousePosition}
         >
           <MessageContextMenu

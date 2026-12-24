@@ -21,13 +21,16 @@ const ParticipantsPicker = ({
 }: IParticipantsPicker) => {
   const [searchValue, setSearchValue] = useState("");
   const debouncedSearchValue = useDebounce(searchValue, 500);
-  const { data: searchResults } = useSearchQuery(
+  const { data: searchResults, isFetching } = useSearchQuery(
     { query: debouncedSearchValue, type: "users" },
     {
       skip: debouncedSearchValue.trim().length === 0,
       refetchOnMountOrArgChange: true,
     },
   );
+  const isSearching = searchValue.trim().length > 0;
+  const isPending =
+    isSearching && (isFetching || searchValue !== debouncedSearchValue);
 
   return (
     <div className={styles.participantsPicker}>
@@ -56,7 +59,7 @@ const ParticipantsPicker = ({
         onChange={(e) => setSearchValue(e.target.value)}
       />
       <ul className={styles.searchResults}>
-        {searchResults?.global.length ? (
+        {isSearching && searchResults?.global.length ? (
           searchResults.global.map(
             (user) =>
               user.type === "user" && (
@@ -65,7 +68,7 @@ const ParticipantsPicker = ({
                   className={styles.searchResult}
                   onClick={() => {
                     if (
-                      !selectedUsers.find((u) => u.id === user.id) ||
+                      !selectedUsers.find((u) => u.id === user.id) &&
                       !usersInConversation?.find((u) => u.id === user.id)
                     ) {
                       onSelectedUsersChange([...selectedUsers, user]);
@@ -89,7 +92,7 @@ const ParticipantsPicker = ({
               ),
           )
         ) : (
-          <p>No results</p>
+          <p>{isPending ? "Searching…" : "No results"}</p>
         )}
       </ul>
     </div>

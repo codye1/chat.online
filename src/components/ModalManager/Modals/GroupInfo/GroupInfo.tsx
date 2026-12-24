@@ -190,8 +190,9 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
                               "Removing this participant will delete the conversation. Do you want to proceed?",
                             canGoBack: true,
                             onContinue: async () => {
-                              await handleRemoveParticipant(participant);
+                              // Close first: a failure opens its own dialog.
                               dispatch(closeModal());
+                              await handleRemoveParticipant(participant);
                             },
                           }),
                         );

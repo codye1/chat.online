@@ -1,9 +1,10 @@
 import { useAppSelector } from "@hooks/hooks";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useGetMessagesQuery } from "@api/slices/Chat/chatSlice";
 import type { Conversation } from "@utils/types";
 import useHandleUnreadMessages from "./hook/useHandleUnreadMessages";
-import VList from "../VList/VList";
+import Button from "@components/Button/Button";
+import VList, { type VListSnapshot } from "../VList/VList";
 import resetUnreadMessagesCount from "@utils/helpers/resetUnreadMessagesCount";
 import styles from "./Messages.module.css";
 import MessageSkeleton from "../Message/MessageSkeleton";
@@ -15,76 +16,85 @@ const skeletonItems = Array.from({ length: 20 }, () => ({
   width: Math.random() * 150 + 40,
 }));
 
+interface MessagesPage {
+  cursor?: string;
+  direction?: "UP" | "DOWN";
+  jumpToLatest?: boolean;
+}
+
 const Messages = ({ conversation }: { conversation: Conversation }) => {
   const user = useAppSelector((state) => state.auth.user);
-  const [queryParams, setQueryParams] = useState<
-    Record<
-      string,
-      {
-        cursor?: string;
-        direction?: "UP" | "DOWN";
-        jumpToLatest?: boolean;
-      }
-    >
-  >({});
+  const [queryParams, setQueryParams] = useState<Record<string, MessagesPage>>(
+    {},
+  );
   const currentQueryParams = queryParams[conversation.id] || {};
-  const { data, isFetching, isError, isLoading } = useGetMessagesQuery({
+  // currentData, not data: data still holds the previous chat while a new one loads.
+  const {
+    currentData: data,
+    isFetching,
+    isError,
+    refetch,
+  } = useGetMessagesQuery({
     conversationId: conversation.id,
     ...currentQueryParams,
   });
+
+  const loadMessages = (page: MessagesPage) =>
+    setQueryParams((prev) => ({ ...prev, [conversation.id]: page }));
+
+  const [snapshots] = useState(() => new Map<string, VListSnapshot>());
+  const saveSnapshot = useCallback(
+    (listId: string, snapshot: VListSnapshot) => {
+      snapshots.set(listId, snapshot);
+    },
+    [snapshots],
+  );
 
   const { trackUnreadMessageRef } = useHandleUnreadMessages({
     conversation,
   });
 
-  if (isError) {
-    return <div>Error loading messages.</div>;
+  if (isError && !data) {
+    return (
+      <div className={styles.error}>
+        <p>Error loading messages.</p>
+        <Button onClick={refetch}>Try again</Button>
+      </div>
+    );
   }
   return (
     <div className={styles.container}>
+      {isError && (
+        <div className={styles.pageError} role="alert">
+          <p>Some messages did not load.</p>
+          <Button onClick={refetch}>Try again</Button>
+        </div>
+      )}
       {data && (
         <VList
+          key={conversation.id}
           items={data.items}
-          itemsFetching={isFetching || isLoading}
+          itemsFetching={isFetching}
           listId={conversation.id}
-          hasMoreUp={!!data?.hasMoreUp}
-          hasMoreDown={!!data?.hasMoreDown}
+          snapshot={snapshots.get(conversation.id)}
+          onLeave={saveSnapshot}
+          hasMoreUp={data.hasMoreUp && !isError}
+          hasMoreDown={data.hasMoreDown && !isError}
           attachToBottom={!!data?.fromUser}
           anchor={data?.anchor}
           unseenItemsCount={conversation.unreadMessages}
           listStyles={styles.messages}
-          onTopReached={() => {
-            setQueryParams((prev) => ({
-              ...prev,
-              [conversation.id]: {
-                cursor: data?.items?.length ? data.items[0].id : undefined,
-                direction: "UP",
-              },
-            }));
-          }}
-          onBottomReached={() => {
-            if (!currentQueryParams.jumpToLatest) {
-              setQueryParams((prev) => ({
-                ...prev,
-                [conversation.id]: {
-                  cursor: data?.items?.length
-                    ? data.items[data.items.length - 1].id
-                    : undefined,
-                  direction: "DOWN",
-                },
-              }));
-            }
-          }}
+          onTopReached={() =>
+            loadMessages({ cursor: data.items[0]?.id, direction: "UP" })
+          }
+          onBottomReached={() =>
+            loadMessages({ cursor: data.items.at(-1)?.id, direction: "DOWN" })
+          }
           onJumpToLatest={() => {
             resetUnreadMessagesCount(conversation.id);
-            setQueryParams((prev) => ({
-              ...prev,
-              [conversation.id]: {
-                jumpToLatest: true,
-                cursor: undefined,
-                direction: undefined,
-              },
-            }));
+            // The same arguments would not start a request on their own.
+            if (currentQueryParams.jumpToLatest) refetch();
+            else loadMessages({ jumpToLatest: true });
           }}
           renderItem={(item, itemsBuffer, virtualizer) => {
             const message = itemsBuffer[item.index];
@@ -121,7 +131,7 @@ const Messages = ({ conversation }: { conversation: Conversation }) => {
           }}
         />
       )}
-      {(isLoading || (isFetching && !queryParams[conversation.id])) && (
+      {(!data || (isFetching && !queryParams[conversation.id])) && (
         <div className={styles.overlay}>
           {skeletonItems.map((item, index) => (
             <MessageSkeleton

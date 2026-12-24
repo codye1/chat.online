@@ -12,6 +12,7 @@ import {
   type UploadMediaResponse,
 } from "@api/slices/mediaSlice";
 import AvatarUploader from "@components/AvatarUploader/AvatarUploader";
+import ErrorsList from "@components/ErrorsList/ErrorsList";
 import clsx from "clsx";
 
 interface IAvatarWithUploader {
@@ -37,7 +38,8 @@ const AvatarWithUploader = ({
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
-  const [uploadImage, { isLoading: isUploading }] = useUploadImageMutation();
+  const [uploadImage, { isLoading: isUploading, isError, reset }] =
+    useUploadImageMutation();
   const onCropComplete = (_croppedArea: Area, croppedAreaPixels: Area) => {
     setCroppedAreaPixels(croppedAreaPixels);
   };
@@ -72,6 +74,9 @@ const AvatarWithUploader = ({
             [styles.fullSize]: fullSizeUploader && !defaultAvatarUrl,
           })}
           onLoaded={({ src }) => {
+            setCrop({ x: 0, y: 0 });
+            setZoom(1);
+            reset();
             setLoadedImage(src);
           }}
         />
@@ -92,6 +97,9 @@ const AvatarWithUploader = ({
               />
             </div>
 
+            {isError && (
+              <ErrorsList errors="Error uploading photo. Please try again." />
+            )}
             <span className={styles.cropperButtons}>
               <Button
                 onClick={() => setLoadedImage(null)}

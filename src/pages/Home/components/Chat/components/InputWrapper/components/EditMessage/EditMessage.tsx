@@ -73,6 +73,7 @@ const EditMessage = ({
           onMouseLeave={() => {
             timeoutId = window.setTimeout(() => setShowPopover(false), 200);
           }}
+          onClick={() => setShowPopover(true)}
         >
           {messageToEdit.mediaToEdit ? (
             <img src={editMediaIcon} alt="Edit media" />

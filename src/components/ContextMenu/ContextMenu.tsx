@@ -27,13 +27,18 @@ const ContextMenu = ({
   children,
 }: IContextMenu) => {
   const menuRef = useRef<HTMLUListElement>(null);
+  const previousFocusRef = useRef<Element | null>(null);
   const [coords, setCoords] = useState({ top: 0, left: 0 });
 
   useEffect(() => {
     if (!isOpen || !menuRef.current) return;
     const documentRect = document.documentElement.getBoundingClientRect();
 
-    const menu = menuRef.current.getBoundingClientRect();
+    // Not getBoundingClientRect: the opening animation scales the menu.
+    const menu = {
+      width: menuRef.current.offsetWidth,
+      height: menuRef.current.offsetHeight,
+    };
 
     let top = position.y + OFFSET;
     let left = position.x + OFFSET;
@@ -62,6 +67,25 @@ const ContextMenu = ({
 
     setCoords({ top, left });
   }, [isOpen, position]);
+
+  // The menu takes focus, so Escape closes it and Tab goes to its items.
+  useEffect(() => {
+    if (!isOpen) return;
+    if (!menuRef.current?.contains(document.activeElement)) {
+      previousFocusRef.current = document.activeElement;
+    }
+    menuRef.current?.focus({ preventScroll: true });
+
+    return () => {
+      const previous = previousFocusRef.current;
+      if (
+        document.activeElement === document.body &&
+        previous instanceof HTMLElement
+      ) {
+        previous.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;

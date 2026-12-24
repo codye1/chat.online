@@ -23,11 +23,43 @@ const Modal = ({
   closeButton,
   backButton,
 }: IModal) => {
+  const modalRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    if (!contentRef.current?.contains(document.activeElement)) {
+      openerRef.current = document.activeElement as HTMLElement | null;
+    }
     contentRef.current?.focus();
+
+    return () => {
+      // Keep the keyboard where it was, unless something else took focus.
+      if (document.activeElement === document.body) {
+        openerRef.current?.focus({ preventScroll: true });
+      }
+    };
   }, []);
+
+  // A focused button that gets disabled or removed drops focus on the page,
+  // where handleKeyDown below cannot hear it.
+  useEffect(() => {
+    const handleLostFocus = (e: globalThis.KeyboardEvent) => {
+      const topModal = [...document.querySelectorAll('[aria-modal="true"]')].at(
+        -1,
+      );
+      if (
+        e.key === "Escape" &&
+        document.activeElement === document.body &&
+        topModal === modalRef.current
+      ) {
+        onClickOutside();
+      }
+    };
+
+    document.addEventListener("keydown", handleLostFocus);
+    return () => document.removeEventListener("keydown", handleLostFocus);
+  }, [onClickOutside]);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     e.stopPropagation();
@@ -40,6 +72,7 @@ const Modal = ({
 
   return createPortal(
     <div
+      ref={modalRef}
       className={styles.modal}
       role="dialog"
       aria-modal="true"

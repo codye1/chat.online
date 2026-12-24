@@ -20,10 +20,28 @@ const CreateFolderModal = ({ selectedConversation }: ICreateFolderModal) => {
   const [createFolder, { isLoading, error }] = useCreateFolderMutation();
   const [title, setTitle] = useState("");
   const { data: conversationsState } = useConversationsQuery();
+
+  const handleCreate = async () => {
+    if (title.trim().length === 0 || isLoading) return;
+
+    const result = await createFolder({
+      title: title,
+      conversations: selectedConversation ? [selectedConversation] : [],
+      position: conversationsState.folders.length,
+    });
+
+    if (!result.error) dispatch(closeModal());
+  };
+
   return (
     <Modal onClickOutside={() => dispatch(closeModal())}>
       <MenuContent className={styles.content}>
-        <form>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleCreate();
+          }}
+        >
           <h2>Create Folder</h2>
           <InputWithLabel
             label="Title"
@@ -35,17 +53,7 @@ const CreateFolderModal = ({ selectedConversation }: ICreateFolderModal) => {
         <div className={styles.twoButtons}>
           <Button onClick={() => dispatch(closeModal())}>Cancel</Button>
           <Button
-            onClick={async () => {
-              await createFolder({
-                title: title,
-                conversations: selectedConversation
-                  ? [selectedConversation]
-                  : [],
-                position: conversationsState.folders.length,
-              });
-
-              dispatch(closeModal());
-            }}
+            onClick={handleCreate}
             disabled={title.trim().length === 0}
             isLoading={isLoading}
           >

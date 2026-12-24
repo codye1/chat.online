@@ -8,6 +8,8 @@ import ConversationContextMenu from "../ConversationContextMenu/ConversationCont
 import ContextMenu from "@components/ContextMenu/ContextMenu";
 import { DragDropProvider, type DragEndEvent } from "@dnd-kit/react";
 import { isSortableOperation } from "@dnd-kit/react/sortable";
+import { dndSensors, keepFocusAfterKeyboardDrop } from "@utils/dndSensors";
+import listStyles from "../AllConversations/AllConversationsList.module.css";
 import { updatePinnedPositions } from "@api/slices/helpers/ConversationsManage";
 
 const ArchivedConversations = () => {
@@ -16,7 +18,9 @@ const ArchivedConversations = () => {
   const dispatch = useAppDispatch();
   const { conversationId } = useAppSelector((state) => state.global);
 
-  const handleDragEnd = ({ operation }: DragEndEvent) => {
+  const handleDragEnd = (event: DragEndEvent) => {
+    keepFocusAfterKeyboardDrop(event);
+    const { operation } = event;
     if (!isSortableOperation(operation)) return;
 
     const source = operation.source;
@@ -55,7 +59,7 @@ const ArchivedConversations = () => {
   };
 
   return (
-    <DragDropProvider onDragEnd={handleDragEnd}>
+    <DragDropProvider sensors={dndSensors} onDragEnd={handleDragEnd}>
       <InfiniteScrolling
         items={[
           ...Object.values(pinnedConversations),
@@ -140,6 +144,7 @@ const ArchivedConversations = () => {
         hasMore={conversationsState.hasMore}
         dontShowSentinel={conversationsState.fetching}
         listId={"ARCHIVED"}
+        className={listStyles.conversationsList}
         onBottomReached={() => {
           conversationsState.loadMore();
         }}

@@ -18,7 +18,8 @@
     padding: var(--space-2);
     color: var(--c-default);
 
-    &:hover {
+    &:hover,
+    &:has(:focus-visible) {
       background-color: var(--c-hover);
     }
   }

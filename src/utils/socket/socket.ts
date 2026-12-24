@@ -136,6 +136,9 @@ const initializeSocketListeners = (
   socket.io.on("reconnect_failed", onReconnectFailed);
   socket.io.on("reconnect", onReconnect);
 
+  // The socket may have connected before these listeners were attached.
+  if (socket.connected) onConnect();
+
   return () => {
     socket.off("connect_error", onConnectError);
     socket.off("disconnect", onDisconnect);

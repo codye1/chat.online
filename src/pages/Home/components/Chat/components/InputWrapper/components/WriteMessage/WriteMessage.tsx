@@ -62,6 +62,7 @@ const WriteMessage = () => {
           onMouseLeave={() => {
             timeoutId = window.setTimeout(() => setShowPopover(false), 200);
           }}
+          onClick={() => setShowPopover(true)}
         >
           <img src={clipIcon} alt="Clip" className={styles.sendIcon} />
           <Popover

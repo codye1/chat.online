@@ -10,7 +10,11 @@ import connectToConversation from "@utils/socket/actions/conversationActions/con
 const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
   const dispatch = useAppDispatch();
   const { data: conversationsState } = useConversationsQuery();
-  if (!searchResults) {
+  if (
+    !searchResults ||
+    (searchResults.conversations.length === 0 &&
+      searchResults.global.length === 0)
+  ) {
     return (
       <div className={styles.noResultsContainer}>
         <img

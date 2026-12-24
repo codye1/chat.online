@@ -17,6 +17,8 @@ interface IMenuItem {
   children?: ReactNode;
 }
 
+const SCREEN_MARGIN = 8;
+
 const MenuItem = ({
   onClick,
   icon,
@@ -41,13 +43,10 @@ const MenuItem = ({
       subRef.current.style.left = "100%";
     }
 
-    if (itemRect.top + subRect.height > window.innerHeight) {
-      subRef.current.style.bottom = "0";
-      subRef.current.style.top = "auto";
-    } else {
-      subRef.current.style.top = "0";
-      subRef.current.style.bottom = "auto";
-    }
+    // Level with the item, moved up only as far as the screen needs.
+    const lowestTop = window.innerHeight - subRect.height - SCREEN_MARGIN;
+    const top = Math.max(SCREEN_MARGIN, Math.min(itemRect.top, lowestTop));
+    subRef.current.style.top = `${top - itemRect.top}px`;
   }, [isSubOpen]);
 
   return (
@@ -58,7 +57,17 @@ const MenuItem = ({
       style={{ position: "relative" }}
       className={clsx(styles.item, className)}
     >
-      <button onClick={onClick}>
+      <button
+        onClick={(e) => {
+          // A submenu opens on hover; tap and Enter open it too.
+          if (subContent && !onClick) {
+            e.stopPropagation();
+            setIsSubOpen(true);
+            return;
+          }
+          onClick?.(e);
+        }}
+      >
         {icon && <img src={icon} alt={label} />}
         <h3>{label}</h3>
 

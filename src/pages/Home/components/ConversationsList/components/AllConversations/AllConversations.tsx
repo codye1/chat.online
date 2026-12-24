@@ -5,11 +5,12 @@ import { setConversation } from "@redux/global";
 import sortConversations from "./utils/sortConversations";
 import ConversationFoldersList from "../ConversationFoldersList/ConversationFoldersList";
 import useFolderConversations from "@hooks/useFolderConversations";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import InfiniteScrolling from "@components/InfiniteScrolling/InfiniteScrolling";
 import styles from "./AllConversationsList.module.css";
 import ConversationContextMenu from "../ConversationContextMenu/ConversationContextMenu";
 import archiveAvatar from "@assets/archiveAvatar.png";
+import { dndSensors, keepFocusAfterKeyboardDrop } from "@utils/dndSensors";
 import type { views } from "../../ConversationsList";
 import ContextMenu from "@components/ContextMenu/ContextMenu";
 import getArchiveDescription from "@utils/helpers/getArchiveDescription";
@@ -19,10 +20,15 @@ import { updatePinnedPositions } from "@api/slices/helpers/ConversationsManage";
 
 interface IAllConversations {
   setView: (view: views) => void;
+  activeFolderId: string;
+  setActiveFolderId: (folderId: string) => void;
 }
 
-const AllConversations = ({ setView }: IAllConversations) => {
-  const [activeFolderId, setActiveFolderId] = useState("ACTIVE");
+const AllConversations = ({
+  setView,
+  activeFolderId,
+  setActiveFolderId,
+}: IAllConversations) => {
   const { pinnedConversations, unpinnedConversations, conversationsState } =
     useFolderConversations(activeFolderId);
 
@@ -37,7 +43,9 @@ const AllConversations = ({ setView }: IAllConversations) => {
     );
   }, [activeFolderId, conversationsState.archivedIds]);
 
-  const handleDragEnd = ({ operation }: DragEndEvent) => {
+  const handleDragEnd = (event: DragEndEvent) => {
+    keepFocusAfterKeyboardDrop(event);
+    const { operation } = event;
     if (!isSortableOperation(operation)) return;
 
     const source = operation.source;
@@ -89,7 +97,7 @@ const AllConversations = ({ setView }: IAllConversations) => {
           <PreviewItemSkeleton key={index} />
         ))}
       {conversationsState.error && <div>Error loading conversations.</div>}
-      <DragDropProvider onDragEnd={handleDragEnd}>
+      <DragDropProvider sensors={dndSensors} onDragEnd={handleDragEnd}>
         <InfiniteScrolling
           items={[
             ...Object.values(pinnedConversations),

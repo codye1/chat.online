@@ -62,13 +62,16 @@ const InputFile = ({ allow, multiple = false, onLoaded }: InputFileProps) => {
 
   const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []);
-    if (!files.length) return;
+    // Lets the same file be chosen again.
+    event.target.value = "";
 
     const filtered = files.filter((file) => {
       const type = getFileType(file);
       if (allow && !allow.includes(type)) return false;
       return true;
     });
+
+    if (!filtered.length) return;
 
     const results = await Promise.all(filtered.map(processFile));
 

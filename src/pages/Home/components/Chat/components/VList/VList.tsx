@@ -3,7 +3,6 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
-  useState,
   type ReactNode,
 } from "react";
 import styles from "./VList.module.css";
@@ -18,6 +17,15 @@ import ScrollToBottom from "../ScrollToBottom/ScrollToBottom";
 import checkIfNearBottom from "@utils/helpers/checkIfNearBottom";
 import clsx from "clsx";
 
+/** Where the reader left a list: the topmost message and its measured rows. */
+export interface VListSnapshot {
+  offset: number;
+  topItemId: string;
+  offsetInItem: number;
+  measurements: VirtualItem[];
+}
+
+/** One instance shows one list. Give it a key per list. */
 interface IVList {
   items: MessageType[];
   anchor?: string;
@@ -27,6 +35,8 @@ interface IVList {
   hasMoreDown: boolean;
   attachToBottom: boolean;
   listId: string;
+  snapshot?: VListSnapshot;
+  onLeave: (listId: string, snapshot: VListSnapshot) => void;
   listStyles: string;
   topSentinel?: ReactNode;
   bottomSentinel?: ReactNode;
@@ -44,6 +54,8 @@ const VList = ({
   items,
   itemsFetching,
   listId,
+  snapshot,
+  onLeave,
   hasMoreUp,
   hasMoreDown,
   attachToBottom,
@@ -57,15 +69,16 @@ const VList = ({
   onJumpToLatest,
   listStyles,
 }: IVList) => {
+  // Set once the reader scrolls, sends or comes back: the anchor no longer applies.
+  const hasOwnPositionRef = useRef(false);
+  const isJumpingToLatestRef = useRef(false);
   const vlistRef = useRef<HTMLDivElement | null>(null);
   const prevIdRef = useRef("");
-  const prevCountRef = useRef(0);
-  const prevTotalSizeRef = useRef(0);
-  const prevConversationIdRef = useRef(listId);
-  const scrollPositionsRef = useRef<Map<string, { offset: number }>>(new Map());
-  const canAttachToBottomRef = useRef(false);
-
-  const [itemsBuffer, setItemsBuffer] = useState(items || []);
+  const joinedItemIdRef = useRef("");
+  const prependScrollRef = useRef<number | null>(null);
+  const prevLastIdRef = useRef(items.at(-1)?.id);
+  const isAtBottomRef = useRef(false);
+  const lastScrollTopRef = useRef(0);
 
   const beforeInView = useInView({
     root: vlistRef.current,
@@ -77,54 +90,86 @@ const VList = ({
   });
 
   const virtualizer = useVirtualizer({
-    count: itemsBuffer?.length || 0,
+    count: items?.length || 0,
     getScrollElement: () => vlistRef.current,
     estimateSize: () => 60,
     overscan: 10,
+    initialMeasurementsCache: snapshot?.measurements,
+    initialOffset: snapshot?.offset,
     getItemKey: useCallback(
-      (index: number) => itemsBuffer?.[index]?.id || index,
-      [itemsBuffer],
+      (index: number) => items?.[index]?.id || index,
+      [items],
     ),
   });
 
-  // handle items change and conversation switch
-  useEffect(() => {
-    if (items) {
-      if (prevConversationIdRef.current !== listId) {
-        scrollPositionsRef.current.set(prevConversationIdRef.current, {
-          offset: virtualizer.scrollOffset || 0,
-        });
-        prevConversationIdRef.current = listId;
-      }
-      canAttachToBottomRef.current = checkIfNearBottom(vlistRef.current!);
-      setItemsBuffer(items);
-    }
-  }, [items, listId, virtualizer.scrollOffset]);
+  // Rows above the view must not push it. The former first row counts as one:
+  // it gives its day label to the page loaded above it.
+  virtualizer.shouldAdjustScrollPositionOnItemSizeChange = (item, delta) => {
+    const isJoined = item.key === joinedItemIdRef.current && delta < 0;
+    if (isJoined) joinedItemIdRef.current = "";
 
-  // Reset refs when conversation changes
-  useLayoutEffect(() => {
-    if (prevConversationIdRef.current !== listId) {
-      prevIdRef.current = "";
-      prevCountRef.current = 0;
-      prevTotalSizeRef.current = 0;
-      isUserInteractedRef.current = false;
+    const scrollTop = prependScrollRef.current ?? vlistRef.current?.scrollTop;
+    const shouldAdjust = isJoined || item.start < (scrollTop ?? 0);
+    if (shouldAdjust && prependScrollRef.current !== null) {
+      prependScrollRef.current += delta;
     }
-  }, [listId]);
+    return shouldAdjust;
+  };
+
+  // Keep the last message in view when the input below grows or shrinks.
+  useEffect(() => {
+    const list = vlistRef.current;
+    if (!list) return;
+    const observer = new ResizeObserver(() => {
+      if (isAtBottomRef.current) list.scrollTop = list.scrollHeight;
+    });
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
+
+  // Return to the place the reader left, and remember it on the way out.
+  useLayoutEffect(() => {
+    if (snapshot) {
+      const index = items.findIndex((item) => item.id === snapshot.topItemId);
+      const start = virtualizer.getOffsetForIndex(index, "start")?.[0];
+      if (index !== -1 && start !== undefined) {
+        virtualizer.scrollToOffset(start + snapshot.offsetInItem);
+        hasOwnPositionRef.current = true;
+      }
+    }
+
+    return () => {
+      const offset = virtualizer.scrollOffset ?? 0;
+      const topItem = virtualizer.getVirtualItemForOffset(offset);
+      if (!topItem) return;
+      onLeave(listId, {
+        offset,
+        topItemId: String(topItem.key),
+        offsetInItem: offset - topItem.start,
+        measurements: virtualizer.measurementsCache,
+      });
+    };
+    // Only on mount and unmount: the list has a key per conversation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const scrollToBottom = useCallback(() => {
-    if (!vlistRef.current || !itemsBuffer.length) return;
+    if (!vlistRef.current || !items.length) return;
 
     if (hasMoreDown && onJumpToLatest) {
       // Trigger callback to load latest messages
+      isJumpingToLatestRef.current = true;
       onJumpToLatest();
     } else {
       // Scroll to the last item in the current buffer
-      virtualizer.scrollToIndex(itemsBuffer.length - 1, {
+      virtualizer.scrollToIndex(items.length - 1, {
         align: "end",
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
       });
     }
-  }, [itemsBuffer, virtualizer, hasMoreDown, onJumpToLatest]);
+  }, [items, virtualizer, hasMoreDown, onJumpToLatest]);
 
   useEffect(() => {
     if (beforeInView.inView && hasMoreUp && !itemsFetching) {
@@ -135,65 +180,72 @@ const VList = ({
     if (afterInView.inView && hasMoreDown && !itemsFetching) {
       onBottomReached();
     }
-  }, [
-    afterInView.inView,
-    hasMoreDown,
-    itemsBuffer,
-    itemsFetching,
-    onBottomReached,
-  ]);
-
-  const isUserInteractedRef = useRef(false);
+  }, [afterInView.inView, hasMoreDown, items, itemsFetching, onBottomReached]);
 
   // Adjust scroll position when new messages are loaded
   // it's important to have it out of effect
-  if (itemsBuffer.length > 0) {
-    const firstId = itemsBuffer[0].id;
-    const addedToTheBeginning = firstId < prevIdRef.current;
-    if (addedToTheBeginning && prevCountRef.current > 0) {
-      const currentTotalSize = virtualizer.getTotalSize();
-      const sizeDifference = currentTotalSize - prevTotalSizeRef.current;
-      if (sizeDifference > 0 && virtualizer.scrollOffset !== null) {
-        {
-          const newOffset = virtualizer.scrollOffset + sizeDifference;
-          virtualizer.scrollOffset = newOffset;
-          virtualizer.calculateRange();
-          virtualizer.scrollToOffset(newOffset, { align: "start" });
-        }
+  if (items.length > 0) {
+    const firstId = items[0].id;
+    const prevFirstId = prevIdRef.current;
+    if (firstId < prevFirstId) {
+      const prevFirstIndex = items.findIndex((item) => item.id === prevFirstId);
+      virtualizer.getTotalSize(); // brings measurementsCache up to date
+      const addedSize = virtualizer.measurementsCache[prevFirstIndex]?.start;
+      if (addedSize && virtualizer.scrollOffset !== null) {
+        const newOffset = virtualizer.scrollOffset + addedSize;
+        virtualizer.scrollOffset = newOffset;
+        virtualizer.calculateRange();
+        prependScrollRef.current = newOffset;
+        joinedItemIdRef.current = prevFirstId;
       }
     }
-    prevTotalSizeRef.current = virtualizer.getTotalSize();
     prevIdRef.current = firstId;
-    prevCountRef.current = itemsBuffer.length;
   }
 
+  // The list is tall enough for the new offset only after the commit.
+  useLayoutEffect(() => {
+    if (prependScrollRef.current === null) return;
+    vlistRef.current?.scrollTo({ top: prependScrollRef.current });
+    prependScrollRef.current = null;
+  }, [items]);
+
   useEffect(() => {
-    // attach to bottom when message is sent
+    const lastId = items.at(-1)?.id;
+    const hasNewLastMessage =
+      lastId !== prevLastIdRef.current &&
+      items.at(-2)?.id === prevLastIdRef.current;
+    const hasSameLastMessage = lastId === prevLastIdRef.current;
+    prevLastIdRef.current = lastId;
+
+    if (isJumpingToLatestRef.current && !hasMoreDown) {
+      isJumpingToLatestRef.current = false;
+      hasOwnPositionRef.current = true;
+      virtualizer.scrollToIndex(items.length - 1, { align: "end" });
+      return;
+    }
+
+    // Stay at the bottom when a message is sent, arrives or changes height,
+    // but not when a page of unread messages is added below.
     if (
-      attachToBottom &&
-      canAttachToBottomRef.current &&
-      isUserInteractedRef.current
+      isAtBottomRef.current &&
+      (attachToBottom || hasNewLastMessage || hasSameLastMessage)
     ) {
-      virtualizer.scrollToIndex(itemsBuffer.length - 1, {
+      hasOwnPositionRef.current = true;
+      virtualizer.scrollToIndex(items.length - 1, {
         align: "end",
       });
       return;
     }
 
-    const savedScrollPosition = scrollPositionsRef.current.get(listId);
-    // attach to previous position or to anchor
-    if (savedScrollPosition && !isUserInteractedRef.current) {
-      requestAnimationFrame(() => {
-        virtualizer.scrollToOffset(savedScrollPosition.offset, {
-          align: "start",
-          behavior: "auto",
-        });
-      });
+    // A list that fits has no scroll events, and its end is always in view.
+    const list = vlistRef.current;
+    if (list && list.scrollHeight <= list.clientHeight) {
+      isAtBottomRef.current = true;
     }
 
-    if (!savedScrollPosition && anchor && !isUserInteractedRef.current) {
+    if (anchor && !hasOwnPositionRef.current) {
       requestAnimationFrame(() => {
-        const anchorIndex = itemsBuffer.findIndex((msg) => msg.id === anchor);
+        const anchorIndex = items.findIndex((msg) => msg.id === anchor);
         if (anchorIndex !== -1) {
           virtualizer.scrollToIndex(anchorIndex, {
             align: "start",
@@ -202,65 +254,77 @@ const VList = ({
         }
       });
     }
-  }, [itemsBuffer]);
+  }, [items]);
+
   // Detect user scroll to prevent attaching to anchor
   const handleUserInteraction = () => {
-    isUserInteractedRef.current = true;
+    hasOwnPositionRef.current = true;
+  };
+
+  // Growing content does not move the reader, so only scrolling up unpins.
+  const handleScroll = () => {
+    const list = vlistRef.current;
+    if (!list) return;
+    if (checkIfNearBottom(list)) isAtBottomRef.current = true;
+    else if (list.scrollTop < lastScrollTopRef.current)
+      isAtBottomRef.current = false;
+    lastScrollTopRef.current = list.scrollTop;
   };
 
   return (
-    <div
-      ref={vlistRef}
-      className={clsx(styles.vlist, listStyles)}
-      onKeyDown={handleUserInteraction}
-      onWheel={handleUserInteraction}
-      onTouchMove={handleUserInteraction}
-      onPointerDown={handleUserInteraction}
-    >
-      {hasMoreUp && (
-        <div
-          ref={beforeInView.ref}
-          style={{
-            width: "100%",
-          }}
-        >
-          {topSentinel}
-        </div>
-      )}
+    <>
+      <div
+        ref={vlistRef}
+        className={clsx(styles.vlist, listStyles)}
+        onScroll={handleScroll}
+        onKeyDown={handleUserInteraction}
+        onWheel={handleUserInteraction}
+        onTouchMove={handleUserInteraction}
+        onPointerDown={handleUserInteraction}
+      >
+        {hasMoreUp && (
+          <div
+            ref={beforeInView.ref}
+            style={{
+              width: "100%",
+            }}
+          >
+            {topSentinel}
+          </div>
+        )}
 
-      <div>
-        <div
-          style={{
-            height: `${virtualizer.getTotalSize()}px`,
-            width: "100%",
-            position: "relative",
-          }}
-        >
-          <ScrollToBottom
-            component={vlistRef.current}
-            unreadCount={unseenItemsCount}
-            conversationId={listId}
-            onClick={scrollToBottom}
-          />
-          {virtualizer
-            .getVirtualItems()
-            .map((virtualRow) =>
-              renderItem(virtualRow, itemsBuffer, virtualizer),
-            )}
+        <div>
+          <div
+            style={{
+              height: `${virtualizer.getTotalSize()}px`,
+              width: "100%",
+              position: "relative",
+            }}
+          >
+            {virtualizer
+              .getVirtualItems()
+              .map((virtualRow) => renderItem(virtualRow, items, virtualizer))}
+          </div>
         </div>
+
+        {hasMoreDown && (
+          <div
+            ref={afterInView.ref}
+            style={{
+              width: "100%",
+            }}
+          >
+            {bottomSentinel}
+          </div>
+        )}
       </div>
-
-      {hasMoreDown && (
-        <div
-          ref={afterInView.ref}
-          style={{
-            width: "100%",
-          }}
-        >
-          {bottomSentinel}
-        </div>
-      )}
-    </div>
+      <ScrollToBottom
+        component={vlistRef.current}
+        unreadCount={unseenItemsCount}
+        conversationId={listId}
+        onClick={scrollToBottom}
+      />
+    </>
   );
 };
 

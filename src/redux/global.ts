@@ -84,11 +84,13 @@ export const globalSlice = createSlice({
       state.conversationId = action.payload.conversationId;
       state.recipientId = null;
       state.messageToEdit = null;
+      state.replyMessage = null;
     },
     setRecipient(state, action: PayloadAction<{ recipientId: string | null }>) {
       state.recipientId = action.payload.recipientId;
       state.conversationId = null;
       state.messageToEdit = null;
+      state.replyMessage = null;
     },
     setMessageToEdit(state, action: PayloadAction<MessageToEdit | null>) {
       state.messageToEdit = action.payload;

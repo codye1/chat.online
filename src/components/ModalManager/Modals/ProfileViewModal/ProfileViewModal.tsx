@@ -1,7 +1,7 @@
 import Modal from "@components/Modal/Modal";
 import type { User } from "@utils/types";
 import styles from "./ProfileViewModal.module.css";
-import { useAppDispatch } from "@hooks/hooks";
+import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import { closeModal, pushModal } from "@redux/global";
 import getDisplayName from "@utils/helpers/getDisplayName";
 import ViewHeader from "@components/ViewModalConstructor/ViewHeader/ViewHeader";
@@ -14,8 +14,10 @@ interface IProfileViewModal {
   user: User;
 }
 
-const ProfileViewModal = ({ user }: IProfileViewModal) => {
+const ProfileViewModal = ({ user: openedUser }: IProfileViewModal) => {
   const dispatch = useAppDispatch();
+  // Coming back from editing, show the saved values.
+  const user = useAppSelector((state) => state.auth.user) ?? openedUser;
 
   return (
     <Modal onClickOutside={() => dispatch(closeModal())}>

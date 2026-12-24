@@ -144,12 +144,13 @@ const useGetConversationActions = ({
               conversationId: conversation.id,
             }).unwrap();
 
-            document.body.classList.remove("wait");
-            if (result?.success) {
-              deleteConversationFromState({
-                conversationId: conversation.id,
-              });
-            }
+            if (!result?.success)
+              throw new Error("Failed to leave conversation");
+
+            deleteConversationFromState({
+              conversationId: conversation.id,
+            });
+            dispatch(closeModal());
           } catch (error) {
             dispatch(
               openModal({
@@ -159,6 +160,8 @@ const useGetConversationActions = ({
               }),
             );
           }
+
+          document.body.classList.remove("wait");
         },
       }),
     );

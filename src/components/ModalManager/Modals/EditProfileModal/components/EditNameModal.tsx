@@ -1,24 +1,16 @@
 import InputWithLabel from "@components/InputWithLabel/InputWithLabel";
 import { EditModal } from "./EditFormModal/EditFormModal";
 import type { User } from "@utils/types";
-import type { EditUserFormState } from "@utils/schemas";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import useEditUser from "./useEditUser";
 
 interface IEditNameModal {
   user: User;
-  state: EditUserFormState;
   onClose: () => void;
-  onSubmit: (e: FormEvent<HTMLFormElement>) => void;
-  isPending: boolean;
 }
 
-const EditNameModal = ({
-  user,
-  state,
-  onClose,
-  onSubmit,
-  isPending,
-}: IEditNameModal) => {
+const EditNameModal = ({ user, onClose }: IEditNameModal) => {
+  const { state, isPending, handleSubmit } = useEditUser(onClose);
   const [firstName, setFirstName] = useState(user.firstName || "");
   const [lastName, setLastName] = useState(user.lastName || "");
 
@@ -26,7 +18,7 @@ const EditNameModal = ({
     <EditModal
       title="Edit name"
       onClose={onClose}
-      onSubmit={onSubmit}
+      onSubmit={handleSubmit}
       isPending={isPending}
       forbidden={user.firstName === firstName && user.lastName === lastName}
       apiErrors={state?.properties?.api?.errors}

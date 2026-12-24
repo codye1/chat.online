@@ -95,6 +95,7 @@ const errorHandler = (
         if (message) {
           message.text = previousText;
           message.media = previousMedia;
+          message.status = "SENT";
         }
       });
     }

@@ -26,10 +26,7 @@ const Sidebar = () => {
       </button>
 
       {isDrawerOpen && (
-        <NavigationDrawer
-          onClickOutside={() => setIsDrawerOpen(false)}
-          user={user}
-        />
+        <NavigationDrawer onClickOutside={() => setIsDrawerOpen(false)} />
       )}
     </section>
   );

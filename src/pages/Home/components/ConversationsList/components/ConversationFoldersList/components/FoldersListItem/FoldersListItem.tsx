@@ -36,6 +36,10 @@ const FoldersListItemBase = ({
         { [styles.active]: activeFolder === folder.id },
         className,
       )}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") onFolderClick(folder.id);
+      }}
       onClick={() => onFolderClick(folder.id)}
       {...restListItemProps}
     >
