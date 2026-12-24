@@ -78,7 +78,6 @@ const Message = ({
         <div
           className={clsx(styles.row, {
             [styles.sentByCurrentUser]: isSentByCurrentUser,
-            [styles.withMedia]: message.media && message.media.length > 0,
           })}
         >
           {isFromOtherInGroup && (
