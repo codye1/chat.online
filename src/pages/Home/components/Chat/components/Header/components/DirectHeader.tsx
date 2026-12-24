@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import socket from "@utils/socket/socket";
 import type { DirectConversation } from "@utils/types";
 import { useEffect } from "react";
@@ -39,10 +40,9 @@ const DirectHeader = ({ conversation }: IDirectHeader) => {
       {activity ? (
         <span className={styles.activity}>{activity.reason}…</span>
       ) : (
-        <>
-          {status === "online" && <i className={styles.onlineDot} />}
+        <span className={clsx(status === "online" && styles.activity)}>
           {status}
-        </>
+        </span>
       )}
     </HeaderIdentity>
   );

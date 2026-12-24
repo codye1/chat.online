@@ -1,8 +1,10 @@
+import ui from "@styles/ui.module.scss";
 import styles from "./ParticipantsPicker.module.scss";
 import { useState } from "react";
 import useDebounce from "@hooks/useDebounce";
 import { useSearchQuery } from "@api/slices/Chat/chatSlice";
 import type { UserSearchPreview } from "@utils/types";
+import Button from "@components/Button/Button";
 import Avatar from "@components/Avatar/Avatar";
 import InputWithLabel from "@components/InputWithLabel/InputWithLabel";
 import ListItem from "@components/ListItem/ListItem";
@@ -46,9 +48,9 @@ const ParticipantsPicker = ({
         <ul className={styles.selectedUsers}>
           {selectedUsers.map((user) => (
             <li key={user.id}>
-              <button
-                type="button"
-                className={styles.selectedUser}
+              <Button
+                variant="soft"
+                size="small"
                 aria-label={`Remove ${user.nickname}`}
                 onClick={() =>
                   onSelectedUsersChange(
@@ -61,9 +63,9 @@ const ParticipantsPicker = ({
                   name={getDisplayName(user)}
                   size={26}
                 />
-                <span>{user.nickname}</span>
+                <span className={ui.truncate}>{user.nickname}</span>
                 <X size={15} aria-hidden />
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -102,13 +104,13 @@ const ParticipantsPicker = ({
             );
           })
         ) : (
-          <li className={styles.empty}>
+          <ListItem className={ui.caption}>
             {!isSearching
               ? "People you find will show up here."
               : isPending
                 ? "Searching…"
                 : "Nobody found with that nickname."}
-          </li>
+          </ListItem>
         )}
       </ul>
     </div>

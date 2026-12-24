@@ -1,4 +1,4 @@
-import styles from "./InputWithLabel.module.scss";
+import ui from "@styles/ui.module.scss";
 import clsx from "clsx";
 import ErrorsList from "@components/ErrorsList/ErrorsList";
 
@@ -24,7 +24,7 @@ const InputWithLabel = ({
   errors,
   className,
 }: InputWithLabelProps) => (
-  <div className={clsx(styles.field, className)}>
+  <div className={clsx(ui.field, className)}>
     <label htmlFor={name}>{label}</label>
     <input
       id={name}

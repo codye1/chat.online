@@ -1,9 +1,11 @@
+import clsx from "clsx";
 import Avatar from "@components/Avatar/Avatar";
 import Modal from "@components/Modal/Modal";
 import ViewHeader from "@components/ViewModalConstructor/ViewHeader/ViewHeader";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import { closeModal, pushModal, setConversation } from "@redux/global";
 import type { GroupConversation } from "@utils/types";
+import ui from "@styles/ui.module.scss";
 import styles from "./GroupInfo.module.scss";
 import ViewBody from "@components/ViewModalConstructor/ViewBody/ViewBody";
 import ListItem from "@components/ListItem/ListItem";
@@ -69,7 +71,7 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
           <h2>{conversation.title}</h2>
           <p>{conversation.participantsCount} participants</p>
         </div>
-        <div className={styles.headerButtons}>
+        <div className={ui.buttons}>
           <ViewHeaderButton
             title="Message"
             icon={MessageCircle}
@@ -103,7 +105,7 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
       </ViewHeader>
       <ViewBody className={styles.body}>
         <section>
-          <span className={styles.participantsHeader}>
+          <span className={clsx(ui.row, styles.participantsHeader)}>
             <h3>Participants</h3>
 
             <Button
@@ -177,11 +179,13 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
                 />
 
                 {participant.role === "OWNER" && (
-                  <span className={styles.roleBadge}>Owner</span>
+                  <span className={ui.caption}>Owner</span>
                 )}
 
                 {isUserOwner && participant.id !== userId && (
-                  <button
+                  <Button
+                    variant="softDanger"
+                    size="small"
                     className={styles.removeButton}
                     onClick={async (e) => {
                       e.stopPropagation();
@@ -207,7 +211,7 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
                     }}
                   >
                     Remove
-                  </button>
+                  </Button>
                 )}
               </ListItem>
             )}

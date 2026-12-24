@@ -1,16 +1,10 @@
 @use "@styles" as *;
 
-.bioSection {
-  @include field(":focus-within");
-
-  display: flex;
-  align-items: flex-end;
-  gap: var(--gap-inline);
-  width: 100%;
+.bio {
   margin-top: var(--space-1);
   padding: var(--space-3) var(--inset-control-x);
 
-  & span {
+  span {
     @include steady-digits;
 
     color: var(--ink-soft);
@@ -18,40 +12,11 @@
   }
 }
 
-.bio {
-  text-align: left;
-}
+.value {
+  @include truncate;
 
-.modalBody {
-  padding: var(--space-2) 0;
-  border-top: var(--stroke) solid var(--line);
-}
-
-.editModalButton {
-  @include row(var(--gap-row));
-  @include focus-inside;
-
-  width: 100%;
-  min-height: var(--size-control-lg);
-  padding: 0 var(--inset-panel);
-  font-weight: var(--weight-medium);
-  text-align: left;
-
-  &:hover {
-    background: var(--hover);
-  }
-
-  & svg {
-    color: var(--ink-soft);
-  }
-
-  & span {
-    @include truncate;
-
-    flex: 1;
-    min-width: 0;
-    color: var(--ink-soft);
-    font-weight: var(--weight-normal);
-    text-align: right;
-  }
+  flex: 1;
+  color: var(--ink-soft);
+  font-weight: var(--weight-normal);
+  text-align: right;
 }

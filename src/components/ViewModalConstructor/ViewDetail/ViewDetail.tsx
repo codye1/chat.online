@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import ui from "@styles/ui.module.scss";
 import styles from "./ViewDetail.module.scss";
 
 interface IViewDetail {
@@ -8,10 +9,10 @@ interface IViewDetail {
 }
 
 const ViewDetail = ({ icon: Icon, label, value }: IViewDetail) => (
-  <div className={styles.detail}>
+  <div className={ui.panelRow}>
     <Icon size={22} strokeWidth={1.75} aria-hidden />
-    <dl>
-      <dt>{label}</dt>
+    <dl className={styles.detail}>
+      <dt className={ui.caption}>{label}</dt>
       <dd>{value}</dd>
     </dl>
   </div>

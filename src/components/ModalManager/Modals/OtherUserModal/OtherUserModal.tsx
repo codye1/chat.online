@@ -1,6 +1,6 @@
 import Modal from "@components/Modal/Modal";
 import type { UserPreview } from "@utils/types";
-import styles from "./OtherUserModal.module.scss";
+import ui from "@styles/ui.module.scss";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal, setConversation, setRecipient } from "@redux/global";
 import getDisplayName from "@utils/helpers/getDisplayName";
@@ -53,7 +53,7 @@ const OtherUserModal = ({ userPreview, canGoBack }: IOtherUserModal) => {
           <h2>{getDisplayName(userPreview)}</h2>
           <p>{getOnlineStatus((data?.user ?? userPreview).lastSeenAt)}</p>
         </div>
-        <div className={styles.buttons}>
+        <div className={ui.buttons}>
           <ViewHeaderButton
             title="Message"
             icon={MessageCircle}

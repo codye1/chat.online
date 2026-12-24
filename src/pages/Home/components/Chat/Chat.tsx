@@ -1,3 +1,5 @@
+import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
 import styles from "./Chat.module.scss";
 import InputWrapper from "./components/InputWrapper/InputWrapper";
 import { useGetConversationQuery } from "@api/slices/Chat/chatSlice";
@@ -38,15 +40,15 @@ const Chat = () => {
 
   if (!conversationId && !recipientId) {
     return (
-      <div className={styles.noConversation}>
-        <p>Select a chat to start messaging</p>
+      <div className={clsx(ui.center, styles.noConversation)}>
+        <p className={ui.note}>Select a chat to start messaging</p>
       </div>
     );
   }
 
   if (isLoading) {
     return (
-      <div className={styles.noConversation}>
+      <div className={clsx(ui.center, styles.noConversation)}>
         <Spinner size={32} />
       </div>
     );
@@ -54,8 +56,8 @@ const Chat = () => {
 
   if (error || !data) {
     return (
-      <div className={styles.noConversation}>
-        <p>
+      <div className={clsx(ui.center, styles.noConversation)}>
+        <p className={ui.note}>
           This chat did not load. Check your connection, then open it from the
           list again.
         </p>

@@ -1,5 +1,3 @@
-@use "@styles" as *;
-
 .resizableSection {
   position: relative;
 }
@@ -27,10 +25,5 @@
   &:hover::after,
   &:active::after {
     opacity: 1;
-  }
-
-  // The list takes the whole width here, so there is nothing to drag.
-  @include below("tablet") {
-    display: none;
   }
 }

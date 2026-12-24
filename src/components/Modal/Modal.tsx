@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import ui from "@styles/ui.module.scss";
 import styles from "./Modal.module.scss";
 import type { ReactNode, KeyboardEvent } from "react";
 import { useEffect, useRef } from "react";
@@ -11,23 +12,23 @@ interface IModal {
   children: ReactNode;
   onClickOutside: () => void;
   title?: string;
-  className?: string;
   closeButton?: boolean;
   backButton?: boolean;
   onEdit?: () => void;
-  /** No panel around the content: for media and the photo cropper. */
+  /** No panel around the content: for media. */
   bare?: boolean;
+  wide?: boolean;
 }
 
 const Modal = ({
   children,
   onClickOutside,
   title,
-  className,
   closeButton,
   backButton,
   onEdit,
   bare,
+  wide,
 }: IModal) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -78,7 +79,7 @@ const Modal = ({
   return createPortal(
     <div
       ref={modalRef}
-      className={styles.modal}
+      className={clsx(ui.scrim, styles.modal)}
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -87,7 +88,11 @@ const Modal = ({
       <div
         ref={contentRef}
         tabIndex={-1}
-        className={clsx(styles.content, !bare && styles.panel, className)}
+        className={clsx(
+          styles.content,
+          !bare && styles.panel,
+          wide && styles.wide,
+        )}
         onMouseDown={(ev) => ev.stopPropagation()}
         onKeyDown={handleKeyDown}
       >

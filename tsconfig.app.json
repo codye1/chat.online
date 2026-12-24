@@ -12,6 +12,7 @@
     "paths": {
       "@components/*": ["src/components/*"],
       "@assets/*": ["src/assets/*"],
+      "@styles/*": ["src/styles/*"],
       "@utils/*": ["src/utils/*"],
       "@actions/*": ["src/actions/*"],
       "@hooks/*": ["src/hooks/*"],

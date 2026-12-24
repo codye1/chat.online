@@ -1,4 +1,5 @@
 import vwToPx from "@utils/helpers/vwToPx";
+import ui from "@styles/ui.module.scss";
 import styles from "./ConversationsList.module.scss";
 import Input from "@components/Input/Input";
 import { useState } from "react";
@@ -56,7 +57,7 @@ const ConversationsList = () => {
       maxWidth={Math.max(vwToPx(42), 400)}
       className={clsx(
         styles.conversationsList,
-        !conversationListOpen && styles.closed,
+        !conversationListOpen && ui.wideOnly,
       )}
     >
       <Sidebar>
@@ -69,9 +70,9 @@ const ConversationsList = () => {
           folders={conversationsState.folders}
         />
       </Sidebar>
-      <div className={styles.sheet}>
+      <div className={clsx(ui.grow, styles.sheet)}>
         {view === "ARCHIVED" ? (
-          <div className={styles.archivedHeader}>
+          <div className={ui.bar}>
             <IconButton
               icon={ArrowLeft}
               label="Back to all chats"

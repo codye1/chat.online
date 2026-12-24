@@ -10,24 +10,14 @@
 }
 
 .avatarUploader.fullSize {
+  @include cover;
   @include square(100%);
 
-  inset: 0;
   border-radius: var(--radius-avatar);
   box-shadow: none;
 }
 
-.cropperContainer {
-  @include column;
-
-  // Height kept free for the buttons, an error and the window edges.
-
-  width: min(92vw, var(--width-dialog-wide));
-  border-radius: var(--radius-lg);
-  background: var(--page);
-  overflow: hidden;
-}
-
+// Height kept free for the buttons, an error and the window edges.
 .cropperWrapper {
   position: relative;
   height: min(
@@ -48,8 +38,5 @@
 }
 
 .cropperButtons {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--gap-inline);
   padding: var(--space-4) var(--inset-panel);
 }

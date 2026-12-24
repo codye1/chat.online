@@ -11,8 +11,7 @@
 }
 
 .toast {
-  @include floating;
-
+  font-size: var(--text-sm);
   animation: drop var(--time-base) var(--ease);
 }
 
@@ -22,18 +21,6 @@
 
 .success > svg {
   color: var(--online);
-}
-
-.message {
-  @include column;
-
-  flex: 1;
-  min-width: 0;
-  font-size: var(--text-sm);
-
-  & span {
-    @include truncate;
-  }
 }
 
 @keyframes drop {

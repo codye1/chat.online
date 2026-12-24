@@ -1,13 +1,12 @@
-:where(.textArea) {
-  display: block;
-  width: 100%;
-  max-height: 40vh;
-  border: none;
-  background: transparent;
-  resize: none;
-  overflow-y: auto;
-}
-
-:where(.textArea:focus) {
-  outline: none;
+@layer parts {
+  .textArea {
+    display: block;
+    width: 100%;
+    max-height: 40vh;
+    border: none;
+    outline: none;
+    background: none;
+    resize: none;
+    overflow-y: auto;
+  }
 }

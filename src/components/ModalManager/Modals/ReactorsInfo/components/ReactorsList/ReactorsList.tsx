@@ -1,4 +1,5 @@
 import Avatar from "@components/Avatar/Avatar";
+import ui from "@styles/ui.module.scss";
 import styles from "./ReactorsList.module.scss";
 import formatDate from "@utils/helpers/formatDate";
 import type { ReactorListItem } from "@utils/types";
@@ -26,13 +27,13 @@ const skeletonColors = {
 };
 
 const ReactorSkeleton = () => (
-  <li className={styles.reactor}>
+  <ListItem>
     <Skeleton circle width={44} height={44} {...skeletonColors} />
-    <div className={styles.skeletonInfo}>
+    <div className={ui.grow}>
       <Skeleton width="60%" {...skeletonColors} />
       <Skeleton width="40%" {...skeletonColors} />
     </div>
-  </li>
+  </ListItem>
 );
 
 const ReactorsList = ({
@@ -55,7 +56,7 @@ const ReactorsList = ({
   }
 
   if (!reactors?.length) {
-    return <p className={styles.empty}>No reactions yet.</p>;
+    return <p className={ui.listText}>No reactions yet.</p>;
   }
   return (
     <InfiniteScrolling

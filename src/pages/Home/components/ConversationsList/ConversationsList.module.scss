@@ -19,24 +19,10 @@
 .sheet {
   @include column;
 
-  flex: 1;
-  min-width: 0;
   background: var(--page);
 
   @include below("tablet") {
     min-height: 0;
-  }
-}
-
-.archivedHeader {
-  @include row(var(--gap-row));
-
-  flex-shrink: 0;
-  height: var(--size-bar);
-  padding: 0 var(--inset-bar);
-
-  & h2 {
-    font-size: var(--text-lg);
   }
 }
 
@@ -85,11 +71,5 @@
 
   &:focus {
     background: var(--page);
-  }
-}
-
-.closed {
-  @include below("tablet") {
-    display: none;
   }
 }

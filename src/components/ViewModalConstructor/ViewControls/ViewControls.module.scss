@@ -23,8 +23,6 @@ $edge: var(--space-3);
 }
 
 .title {
-  flex: 1;
-  min-width: 0;
   // In line with the rows below it.
   padding-left: calc(var(--inset-panel) - #{$edge});
   font-size: var(--text-xl);

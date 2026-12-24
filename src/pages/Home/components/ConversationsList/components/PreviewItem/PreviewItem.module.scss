@@ -42,14 +42,6 @@
   }
 }
 
-.markers {
-  @include row(var(--gap-inline));
-}
-
-.unreadCount {
-  @include counter;
-}
-
 .muted {
   background: var(--neutral-fill);
   color: var(--on-fill);
@@ -60,19 +52,11 @@
   rotate: 45deg;
 }
 
-// Takes the place of a row and of the list's own inset around it.
 .skeleton {
-  @include row(var(--gap-row));
-
   flex-shrink: 0;
   min-height: var(--size-row);
-  padding: var(--inset-row-y) calc(var(--inset-list) + var(--inset-row-x));
 
-  & > span {
+  > span {
     display: flex;
-  }
-
-  & > div {
-    flex: 1;
   }
 }

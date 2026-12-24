@@ -1,4 +1,6 @@
+import clsx from "clsx";
 import IconButton from "@components/IconButton/IconButton";
+import ui from "@styles/ui.module.scss";
 import styles from "../../InputWrapper.module.scss";
 import { Image, Paperclip, Reply, SendHorizontal } from "lucide-react";
 import useWriteMessage from "../../hook/useWriteMessage";
@@ -96,7 +98,7 @@ const WriteMessage = () => {
       <IconButton
         icon={SendHorizontal}
         label="Send"
-        className={styles.send}
+        className={clsx(ui.accent, styles.send)}
         onClick={onSendMessage}
         disabled={!message.trim()}
       />

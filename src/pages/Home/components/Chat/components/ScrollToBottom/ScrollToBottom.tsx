@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { ArrowDown } from "lucide-react";
+import ui from "@styles/ui.module.scss";
 import styles from "./ScrollToBottom.module.scss";
 import checkIfNearBottom from "@utils/helpers/checkIfNearBottom";
 
@@ -50,12 +51,14 @@ const ScrollToBottom = ({
       onClick={onClick}
       aria-label="Go to latest message"
       tabIndex={isScrollToBottomVisible ? 0 : -1}
-      className={clsx(styles.scrollToBottom, {
+      className={clsx(ui.floating, ui.center, styles.scrollToBottom, {
         [styles.show]: isScrollToBottomVisible,
       })}
     >
       {unreadCount > 0 && (
-        <span className={styles.unreadCount}>{unreadCount}</span>
+        <span className={clsx(ui.counter, styles.unreadCount)}>
+          {unreadCount}
+        </span>
       )}
       <ArrowDown size={22} aria-hidden />
     </button>

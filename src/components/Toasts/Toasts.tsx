@@ -1,6 +1,8 @@
+import ListItemInfo from "@components/ListItem/ListItemInfo";
 import ListItem from "@components/ListItem/ListItem";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
 import styles from "./Toasts.module.scss";
 import { createPortal } from "react-dom";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
@@ -44,17 +46,17 @@ const Toasts = () => {
                 );
                 dispatch(removeToast({ id: toast.id }));
               }}
-              className={styles.toast}
+              className={clsx(ui.floating, styles.toast)}
             >
               <Avatar
                 avatarUrl={null}
                 name={toast.newMessage.sender}
                 size={36}
               />
-              <div className={styles.message}>
-                <strong>{toast.newMessage.sender}</strong>
-                <span>{toast.newMessage.text}</span>
-              </div>
+              <ListItemInfo
+                title={toast.newMessage.sender}
+                subtitle={toast.newMessage.text}
+              />
               {closeButton(toast.id)}
             </ListItem>
           );
@@ -67,10 +69,10 @@ const Toasts = () => {
             onClick={() => {
               dispatch(removeToast({ id: toast.id }));
             }}
-            className={clsx(styles.toast, styles[toast.type])}
+            className={clsx(ui.floating, styles.toast, styles[toast.type])}
           >
             <Icon size={22} aria-hidden />
-            <div className={styles.message}>{toast.message}</div>
+            <div className={ui.grow}>{toast.message}</div>
             {closeButton(toast.id)}
           </ListItem>
         );

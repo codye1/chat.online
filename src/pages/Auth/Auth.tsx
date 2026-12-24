@@ -1,3 +1,4 @@
+import ui from "@styles/ui.module.scss";
 import styles from "./Auth.module.scss";
 import { useState } from "react";
 import clsx from "clsx";
@@ -15,7 +16,7 @@ const Auth = () => {
   return (
     <main className={styles.auth}>
       <div className={styles.card}>
-        <header className={styles.header}>
+        <header className={clsx(ui.row, styles.header)}>
           <img src="/favicon.svg" alt="" width={56} height={56} />
           <h1>chat.online</h1>
           <IconButton

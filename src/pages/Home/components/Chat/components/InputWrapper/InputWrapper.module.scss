@@ -56,14 +56,9 @@
 
 .send {
   @include square(var(--size-control-lg));
-  @include accent;
 
   grid-column: 2;
   border-radius: var(--radius-lg);
-
-  &:hover:not(:disabled) {
-    background: var(--pen-hover);
-  }
 
   &:disabled {
     background: var(--page);

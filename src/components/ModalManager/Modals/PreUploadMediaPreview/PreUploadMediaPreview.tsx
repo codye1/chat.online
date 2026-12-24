@@ -1,6 +1,8 @@
+import clsx from "clsx";
 import type { LoadedFile } from "@components/InputFile/InputFile";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import Modal from "@components/Modal/Modal";
+import ui from "@styles/ui.module.scss";
 import styles from "./PreUploadMediaPreview.module.scss";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import { closeModal, setReplyMessage } from "@redux/global";
@@ -90,7 +92,7 @@ const PreUploadMediaPreview = ({
             : "Send media"
       }
       closeButton
-      className={styles.panel}
+      wide
       onClickOutside={() => {
         // Escape or a click outside first dismisses the open menu.
         if (showOptions) setShowOptions(false);
@@ -98,7 +100,7 @@ const PreUploadMediaPreview = ({
       }}
     >
       <ModalBody>
-        <div className={styles.mediaPreview}>
+        <div className={clsx(ui.photos, styles.mediaPreview)}>
           {loadedFiles.map((file, index) => (
             <div key={`${index}-${file.src}`}>
               {file.type === "image" ? (
@@ -109,7 +111,7 @@ const PreUploadMediaPreview = ({
             </div>
           ))}
         </div>
-        <div className={styles.caption}>
+        <div className={clsx(ui.textBox, styles.caption)}>
           <Textarea
             trackValue={{
               value: caption,

@@ -1,5 +1,7 @@
 import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
 import styles from "./GroupedReactions.module.scss";
+import Button from "@components/Button/Button";
 import type { GroupedReactions as GroupedReactionsType } from "@utils/types";
 import { useRef } from "react";
 import type { WheelEvent } from "react";
@@ -26,7 +28,11 @@ const GroupedReactions = ({
   };
 
   return (
-    <ul ref={listRef} className={styles.reactionsList} onWheel={handleWheel}>
+    <ul
+      ref={listRef}
+      className={clsx(ui.buttons, styles.reactionsList)}
+      onWheel={handleWheel}
+    >
       {[
         ["all", "All", allReactionsCount] as const,
         ...Object.entries(groupedReactions).map(
@@ -34,16 +40,14 @@ const GroupedReactions = ({
         ),
       ].map(([tab, label, count]) => (
         <li key={tab}>
-          <button
-            type="button"
-            className={clsx(styles.reaction, {
-              [styles.selected]: selectedTab === tab,
-            })}
+          <Button
+            size="small"
+            variant={selectedTab === tab ? "primary" : "soft"}
             aria-pressed={selectedTab === tab}
             onClick={() => onTabClick(tab)}
           >
             {label} <span>{count}</span>
-          </button>
+          </Button>
         </li>
       ))}
     </ul>

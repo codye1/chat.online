@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
+import ui from "@styles/ui.module.scss";
 import styles from "./MenuItem.module.scss";
 import clsx from "clsx";
 import { ChevronRight, type LucideIcon } from "lucide-react";
@@ -74,7 +75,7 @@ const MenuItem = ({
         aria-expanded={subContent ? isSubOpen : undefined}
       >
         {Icon && <Icon size={19} aria-hidden />}
-        <span className={styles.label}>{label}</span>
+        <span className={clsx(ui.grow, ui.truncate)}>{label}</span>
         {subContent && <ChevronRight size={16} aria-hidden />}
         {children}
       </button>

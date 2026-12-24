@@ -1,8 +1,9 @@
+import ListItem from "@components/ListItem/ListItem";
 import { useAppDispatch } from "@hooks/hooks";
 import { setConversation, setRecipient } from "@redux/global";
 import PreviewItem from "../PreviewItem/PreviewItem";
 import type { SearchResponse } from "@utils/types";
-import styles from "./SearchMenu.module.scss";
+import ui from "@styles/ui.module.scss";
 import { useConversationsQuery } from "@api/slices/Chat/chatSlice";
 import connectToConversation from "@utils/socket/actions/conversationActions/connectToConversation";
 
@@ -18,7 +19,7 @@ const SearchMenu = ({ searchResults, query, isSearching }: ISearchMenu) => {
 
   if (query.trim().length === 0) {
     return (
-      <p className={styles.notice}>
+      <p className={ui.listText}>
         Type a chat name, or a nickname to find someone new.
       </p>
     );
@@ -30,7 +31,7 @@ const SearchMenu = ({ searchResults, query, isSearching }: ISearchMenu) => {
       searchResults.global.length === 0)
   ) {
     return (
-      <p className={styles.notice}>
+      <p className={ui.listText}>
         {!searchResults || isSearching
           ? "Searching…"
           : `Nothing found for “${query}”.`}
@@ -60,7 +61,7 @@ const SearchMenu = ({ searchResults, query, isSearching }: ISearchMenu) => {
   };
 
   return (
-    <ul className={styles.results}>
+    <ul className={ui.list}>
       {searchResults.conversations.map((item) => (
         <PreviewItem
           key={item.id}
@@ -77,7 +78,7 @@ const SearchMenu = ({ searchResults, query, isSearching }: ISearchMenu) => {
 
       {searchResults.global.length > 0 && (
         <>
-          <li className={styles.globalResults}>People</li>
+          <ListItem className={ui.caption}>People</ListItem>
           {searchResults.global.map((global) => {
             if (global.type === "user") {
               return (

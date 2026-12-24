@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import ui from "@styles/ui.module.scss";
 import styles from "./ContextMenu.module.scss";
 import clsx from "clsx";
 
@@ -114,7 +115,7 @@ const ContextMenu = ({
       ref={menuRef}
       role="menu"
       tabIndex={-1}
-      className={clsx(styles.contextMenu, className)}
+      className={clsx(ui.pop, styles.contextMenu, className)}
       style={{ top: coords.top, left: coords.left }}
       onKeyDown={handleKeyDown}
       onClick={(e) => {

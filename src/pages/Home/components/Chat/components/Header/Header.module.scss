@@ -1,12 +1,7 @@
 @use "@styles" as *;
 
 .header {
-  @include row;
-
-  flex-shrink: 0;
-  height: var(--size-bar);
   margin-bottom: auto;
-  padding: 0 var(--inset-bar);
   border-bottom: var(--stroke) solid var(--line);
   background: var(--page);
 }
@@ -20,11 +15,8 @@
 }
 
 .identity {
-  @include row(var(--gap-row));
   @include focus-inside;
 
-  flex: 1;
-  min-width: 0;
   height: 100%;
   padding: 0 var(--inset-bar);
   text-align: left;
@@ -41,23 +33,11 @@
   line-height: var(--leading-tight);
 
   strong {
-    @include truncate;
-
     font-size: var(--text-lg);
     font-weight: var(--weight-semibold);
   }
 }
 
-.status {
-  @include caption;
-}
-
-// The status text takes the accent colour, so the dot would repeat it.
-.onlineDot {
-  display: none;
-}
-
-.status:has(.onlineDot),
 .activity {
   color: var(--link);
 }

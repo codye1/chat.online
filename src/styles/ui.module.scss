@@ -1,0 +1,304 @@
+@use "@styles" as *;
+
+// Ready-made looks shared by the whole app: put these classes on an element
+// before writing new styles. What a component adds in its own file always wins,
+// because this file is in a layer (their order is set in index.scss).
+
+@layer ui {
+  // ---------- layout ----------
+
+  .row {
+    @include row(var(--gap-row));
+  }
+
+  .buttons {
+    @include row(var(--gap-inline));
+  }
+
+  .stack {
+    @include column(var(--gap-section));
+  }
+
+  .center {
+    @include center;
+  }
+
+  /// Takes the free space of a row and lets its text be cut.
+  .grow {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /// The strip at the top of the list and of the chat.
+  .bar {
+    @include row;
+
+    flex-shrink: 0;
+    height: var(--size-bar);
+    padding: 0 var(--inset-bar);
+  }
+
+  /// A column of ListItems that scrolls.
+  .list {
+    @include column;
+    @include scroll-area;
+
+    padding: 0 var(--inset-list) var(--inset-list);
+
+    > li {
+      flex-shrink: 0;
+    }
+  }
+
+  /// Not shown on small screens. !important, as components set their display.
+  .wideOnly {
+    @include below("tablet") {
+      display: none !important;
+    }
+  }
+
+  // ---------- text ----------
+
+  .truncate {
+    @include truncate;
+  }
+
+  .caption {
+    @include caption;
+  }
+
+  /// Text in place of a list, in line with the rows it would have.
+  .listText {
+    padding: var(--inset-row-y) calc(var(--inset-list) + var(--inset-row-x));
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+
+  /// A label in the chat: the day, "No messages yet".
+  .note {
+    width: fit-content;
+    max-width: var(--width-text);
+    padding: var(--inset-note-y) var(--inset-note-x);
+    border-radius: var(--radius-md);
+    background: var(--service);
+    color: var(--on-service);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    text-align: center;
+  }
+
+  /// A quoted message: <strong> for the author, <span> for the text.
+  /// Set --name to colour it.
+  .quote {
+    @include column;
+    @include wash(var(--wash), var(--name, var(--link)));
+
+    min-width: 0;
+    padding: var(--inset-note-y) var(--inset-note-x);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    line-height: var(--leading-tight);
+
+    strong {
+      color: var(--name, var(--link));
+      font-weight: var(--weight-semibold);
+      overflow-wrap: anywhere;
+    }
+
+    span {
+      @include truncate;
+    }
+  }
+
+  /// A round counter, such as the number of unread messages.
+  .counter {
+    min-width: var(--size-counter);
+    height: var(--size-counter);
+    padding: 0 var(--inset-counter-x);
+    border-radius: var(--radius-round);
+    background: var(--pen);
+    color: var(--on-pen);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--size-counter);
+    text-align: center;
+  }
+
+  // ---------- surfaces ----------
+
+  /// The filled accent look of the main actions.
+  .accent {
+    background: var(--pen);
+    color: var(--on-pen);
+
+    &:hover:not(:disabled) {
+      background: var(--pen-hover);
+    }
+  }
+
+  /// Menus, notices and buttons that float over the page.
+  .floating {
+    padding: var(--inset-menu);
+    border-radius: var(--radius-md);
+    background: var(--float);
+    color: var(--ink);
+    box-shadow: var(--shadow-float);
+  }
+
+  /// A floating line of text with an icon or a button. Add to .floating.
+  .notice {
+    @include row(var(--gap-row));
+
+    padding-left: var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  /// Dims the whole window behind a dialog or the drawer.
+  .scrim {
+    position: fixed;
+    inset: 0;
+    background: var(--scrim);
+  }
+
+  // ---------- controls ----------
+
+  /// A full-width line of a dialog or the drawer: an icon and text.
+  .panelRow {
+    @include row(var(--gap-row));
+    @include focus-inside;
+
+    flex-shrink: 0;
+    width: 100%;
+    min-height: var(--size-control-lg);
+    padding: var(--inset-row-y) var(--inset-panel);
+    text-align: left;
+
+    svg {
+      color: var(--ink-soft);
+    }
+
+    &:is(button) {
+      font-weight: var(--weight-medium);
+
+      &:hover {
+        background: var(--hover);
+      }
+    }
+  }
+
+  /// An icon with a small name below it, in the rail of folders.
+  .railItem {
+    @include column(var(--gap-tight));
+    @include focus-inside;
+
+    align-items: center;
+    justify-content: center;
+    min-height: var(--size-row);
+    padding: var(--space-1);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+
+  /// The box one types in: an <input> of a .field, or a box around a textarea.
+  .field input,
+  .textBox {
+    width: 100%;
+    border: var(--stroke-thick) solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--page-2);
+    color: var(--ink);
+
+    &:focus,
+    &:has(textarea:focus) {
+      outline: none;
+      border-color: var(--link);
+    }
+  }
+
+  .textBox {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--gap-inline);
+  }
+
+  /// A label, its <input> and errors.
+  .field {
+    @include column(var(--gap-label));
+
+    label {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+    }
+
+    input {
+      height: var(--size-control-lg);
+      padding: 0 var(--inset-control-x);
+
+      &[aria-invalid]:not(:focus) {
+        border-color: var(--danger);
+      }
+
+      // Browsers paint autofilled fields themselves; an inset shadow covers it.
+      &:-webkit-autofill {
+        -webkit-text-fill-color: var(--ink);
+        box-shadow: inset 0 0 0 var(--size-control-lg) var(--page-2);
+      }
+    }
+  }
+
+  // ---------- media ----------
+
+  /// Square photos in two columns. A lone one in the last row fills the row.
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-media);
+    overflow: hidden;
+
+    > * {
+      aspect-ratio: 1;
+
+      &:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    img,
+    video {
+      @include square(100%);
+      @include wash(var(--wash));
+
+      object-fit: cover;
+    }
+  }
+
+  // ---------- motion ----------
+
+  .fade {
+    animation: fade var(--time-base) var(--ease) backwards;
+  }
+
+  .pop {
+    animation: pop var(--time-fast) var(--ease);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}

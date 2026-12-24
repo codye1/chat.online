@@ -1,62 +1,24 @@
 @use "@styles" as *;
 
-.headerButtons {
-  @include center;
-
-  gap: var(--gap-inline);
-}
-
 // The rows add their own padding, so their content lines up with the panel.
 .body {
   padding: var(--space-2) calc(var(--inset-panel) - var(--inset-row-x));
 }
 
 .participantsHeader {
-  @include row;
-
   justify-content: space-between;
   padding: 0 0 var(--space-1) var(--inset-row-x);
 }
 
 .participantsList {
   // The tallest the list gets before it scrolls.
-
   max-height: min(var(--height-participants), 40vh);
   overflow-y: auto;
 }
 
-.roleBadge {
-  @include caption;
-
-  font-weight: var(--weight-normal);
-}
-
-.removeButton {
-  height: var(--size-control-sm);
-  padding: 0 var(--inset-control-sm-x);
-  border-radius: var(--radius-sm);
-  color: var(--danger);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-
-  &:hover {
-    background: var(--danger-fill);
-    color: var(--on-fill);
-  }
-
-  @include below("tablet") {
-    height: var(--size-control);
-  }
-}
-
 // With a mouse, "Remove" appears on the row you point at.
 @include with-mouse {
-  .removeButton {
+  .participantItem:not(:hover, :focus-within) .removeButton {
     opacity: 0;
-  }
-
-  .participantItem:hover .removeButton,
-  .participantItem:focus-within .removeButton {
-    opacity: 1;
   }
 }

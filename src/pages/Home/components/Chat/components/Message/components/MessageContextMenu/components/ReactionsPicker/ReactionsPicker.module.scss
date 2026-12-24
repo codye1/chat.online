@@ -1,12 +1,7 @@
-@use "@styles" as *;
-
 .list {
-  @include floating;
-
   display: flex;
   justify-content: space-between;
   margin-bottom: var(--space-2);
-  padding: var(--inset-menu);
   border-radius: var(--radius-lg);
 }
 

@@ -1,5 +1,7 @@
+import clsx from "clsx";
 import type { ReactNode } from "react";
 import Avatar from "@components/Avatar/Avatar";
+import ui from "@styles/ui.module.scss";
 import styles from "../Header.module.scss";
 
 interface IHeaderIdentity {
@@ -15,11 +17,15 @@ const HeaderIdentity = ({
   onClick,
   children,
 }: IHeaderIdentity) => (
-  <button type="button" className={styles.identity} onClick={onClick}>
+  <button
+    type="button"
+    className={clsx(ui.row, ui.grow, styles.identity)}
+    onClick={onClick}
+  >
     <Avatar avatarUrl={avatarUrl} name={title} size={42} />
     <span className={styles.text}>
-      <strong>{title}</strong>
-      <span className={styles.status}>{children}</span>
+      <strong className={ui.truncate}>{title}</strong>
+      <span className={ui.caption}>{children}</span>
     </span>
   </button>
 );

@@ -21,10 +21,6 @@
 }
 
 .newFolder {
-  @include center;
-  @include rail-item;
-  @include focus-inside;
-
   width: 100%;
 
   // As high as the box around a folder icon; the drawing stays in the middle.

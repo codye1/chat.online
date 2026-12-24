@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
 import styles from "./Message.module.scss";
 import { Check, CheckCheck, CircleAlert, Clock3 } from "lucide-react";
 import { useRef, useState, type CSSProperties } from "react";
@@ -70,11 +71,7 @@ const Message = ({
         data-index={dataIndex}
         style={style}
       >
-        {dayLabel && (
-          <p className={styles.day}>
-            <span>{dayLabel}</span>
-          </p>
-        )}
+        {dayLabel && <p className={clsx(ui.note, styles.day)}>{dayLabel}</p>}
         <div
           className={clsx(styles.row, {
             [styles.sentByCurrentUser]: isSentByCurrentUser,
@@ -124,7 +121,7 @@ const Message = ({
             {/*TODO: make scroll on click (with better messageList)*/}
             {message.replyTo && (
               <div
-                className={styles.reply}
+                className={clsx(ui.quote, styles.reply)}
                 style={personColor(getDisplayName(message.replyTo.sender))}
               >
                 <strong>{getDisplayName(message.replyTo.sender)}</strong>

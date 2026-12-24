@@ -1,5 +1,10 @@
 @use "@styles/base";
 
+// Later layers win over earlier ones, and component styles win over them all.
+// reset: elements. parts: Button, ListItem and other small components.
+// ui: the shared classes of styles/ui.module.scss.
+@layer reset, parts, ui;
+
 // Every value of the design is set here and used everywhere through var().
 // To restyle the app, change this file; component styles hold no raw values.
 //
@@ -182,7 +187,6 @@
 
   // ========== shadows ==========
   --shadow-float: 0 4px 18px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.45));
-  --shadow-raised: 0 2px 8px rgb(0 0 0 / 0.18);
   --shadow-segment: 0 1px 3px rgb(0 0 0 / 0.14);
 
   // ========== motion ==========

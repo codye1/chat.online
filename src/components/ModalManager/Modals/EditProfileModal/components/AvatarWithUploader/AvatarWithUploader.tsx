@@ -3,6 +3,7 @@ import Button from "@components/Button/Button";
 import type { Area } from "react-easy-crop";
 import getCroppedImg from "@utils/helpers/getCroppedImg";
 import { useState } from "react";
+import { ModalActions } from "@components/Modal/ModalLayout";
 import Modal from "@components/Modal/Modal";
 import styles from "./AvatarWithUploader.module.scss";
 import Avatar from "@components/Avatar/Avatar";
@@ -72,40 +73,38 @@ const AvatarWithUploader = ({
         />
       </Avatar>
       {loadedImage && (
-        <Modal bare onClickOutside={() => setLoadedImage(null)}>
-          <div className={styles.cropperContainer}>
-            <div className={styles.cropperWrapper}>
-              <Cropper
-                image={loadedImage}
-                crop={crop}
-                zoom={zoom}
-                aspect={1}
-                classes={{ cropAreaClassName: styles.cropArea }}
-                onCropChange={setCrop}
-                onZoomChange={setZoom}
-                onCropComplete={onCropComplete}
-              />
-            </div>
-
-            {isError && (
-              <div className={styles.cropperError}>
-                <ErrorsList errors="The photo was not uploaded. Check your connection and try again." />
-              </div>
-            )}
-
-            <span className={styles.cropperButtons}>
-              <Button
-                variant="quiet"
-                onClick={() => setLoadedImage(null)}
-                disabled={isUploading}
-              >
-                Cancel
-              </Button>
-              <Button onClick={handleSaveCroppedImage} isLoading={isUploading}>
-                Save photo
-              </Button>
-            </span>
+        <Modal wide onClickOutside={() => setLoadedImage(null)}>
+          <div className={styles.cropperWrapper}>
+            <Cropper
+              image={loadedImage}
+              crop={crop}
+              zoom={zoom}
+              aspect={1}
+              classes={{ cropAreaClassName: styles.cropArea }}
+              onCropChange={setCrop}
+              onZoomChange={setZoom}
+              onCropComplete={onCropComplete}
+            />
           </div>
+
+          {isError && (
+            <div className={styles.cropperError}>
+              <ErrorsList errors="The photo was not uploaded. Check your connection and try again." />
+            </div>
+          )}
+
+          <ModalActions className={styles.cropperButtons}>
+            <Button
+              variant="quiet"
+              onClick={() => setLoadedImage(null)}
+              disabled={isUploading}
+            >
+              Cancel
+            </Button>
+            <Button onClick={handleSaveCroppedImage} isLoading={isUploading}>
+              Save photo
+            </Button>
+          </ModalActions>
         </Modal>
       )}
     </>

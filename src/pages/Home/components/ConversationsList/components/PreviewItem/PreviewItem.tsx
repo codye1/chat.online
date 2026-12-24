@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
 import styles from "./PreviewItem.module.scss";
 import Avatar from "@components/Avatar/Avatar";
 import {
@@ -87,7 +88,7 @@ const PreviewItemBase = ({
             {isMuted && <BellOff size={13} aria-label="Muted" />}
             {formatPreviewTime(meta.lastMessageTime)}
           </time>
-          <div className={styles.markers}>
+          <div className={ui.buttons}>
             {isPinned && (
               <Pin
                 size={16}
@@ -97,7 +98,7 @@ const PreviewItemBase = ({
             )}
             {meta.unreadMessagesCount > 0 && (
               <span
-                className={clsx(styles.unreadCount, {
+                className={clsx(ui.counter, {
                   [styles.muted]: isMuted,
                 })}
               >

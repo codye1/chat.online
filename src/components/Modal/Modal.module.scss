@@ -1,15 +1,10 @@
-@use "@styles" as *;
-
 .modal {
-  position: fixed;
-  inset: 0;
   z-index: var(--z-modal);
   display: flex;
   align-items: safe center;
   justify-content: center;
   padding: var(--inset-screen);
   overflow-y: auto;
-  background: var(--scrim);
   color: var(--ink);
 }
 
@@ -27,15 +22,14 @@
   overflow: hidden;
 }
 
-// Shared layout for modal content
-.body {
-  @include column(var(--gap-section));
+.wide {
+  width: var(--width-dialog-wide);
+}
 
+.body {
   padding: var(--space-2) var(--inset-panel) var(--inset-panel);
 }
 
 .actions {
-  display: flex;
   justify-content: flex-end;
-  gap: var(--gap-inline);
 }

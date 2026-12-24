@@ -1,4 +1,7 @@
+import clsx from "clsx";
+import Button from "@components/Button/Button";
 import Spinner from "@components/Spinner/Spinner";
+import ui from "@styles/ui.module.scss";
 import styles from "./SocketConnection.module.scss";
 import { useSocketConnection } from "@hooks/useSocketConnection";
 
@@ -12,9 +15,17 @@ const SocketConnection = () => {
 
   return (
     !isConnected && (
-      <div className={styles.connectionStatus} role="status">
+      <div
+        className={clsx(
+          ui.floating,
+          ui.notice,
+          ui.fade,
+          styles.connectionStatus,
+        )}
+        role="status"
+      >
         <Spinner />
-        <p>
+        <p className={ui.grow}>
           <strong>Connecting</strong>
           {reconnectAttempts > 0 && (
             <span>
@@ -24,7 +35,9 @@ const SocketConnection = () => {
             </span>
           )}
         </p>
-        <button onClick={reconnectNow}>Try now</button>
+        <Button variant="quiet" size="small" onClick={reconnectNow}>
+          Try now
+        </Button>
       </div>
     )
   );

@@ -2,7 +2,7 @@ import Modal from "@components/Modal/Modal";
 import { ModalActions, ModalBody } from "@components/Modal/ModalLayout";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
-import styles from "./CreateGroupModal.module.scss";
+import ui from "@styles/ui.module.scss";
 import InputWithLabel from "@components/InputWithLabel/InputWithLabel";
 import ErrorsList from "@components/ErrorsList/ErrorsList";
 import Button from "@components/Button/Button";
@@ -33,7 +33,7 @@ const CreateGroupModal = () => {
       closeButton
     >
       <ModalBody>
-        <div className={styles.identity}>
+        <div className={ui.row}>
           <AvatarWithUploader
             onUpload={(result) => setUploadedImg(result.secure_url)}
             size={72}
@@ -44,7 +44,7 @@ const CreateGroupModal = () => {
             label="Group name"
             name="conversationTitle"
             value={title}
-            className={styles.titleInput}
+            className={ui.grow}
             onChange={(e) => setTitle(e.target.value)}
           />
         </div>
@@ -53,7 +53,7 @@ const CreateGroupModal = () => {
           onSelectedUsersChange={setSelectedUsers}
         />
         {isIncomplete && (
-          <p className={styles.hint}>
+          <p className={ui.caption}>
             A group needs a photo, a name and at least one other person.
           </p>
         )}

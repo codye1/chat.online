@@ -1,20 +1,22 @@
 @use "@styles" as *;
 
-// :where() lets the class passed by a parent override these defaults.
-:where(.item) {
-  @include row(var(--gap-row));
+@layer parts {
+  .item {
+    @include row(var(--gap-row));
+    @include focus-inside;
 
-  padding: var(--inset-row-y) var(--inset-row-x);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-}
+    padding: var(--inset-row-y) var(--inset-row-x);
+    border-radius: var(--radius-md);
 
-:where(.item:hover) {
-  background: var(--hover);
-}
+    // Only a row one can click.
+    &[tabindex] {
+      cursor: pointer;
 
-.item {
-  @include focus-inside;
+      &:hover {
+        background: var(--hover);
+      }
+    }
+  }
 }
 
 .info {

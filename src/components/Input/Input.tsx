@@ -1,5 +1,5 @@
 import ErrorsList from "@components/ErrorsList/ErrorsList";
-import styles from "./Input.module.scss";
+import ui from "@styles/ui.module.scss";
 import type { ChangeEvent } from "react";
 import clsx from "clsx";
 import { type KeyboardEvent } from "react";
@@ -38,10 +38,9 @@ const Input = ({
   onKeyDown,
 }: IInput) => {
   return (
-    <div className={clsx(styles.field, className)}>
+    <div className={clsx(ui.field, className)}>
       {!hideLabel && <label htmlFor={name}>{label}</label>}
       <input
-        className={styles.input}
         type={type}
         value={trackValue?.value}
         onChange={trackValue?.onChange}

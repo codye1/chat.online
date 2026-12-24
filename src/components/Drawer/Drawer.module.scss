@@ -1,24 +1,18 @@
+@use "@styles" as *;
+
 .drawer {
-  position: fixed;
-  inset: 0;
   z-index: var(--z-drawer);
-  background: var(--scrim);
-  animation: fade var(--time-base) var(--ease);
 }
 
 .drawerContent {
-  display: flex;
+  @include column;
+
   width: min(var(--width-drawer), 86vw);
   height: 100%;
   background: var(--page);
+  color: var(--ink);
   overflow: hidden auto;
   animation: slide var(--time-base) var(--ease-slide);
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
 }
 
 @keyframes slide {

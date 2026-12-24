@@ -1,3 +1,5 @@
+import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
 import styles from "./ConversationFoldersList.module.scss";
 import { useRef, useState } from "react";
 import type { WheelEvent } from "react";
@@ -158,7 +160,7 @@ const ConversationFoldersList = ({
         <li>
           <button
             type="button"
-            className={styles.newFolder}
+            className={clsx(ui.railItem, styles.newFolder)}
             title="New folder"
             onClick={() => dispatch(openModal({ type: "createFolder" }))}
           >

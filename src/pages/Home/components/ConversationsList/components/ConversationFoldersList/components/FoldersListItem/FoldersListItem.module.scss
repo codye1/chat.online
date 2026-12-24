@@ -1,8 +1,6 @@
 @use "@styles" as *;
 
 .folder {
-  @include rail-item;
-
   border-radius: 0;
   background: var(--rail);
   text-align: center;
@@ -44,15 +42,9 @@
 }
 
 .icon {
-  @include center;
-
   width: var(--size-control-lg);
   height: var(--size-control-sm);
   border-radius: var(--radius-md);
-
-  @include below("tablet") {
-    display: none;
-  }
 }
 
 // Two lines in the rail, one in a pill.

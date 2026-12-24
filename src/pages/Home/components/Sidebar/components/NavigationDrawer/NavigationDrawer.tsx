@@ -1,5 +1,6 @@
 import Avatar from "@components/Avatar/Avatar";
 import Drawer from "@components/Drawer/Drawer";
+import ui from "@styles/ui.module.scss";
 import styles from "./NavigationDrawer.module.scss";
 import clsx from "clsx";
 import { CircleUser, LogOut, Moon, UsersRound } from "lucide-react";
@@ -20,7 +21,7 @@ const NavigationDrawer = ({ onClickOutside }: INavigationDrawer) => {
   const user = useAppSelector((state) => state.auth.user);
 
   return (
-    <Drawer onClickOutside={onClickOutside} contentClass={styles.drawerContent}>
+    <Drawer onClickOutside={onClickOutside}>
       <header className={styles.drawerHeader}>
         <Avatar
           avatarUrl={user.avatarUrl}
@@ -29,12 +30,12 @@ const NavigationDrawer = ({ onClickOutside }: INavigationDrawer) => {
         />
         <div>
           <h2>{getDisplayName(user)}</h2>
-          <p>@{user.nickname}</p>
+          <p className={ui.caption}>@{user.nickname}</p>
         </div>
       </header>
       <button
         type="button"
-        className={styles.item}
+        className={ui.panelRow}
         onClick={() => {
           dispatch(
             openModal({
@@ -52,7 +53,7 @@ const NavigationDrawer = ({ onClickOutside }: INavigationDrawer) => {
       </button>
       <button
         type="button"
-        className={styles.item}
+        className={ui.panelRow}
         onClick={() => {
           dispatch(
             openModal({
@@ -69,7 +70,7 @@ const NavigationDrawer = ({ onClickOutside }: INavigationDrawer) => {
         type="button"
         role="switch"
         aria-checked={theme === "dark"}
-        className={styles.item}
+        className={ui.panelRow}
         onClick={toggleTheme}
       >
         <Moon size={22} strokeWidth={1.75} aria-hidden />
@@ -78,7 +79,7 @@ const NavigationDrawer = ({ onClickOutside }: INavigationDrawer) => {
       </button>
       <button
         type="button"
-        className={clsx(styles.item, styles.logout)}
+        className={clsx(ui.panelRow, styles.logout)}
         onClick={() => {
           logout();
         }}

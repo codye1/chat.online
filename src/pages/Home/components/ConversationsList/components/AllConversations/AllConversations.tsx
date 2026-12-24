@@ -6,7 +6,7 @@ import sortConversations from "./utils/sortConversations";
 import useFolderConversations from "@hooks/useFolderConversations";
 import { useMemo } from "react";
 import InfiniteScrolling from "@components/InfiniteScrolling/InfiniteScrolling";
-import styles from "./AllConversationsList.module.scss";
+import ui from "@styles/ui.module.scss";
 import ConversationContextMenu from "../ConversationContextMenu/ConversationContextMenu";
 import { Archive } from "lucide-react";
 import { dndSensors, keepFocusAfterKeyboardDrop } from "@utils/dndSensors";
@@ -92,12 +92,12 @@ const AllConversations = ({ setView, activeFolderId }: IAllConversations) => {
           <PreviewItemSkeleton key={index} />
         ))}
       {conversationsState.error && (
-        <p className={styles.notice}>
+        <p className={ui.listText}>
           Your chats did not load. Refresh the page to try again.
         </p>
       )}
       {isEmpty && (
-        <p className={styles.notice}>
+        <p className={ui.listText}>
           {activeFolderId === "ACTIVE"
             ? "No chats yet. Search for a person above to start one."
             : "This folder is empty. Right-click a chat and choose “Add to folder”."}
@@ -190,7 +190,7 @@ const AllConversations = ({ setView, activeFolderId }: IAllConversations) => {
           onBottomReached={() => {
             conversationsState.loadMore();
           }}
-          className={styles.conversationsList}
+          className={ui.list}
         >
           {showArchive && (
             <PreviewItem

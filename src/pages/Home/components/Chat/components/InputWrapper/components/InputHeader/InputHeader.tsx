@@ -1,6 +1,8 @@
+import clsx from "clsx";
 import type { LucideIcon } from "lucide-react";
 import { X } from "lucide-react";
 import IconButton from "@components/IconButton/IconButton";
+import ui from "@styles/ui.module.scss";
 import styles from "./InputHeader.module.scss";
 
 interface IInputHeader {
@@ -17,10 +19,10 @@ const InputHeader = ({
   onCancel,
 }: IInputHeader) => {
   return (
-    <div className={styles.header}>
+    <div className={clsx(ui.row, styles.header)}>
       {/*TODO: On click scroll to selected message */}
       <Icon size={20} aria-hidden />
-      <div className={styles.text}>
+      <div className={clsx(ui.quote, ui.grow)}>
         <strong>{label}</strong>
         <span>{description}</span>
       </div>

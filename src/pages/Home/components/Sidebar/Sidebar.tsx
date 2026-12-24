@@ -1,4 +1,6 @@
+import clsx from "clsx";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
+import ui from "@styles/ui.module.scss";
 import styles from "./Sidebar.module.scss";
 import { Menu } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -25,7 +27,7 @@ const Sidebar = ({ children }: { children: ReactNode }) => {
       {children}
       <button
         type="button"
-        className={styles.profile}
+        className={clsx(ui.wideOnly, styles.profile)}
         aria-label="View profile"
         title={getDisplayName(user)}
         onClick={() =>

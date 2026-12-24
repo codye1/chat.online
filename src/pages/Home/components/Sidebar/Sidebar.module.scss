@@ -31,8 +31,4 @@
   margin: var(--space-3) auto;
   // Follows the avatar inside.
   border-radius: var(--radius-avatar);
-
-  @include below("tablet") {
-    display: none;
-  }
 }

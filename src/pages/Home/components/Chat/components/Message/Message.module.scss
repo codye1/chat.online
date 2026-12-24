@@ -7,25 +7,21 @@
   left: 0;
   width: 100%;
   padding-top: var(--gap-messages);
+
+  // Messages from one person in a row read as one stack: the corners where they
+  // meet, on that person's side, are tight.
+  --corner-top: var(--radius-xs);
+  --corner-bottom: var(--radius-xs);
 }
 
 .startsBlock {
+  --corner-top: var(--radius-bubble);
+
   padding-top: var(--gap-blocks);
 }
 
 .day {
-  padding: var(--space-2) 0 var(--space-3);
-  text-align: center;
-
-  span {
-    display: inline-block;
-    padding: var(--inset-note-y) var(--inset-note-x);
-    border-radius: var(--radius-sm);
-    background: var(--service);
-    color: var(--on-service);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-  }
+  margin: var(--space-2) auto var(--space-3);
 }
 
 .row {
@@ -74,31 +70,19 @@
   min-width: 0;
   max-width: min(80%, var(--width-bubble));
   padding: var(--inset-bubble-y) var(--inset-bubble-x);
-  border-radius: var(--radius-bubble);
+  border-radius: var(--corner-top) var(--radius-bubble) var(--radius-bubble)
+    var(--corner-bottom);
   background: var(--bubble);
   color: var(--bubble-ink);
 }
 
-// Messages from one person in a row read as one stack: the corners where they
-// meet, on that person's side, are tight.
-.messageWrapper:not(.startsBlock) .message {
-  border-top-left-radius: var(--radius-xs);
+.endsBlock {
+  --corner-bottom: var(--radius-bubble);
 }
 
-.message:not(.endsBlock) {
-  border-bottom-left-radius: var(--radius-xs);
-}
-
-.sentByCurrentUser {
-  .message:not(.endsBlock) {
-    border-bottom-right-radius: var(--radius-xs);
-    border-bottom-left-radius: var(--radius-bubble);
-  }
-
-  .messageWrapper:not(.startsBlock) & .message {
-    border-top-left-radius: var(--radius-bubble);
-    border-top-right-radius: var(--radius-xs);
-  }
+.sentByCurrentUser .message {
+  border-radius: var(--radius-bubble) var(--corner-top) var(--corner-bottom)
+    var(--radius-bubble);
 }
 
 .withMedia {
@@ -129,26 +113,6 @@
 
   @include below("tablet") {
     @include touch-area(var(--space-3), var(--space-1));
-  }
-}
-
-.reply {
-  @include column;
-  @include wash(var(--wash), var(--name));
-
-  padding: var(--inset-note-y) var(--inset-note-x);
-  border-radius: var(--radius-md);
-  font-size: var(--text-sm);
-  line-height: var(--leading-tight);
-
-  strong {
-    color: var(--name);
-    font-weight: var(--weight-semibold);
-    overflow-wrap: anywhere;
-  }
-
-  span {
-    @include truncate;
   }
 }
 

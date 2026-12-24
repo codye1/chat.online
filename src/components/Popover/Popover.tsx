@@ -1,5 +1,6 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import ui from "@styles/ui.module.scss";
 import styles from "./Popover.module.scss";
 import clsx from "clsx";
 
@@ -140,7 +141,7 @@ const Popover = ({
     <div
       ref={popoverRef}
       role="dialog"
-      className={clsx(styles.popover, styles[placement], className)}
+      className={clsx(ui.pop, styles.popover, className)}
       style={{ top: coords.top, left: coords.left }}
     >
       {children}

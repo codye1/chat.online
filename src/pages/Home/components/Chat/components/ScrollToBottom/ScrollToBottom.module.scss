@@ -1,7 +1,6 @@
 @use "@styles" as *;
 
 .scrollToBottom {
-  @include center;
   @include square(var(--size-touch));
 
   position: absolute;
@@ -9,9 +8,7 @@
   bottom: var(--space-2);
   z-index: var(--z-chat-button);
   border-radius: var(--radius-lg);
-  background: var(--float);
   color: var(--ink-soft);
-  box-shadow: var(--shadow-raised);
   opacity: 0;
   pointer-events: none;
   transform: translateY(var(--shift));
@@ -27,8 +24,6 @@
 }
 
 .unreadCount {
-  @include counter;
-
   position: absolute;
   top: calc(-1 * var(--space-2));
   right: calc(-1 * var(--space-2));

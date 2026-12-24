@@ -29,11 +29,11 @@ const Lightbox = ({ media }: ILightbox) => {
           }}
         />
       </div>
-      <div className={styles.lightbox}>
+      <div className={styles.media}>
         {media.type === "image" ? (
-          <img src={media.src} alt={media.filename} className={styles.image} />
+          <img src={media.src} alt={media.filename} />
         ) : (
-          <video src={media.src} controls className={styles.video} autoPlay />
+          <video src={media.src} controls autoPlay />
         )}
       </div>
     </Modal>

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useAppSelector } from "@hooks/hooks";
 import { useCallback, type Dispatch, type SetStateAction } from "react";
 import { useGetMessagesQuery } from "@api/slices/Chat/chatSlice";
@@ -6,6 +7,7 @@ import useHandleUnreadMessages from "./hook/useHandleUnreadMessages";
 import Button from "@components/Button/Button";
 import VList, { type VListSnapshot } from "../VList/VList";
 import resetUnreadMessagesCount from "@utils/helpers/resetUnreadMessagesCount";
+import ui from "@styles/ui.module.scss";
 import styles from "./Messages.module.scss";
 import MessageSkeleton from "../Message/MessageSkeleton";
 import Message from "../Message/Message";
@@ -75,7 +77,7 @@ const Messages = ({ conversation, pages, setPages, snapshots }: IMessages) => {
 
   if (isError && !data) {
     return (
-      <div className={styles.error}>
+      <div className={clsx(ui.floating, ui.stack, styles.error)}>
         <p>Messages did not load.</p>
         <Button variant="quiet" onClick={refetch}>
           Try again
@@ -86,15 +88,20 @@ const Messages = ({ conversation, pages, setPages, snapshots }: IMessages) => {
   return (
     <div className={styles.container}>
       {isError && (
-        <div className={styles.pageError} role="alert">
+        <div
+          className={clsx(ui.floating, ui.notice, styles.pageError)}
+          role="alert"
+        >
           <span>Some messages did not load.</span>
-          <button type="button" onClick={refetch}>
+          <Button variant="quiet" size="small" onClick={refetch}>
             Try again
-          </button>
+          </Button>
         </div>
       )}
       {data?.items.length === 0 && !isFetching && (
-        <p className={styles.empty}>No messages yet. Write the first one.</p>
+        <p className={clsx(ui.note, styles.empty)}>
+          No messages yet. Write the first one.
+        </p>
       )}
       {data && (
         <VList

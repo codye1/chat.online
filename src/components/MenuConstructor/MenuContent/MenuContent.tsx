@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./MenuContent.module.scss";
+import ui from "@styles/ui.module.scss";
 import clsx from "clsx";
 
 interface IMenuContent {
@@ -8,7 +8,7 @@ interface IMenuContent {
 }
 
 const MenuContent = ({ children, className }: IMenuContent) => {
-  return <ul className={clsx(styles.content, className)}>{children}</ul>;
+  return <ul className={clsx(ui.floating, className)}>{children}</ul>;
 };
 
 export default MenuContent;

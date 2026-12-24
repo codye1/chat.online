@@ -1,10 +1,5 @@
 @use "@styles" as *;
 
-.drawerContent {
-  flex-direction: column;
-  color: var(--ink);
-}
-
 .drawerHeader {
   @include column(var(--gap-row));
 
@@ -15,29 +10,6 @@
   h2 {
     font-size: var(--text-base);
     overflow-wrap: anywhere;
-  }
-
-  p {
-    @include caption;
-  }
-}
-
-.item {
-  @include row(var(--gap-row));
-  @include focus-inside;
-
-  flex-shrink: 0;
-  min-height: var(--size-control-lg);
-  padding: 0 var(--inset-panel);
-  font-weight: var(--weight-medium);
-  text-align: left;
-
-  svg {
-    color: var(--ink-soft);
-  }
-
-  &:hover {
-    background: var(--hover);
   }
 }
 

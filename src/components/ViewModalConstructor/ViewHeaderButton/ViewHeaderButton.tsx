@@ -1,5 +1,5 @@
+import Button from "@components/Button/Button";
 import type { LucideIcon } from "lucide-react";
-import clsx from "clsx";
 import styles from "./ViewHeaderButton.module.scss";
 
 interface IViewHeaderButton {
@@ -15,14 +15,14 @@ const ViewHeaderButton = ({
   danger,
 }: IViewHeaderButton) => {
   return (
-    <button
-      type="button"
-      className={clsx(styles.headerButton, danger && styles.danger)}
+    <Button
+      variant={danger ? "softDanger" : "soft"}
+      className={styles.headerButton}
       onClick={onClick}
     >
       <Icon size={22} aria-hidden />
       {title}
-    </button>
+    </Button>
   );
 };
 

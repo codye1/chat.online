@@ -1,8 +1,0 @@
-@use "@styles" as *;
-
-.content {
-  @include floating;
-
-  padding: var(--inset-menu);
-  border-radius: var(--radius-md);
-}

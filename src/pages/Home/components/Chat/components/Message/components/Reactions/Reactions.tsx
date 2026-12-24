@@ -32,7 +32,7 @@ const Reactions = ({
               }}
             >
               <div>{key}</div>
-              <div className={styles.count}>{group.count}</div>
+              <div>{group.count}</div>
             </button>
           ))}
         </div>

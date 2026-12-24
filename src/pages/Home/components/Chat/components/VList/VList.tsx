@@ -315,11 +315,7 @@ const VList = ({
         onTouchMove={handleUserInteraction}
         onPointerDown={handleUserInteraction}
       >
-        {hasMoreUp && (
-          <div ref={beforeInView.ref} className={styles.sentinel}>
-            {topSentinel}
-          </div>
-        )}
+        {hasMoreUp && <div ref={beforeInView.ref}>{topSentinel}</div>}
 
         <div>
           <div
@@ -334,11 +330,7 @@ const VList = ({
           </div>
         </div>
 
-        {hasMoreDown && (
-          <div ref={afterInView.ref} className={styles.sentinel}>
-            {bottomSentinel}
-          </div>
-        )}
+        {hasMoreDown && <div ref={afterInView.ref}>{bottomSentinel}</div>}
       </div>
       <ScrollToBottom
         component={vlistRef.current}

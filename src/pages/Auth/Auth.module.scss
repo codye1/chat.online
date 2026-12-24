@@ -32,8 +32,6 @@
 }
 
 .header {
-  @include row(var(--gap-row));
-
   h1 {
     font-size: var(--text-2xl);
     font-weight: var(--weight-bold);

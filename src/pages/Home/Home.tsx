@@ -1,3 +1,4 @@
+import ui from "@styles/ui.module.scss";
 import styles from "./Home.module.scss";
 import clsx from "clsx";
 import Chat from "./components/Chat/Chat";
@@ -11,9 +12,9 @@ const Home = () => {
   );
 
   return (
-    <main className={clsx(styles.home, isListOpen && styles.listOpen)}>
+    <main className={styles.home}>
       <ConversationsList />
-      <div className={styles.page}>
+      <div className={clsx(ui.grow, isListOpen && ui.wideOnly)}>
         <Chat />
       </div>
       <SocketConnection />

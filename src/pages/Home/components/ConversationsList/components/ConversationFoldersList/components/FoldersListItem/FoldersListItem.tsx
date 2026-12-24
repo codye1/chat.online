@@ -1,4 +1,5 @@
 import { useCallback, type LiHTMLAttributes, type Ref } from "react";
+import ui from "@styles/ui.module.scss";
 import styles from "./FoldersListItem.module.scss";
 import clsx from "clsx";
 import { useSortable } from "@dnd-kit/react/sortable";
@@ -38,6 +39,7 @@ const FoldersListItemBase = ({
       title={folder.title}
       aria-pressed={activeFolder === folder.id}
       className={clsx(
+        ui.railItem,
         styles.folder,
         { [styles.active]: activeFolder === folder.id },
         className,
@@ -45,7 +47,7 @@ const FoldersListItemBase = ({
       onClick={() => onFolderClick(folder.id)}
       {...restListItemProps}
     >
-      <span className={styles.icon}>
+      <span className={clsx(ui.center, ui.wideOnly, styles.icon)}>
         <Icon size={22} strokeWidth={1.9} aria-hidden />
       </span>
       <span className={styles.title}>{folder.title}</span>

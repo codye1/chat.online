@@ -1,5 +1,7 @@
+import clsx from "clsx";
 import useEditMessage from "../../hook/useEditMessage";
 import IconButton from "@components/IconButton/IconButton";
+import ui from "@styles/ui.module.scss";
 import styles from "../../InputWrapper.module.scss";
 import { Check, Image, ImageUp, Paperclip, Pencil } from "lucide-react";
 import { useAppDispatch } from "@hooks/hooks";
@@ -109,7 +111,7 @@ const EditMessage = ({
       <IconButton
         icon={Check}
         label="Save changes"
-        className={styles.send}
+        className={clsx(ui.accent, styles.send)}
         onClick={onConfirmEdit}
         disabled={!editingValue.trim() || editingValue === messageToEdit.text}
       />
