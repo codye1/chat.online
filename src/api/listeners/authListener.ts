@@ -61,8 +61,10 @@ export const addAuthListeners = (startAppListening: AppStartListening) => {
 
   startAppListening({
     matcher: authSlice.endpoints.refresh.matchRejected,
-    effect: async (_action, api) => {
-      clearSession(api);
+    effect: async (action, api) => {
+      // Only the server can end the session. A lost connection or a restarting
+      // server must not log the user out.
+      if (action.payload?.status === 401) clearSession(api);
     },
   });
 };

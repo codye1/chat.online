@@ -56,7 +56,6 @@ export const {
   useRegisterMutation,
   useLogoutMutation,
   useGoogleLoginMutation,
-  useRefreshMutation,
 } = authSlice;
 
 export default authSlice;
