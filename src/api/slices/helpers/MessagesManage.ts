@@ -86,4 +86,20 @@ const getMessagesState = (conversationId: string) => {
   })(state)?.data;
 };
 
-export { updateMessages, addOptimisticMessage, getMessages, getMessagesState };
+/** Replaces everything loaded in a conversation with a fresh first page. */
+const refetchMessages = (conversationId: string) => {
+  store.dispatch(
+    chatSlice.endpoints.getMessages.initiate(
+      { conversationId },
+      { forceRefetch: true, subscribe: false },
+    ),
+  );
+};
+
+export {
+  refetchMessages,
+  updateMessages,
+  addOptimisticMessage,
+  getMessages,
+  getMessagesState,
+};

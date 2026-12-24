@@ -4,7 +4,10 @@ import {
   updateConversationsState,
   upsertConversation,
 } from "@api/slices/helpers/ConversationsManage";
-import { getMessagesState } from "@api/slices/helpers/MessagesManage";
+import {
+  getMessagesState,
+  refetchMessages,
+} from "@api/slices/helpers/MessagesManage";
 import { setConversation } from "@redux/global";
 import type { RootState } from "@redux/store";
 import store from "@redux/store";
@@ -104,19 +107,28 @@ const onNewConversation = (data: CreateOnLastSeenAtUpdateData) => {
   connectToConversation([conversation.id]);
   updateConversationsState((draft) => {
     draft.byId[conversation.id] = conversation;
-    draft.activeIds.unpinned.unshift(conversation.id);
+    const isListed = [draft.activeIds, draft.archivedIds].some(
+      ({ pinned, unpinned }) =>
+        pinned.includes(conversation.id) || unpinned.includes(conversation.id),
+    );
+    if (!isListed) draft.activeIds.unpinned.unshift(conversation.id);
   });
   upsertConversation(conversation);
-  upsertMessages(conversation.id, {
-    items: migratedMessages.length
-      ? migratedMessages
-      : firstMessage
-        ? [firstMessage]
-        : [],
-    hasMoreUp: false,
-    hasMoreDown: false,
-    fromUser: migratedMessages.length > 0,
-  });
+
+  if (firstMessage) {
+    // Just created, so these are all of its messages.
+    upsertMessages(conversation.id, {
+      items: migratedMessages.length ? migratedMessages : [firstMessage],
+      hasMoreUp: false,
+      hasMoreDown: false,
+      fromUser: migratedMessages.length > 0,
+    });
+  } else if (getMessagesState(conversation.id)) {
+    // Added again to a group: the messages loaded back then are out of date.
+    refetchMessages(conversation.id);
+  }
+  // Otherwise the messages load when the conversation is opened. A group the
+  // user was added to may already have a history.
 
   if (shouldReplaceTempConversation) {
     dispatch(setConversation({ conversationId: conversation.id }));

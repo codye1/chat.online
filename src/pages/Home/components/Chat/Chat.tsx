@@ -5,7 +5,9 @@ import { useAppSelector } from "@hooks/hooks";
 import Header from "./components/Header/Header";
 import Messages, { type MessagesPage } from "./components/Messages/Messages";
 import type { VListSnapshot } from "./components/VList/VList";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import socket from "@utils/socket/socket";
+import type { Conversation } from "@utils/types";
 
 const Chat = () => {
   // Kept here because Messages unmounts whenever no conversation is open.
@@ -17,6 +19,18 @@ const Chat = () => {
     { recipientId, conversationId },
     { skip: !conversationId && !recipientId },
   );
+
+  // A conversation the user is added to again starts from its first page.
+  useEffect(() => {
+    const forgetPlace = ({ conversation }: { conversation: Conversation }) => {
+      snapshots.delete(conversation.id);
+      setPages(({ [conversation.id]: _, ...others }) => others);
+    };
+    socket.on("conversation:new", forgetPlace);
+    return () => {
+      socket.off("conversation:new", forgetPlace);
+    };
+  }, [snapshots]);
 
   if (!conversationId && !recipientId) {
     return (
