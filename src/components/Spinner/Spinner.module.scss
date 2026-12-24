@@ -1,0 +1,9 @@
+.spinner {
+  animation: spin var(--time-spin) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

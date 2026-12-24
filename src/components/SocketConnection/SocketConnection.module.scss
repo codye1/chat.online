@@ -1,0 +1,62 @@
+@use "@styles" as *;
+
+.connectionStatus {
+  @include floating;
+  @include row(var(--gap-row));
+
+  position: fixed;
+  bottom: var(--space-3);
+  // Beside the folder rail.
+  left: calc(var(--width-rail) + var(--space-3));
+  z-index: var(--z-notice);
+  padding: var(--space-2);
+  padding-left: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  // Waits a moment, so a normal page load does not flash the notice.
+  animation: appear var(--time-base) var(--ease) var(--time-notice-delay)
+    backwards;
+
+  & p {
+    @include column;
+    @include steady-digits;
+
+    line-height: var(--leading-tight);
+  }
+
+  & button {
+    height: var(--size-control-sm);
+    padding: 0 var(--inset-control-sm-x);
+    border-radius: var(--radius-sm);
+    color: var(--link);
+    font-weight: var(--weight-semibold);
+
+    &:hover {
+      @include wash(var(--wash));
+    }
+  }
+
+  // Above the message field and its padding, so typing stays possible.
+  @include below("tablet") {
+    right: var(--space-2);
+    bottom: calc(
+      var(--size-control-lg) + 2 * var(--space-2) + var(--space-3) +
+        env(safe-area-inset-bottom)
+    );
+    left: var(--space-2);
+
+    & p {
+      flex: 1;
+    }
+
+    & button {
+      height: var(--size-control);
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

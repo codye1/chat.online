@@ -1,5 +1,5 @@
 import ErrorsList from "@components/ErrorsList/ErrorsList";
-import styles from "./Input.module.css";
+import styles from "./Input.module.scss";
 import type { ChangeEvent } from "react";
 import clsx from "clsx";
 import { type KeyboardEvent } from "react";

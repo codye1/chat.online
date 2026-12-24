@@ -1,4 +1,4 @@
-import styles from "./InputFile.module.css";
+import styles from "./InputFile.module.scss";
 
 type FileType = "image" | "video" | "other";
 

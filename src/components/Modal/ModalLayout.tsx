@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
-import styles from "./Modal.module.css";
+import styles from "./Modal.module.scss";
 
 interface IModalSlot {
   children: ReactNode;

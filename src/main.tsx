@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/onest";
-import "./index.css";
+import "./index.scss";
 import App from "./App.tsx";
 import { Provider } from "react-redux";
 import store from "./redux/store.ts";

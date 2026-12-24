@@ -1,4 +1,4 @@
-import styles from "./Auth.module.css";
+import styles from "./Auth.module.scss";
 import { useState } from "react";
 import clsx from "clsx";
 import { Moon, Sun } from "lucide-react";

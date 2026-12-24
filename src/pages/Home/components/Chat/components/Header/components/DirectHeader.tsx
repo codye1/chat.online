@@ -1,7 +1,7 @@
 import socket from "@utils/socket/socket";
 import type { DirectConversation } from "@utils/types";
 import { useEffect } from "react";
-import styles from "../Header.module.css";
+import styles from "../Header.module.scss";
 import getOnlineStatus from "@utils/helpers/getOnlineStatus";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal } from "@redux/global";

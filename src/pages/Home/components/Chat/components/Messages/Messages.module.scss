@@ -1,0 +1,85 @@
+@use "@styles" as *;
+
+.container {
+  // Keeps a readable column in the middle of a wide window. Percents resolve
+  // where it is used: here and in ScrollToBottom.
+  --inset-column: max(var(--inset-screen), 50% - var(--width-chat) / 2);
+
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.messages {
+  padding: 0 var(--inset-column);
+
+  @include below("tablet") {
+    padding-inline: var(--space-3);
+  }
+}
+
+.overlay {
+  @include cover;
+  @include column;
+
+  z-index: var(--z-chat-cover);
+  justify-content: flex-end;
+  padding: 0 var(--inset-column) var(--space-2);
+  background: var(--wall);
+  overflow: hidden;
+
+  @include below("tablet") {
+    padding-inline: var(--space-3);
+  }
+}
+
+.error {
+  @include column(var(--space-3));
+
+  align-items: center;
+  margin: auto;
+  padding: var(--inset-panel);
+  border-radius: var(--radius-lg);
+  background: var(--page);
+}
+
+.empty {
+  @include cover;
+  @include square(fit-content);
+
+  margin: auto;
+  padding: var(--inset-note-y) var(--inset-note-x);
+  border-radius: var(--radius-md);
+  background: var(--service);
+  color: var(--on-service);
+  font-weight: var(--weight-medium);
+}
+
+// The messages already loaded stay readable below it.
+.pageError {
+  @include row(var(--gap-inline));
+  @include floating;
+
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  z-index: var(--z-chat-notice);
+  padding: var(--inset-menu);
+  padding-left: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transform: translateX(-50%);
+
+  button {
+    height: var(--size-control-sm);
+    padding: 0 var(--inset-control-sm-x);
+    border-radius: var(--radius-sm);
+    color: var(--link);
+    font-weight: var(--weight-semibold);
+
+    &:hover {
+      background: var(--float-hover);
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { LoaderCircle } from "lucide-react";
-import styles from "./Spinner.module.css";
+import styles from "./Spinner.module.scss";
 
 const Spinner = ({ size = 20 }: { size?: number }) => (
   <LoaderCircle

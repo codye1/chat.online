@@ -1,0 +1,19 @@
+@use "@styles" as *;
+
+.header {
+  @include column(var(--space-3));
+
+  align-items: center;
+  padding: var(--space-8) var(--inset-panel) var(--space-4);
+  text-align: center;
+
+  & h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  & p {
+    @include caption;
+  }
+}

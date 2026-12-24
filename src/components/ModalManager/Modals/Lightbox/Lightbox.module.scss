@@ -1,0 +1,27 @@
+@use "@styles" as *;
+
+.header {
+  position: fixed;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: var(--z-raised);
+
+  & button {
+    @include square(var(--size-control-lg));
+
+    background: var(--glass);
+    color: var(--on-glass);
+
+    &:hover {
+      background: var(--glass-hover);
+    }
+  }
+}
+
+.image,
+.video {
+  max-width: 100%;
+  max-height: calc(100dvh - 2 * var(--inset-screen));
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}

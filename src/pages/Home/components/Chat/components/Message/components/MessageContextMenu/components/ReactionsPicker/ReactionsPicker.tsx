@@ -1,5 +1,5 @@
 import addReaction from "@utils/socket/actions/reactionActions/addReaction";
-import styles from "./ReactionsPicker.module.css";
+import styles from "./ReactionsPicker.module.scss";
 
 const reactions = ["👍", "❤️", "😂", "😮"];
 

@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import clsx from "clsx";
-import styles from "./ViewHeaderButton.module.css";
+import styles from "./ViewHeaderButton.module.scss";
 
 interface IViewHeaderButton {
   title: string;

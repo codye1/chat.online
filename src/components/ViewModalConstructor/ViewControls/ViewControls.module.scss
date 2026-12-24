@@ -1,0 +1,36 @@
+@use "@styles" as *;
+
+// The buttons sit nearer the edge than the text, as they have room of their own.
+$edge: var(--space-3);
+
+.controls {
+  @include row(var(--gap-tight));
+
+  min-height: var(--size-bar);
+  padding: $edge $edge var(--space-2);
+}
+
+// No title: the buttons sit on top of the profile header.
+.floating {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-raised);
+  pointer-events: none;
+
+  & button {
+    pointer-events: auto;
+  }
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  // In line with the rows below it.
+  padding-left: calc(var(--inset-panel) - #{$edge});
+  font-size: var(--text-xl);
+}
+
+.end {
+  display: flex;
+  margin-left: auto;
+}

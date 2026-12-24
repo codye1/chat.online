@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import styles from "./GroupedReactions.module.css";
+import styles from "./GroupedReactions.module.scss";
 import type { GroupedReactions as GroupedReactionsType } from "@utils/types";
 import { useRef } from "react";
 import type { WheelEvent } from "react";

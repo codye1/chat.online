@@ -27,6 +27,7 @@ export default defineConfig({
       "@actions": fileURLToPath(new URL("./src/actions", import.meta.url)),
       "@hooks": fileURLToPath(new URL("./src/hooks", import.meta.url)),
       "@redux": fileURLToPath(new URL("./src/redux", import.meta.url)),
+      "@styles": fileURLToPath(new URL("./src/styles", import.meta.url)),
       "@api": fileURLToPath(new URL("./src/api", import.meta.url)),
     },
   },

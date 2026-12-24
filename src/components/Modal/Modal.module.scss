@@ -1,0 +1,41 @@
+@use "@styles" as *;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  padding: var(--inset-screen);
+  overflow-y: auto;
+  background: var(--scrim);
+  color: var(--ink);
+}
+
+.content {
+  position: relative;
+  max-width: 100%;
+  outline: none;
+}
+
+.panel {
+  width: var(--width-dialog);
+  border-radius: var(--radius-lg);
+  background: var(--page);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+
+// Shared layout for modal content
+.body {
+  @include column(var(--gap-section));
+
+  padding: var(--space-2) var(--inset-panel) var(--inset-panel);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-inline);
+}

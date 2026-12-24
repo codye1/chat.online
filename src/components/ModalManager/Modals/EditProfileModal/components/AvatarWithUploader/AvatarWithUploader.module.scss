@@ -1,0 +1,55 @@
+@use "@styles" as *;
+
+.avatarUploader {
+  @include square(var(--size-control));
+
+  position: absolute;
+  right: calc(-1 * var(--space-1));
+  bottom: calc(-1 * var(--space-1));
+  box-shadow: 0 0 0 var(--stroke-thick) var(--page);
+}
+
+.avatarUploader.fullSize {
+  @include square(100%);
+
+  inset: 0;
+  border-radius: var(--radius-avatar);
+  box-shadow: none;
+}
+
+.cropperContainer {
+  @include column;
+
+  // Height kept free for the buttons, an error and the window edges.
+
+  width: min(92vw, var(--width-dialog-wide));
+  border-radius: var(--radius-lg);
+  background: var(--page);
+  overflow: hidden;
+}
+
+.cropperWrapper {
+  position: relative;
+  height: min(
+    var(--width-dialog-wide),
+    92vw,
+    100dvh - var(--height-cropper-reserve)
+  );
+  background: var(--photo-back);
+}
+
+// The saved photo is square; avatars show it with these corners.
+.cropArea {
+  border-radius: var(--radius-avatar);
+}
+
+.cropperError {
+  padding: var(--space-4) var(--inset-panel) 0;
+}
+
+.cropperButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-inline);
+  padding: var(--space-4) var(--inset-panel);
+}

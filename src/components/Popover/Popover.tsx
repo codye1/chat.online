@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import styles from "./Popover.module.css";
+import styles from "./Popover.module.scss";
 import clsx from "clsx";
 
 export type PopoverPlacement = "top" | "bottom" | "left" | "right";

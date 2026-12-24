@@ -1,0 +1,6 @@
+.contextMenu {
+  min-width: var(--width-menu);
+  max-width: var(--width-folders-menu);
+  max-height: calc(100dvh - 2 * var(--space-2));
+  overflow-y: auto;
+}

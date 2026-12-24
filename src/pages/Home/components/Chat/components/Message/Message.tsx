@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import styles from "./Message.module.css";
+import styles from "./Message.module.scss";
 import { Check, CheckCheck, CircleAlert, Clock3 } from "lucide-react";
 import { useRef, useState, type CSSProperties } from "react";
 import Reactions from "./components/Reactions/Reactions";

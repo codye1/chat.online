@@ -1,5 +1,5 @@
 import { useCallback, type LiHTMLAttributes, type Ref } from "react";
-import styles from "./FoldersListItem.module.css";
+import styles from "./FoldersListItem.module.scss";
 import clsx from "clsx";
 import { useSortable } from "@dnd-kit/react/sortable";
 import ListItem from "@components/ListItem/ListItem";

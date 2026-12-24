@@ -1,5 +1,5 @@
 import { createPortal } from "react-dom";
-import styles from "./Drawer.module.css";
+import styles from "./Drawer.module.scss";
 import { useEffect, type ReactNode } from "react";
 import clsx from "clsx";
 

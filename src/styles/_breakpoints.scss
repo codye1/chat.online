@@ -1,0 +1,26 @@
+@use "sass:map";
+
+// Media queries cannot read CSS variables, so these are the only values that
+// are set outside index.scss.
+$breakpoints: (
+  "tablet": 768px,
+  "phone": 480px,
+) !default;
+
+/// Styles for screens up to the given width.
+@mixin below($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use one of: #{map.keys($breakpoints)}.";
+  }
+
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Styles for devices with a mouse.
+@mixin with-mouse {
+  @media (hover: hover) {
+    @content;
+  }
+}

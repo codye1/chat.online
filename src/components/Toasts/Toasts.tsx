@@ -1,7 +1,7 @@
 import ListItem from "@components/ListItem/ListItem";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import clsx from "clsx";
-import styles from "./Toasts.module.css";
+import styles from "./Toasts.module.scss";
 import { createPortal } from "react-dom";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 import { removeToast, setConversation } from "@redux/global";

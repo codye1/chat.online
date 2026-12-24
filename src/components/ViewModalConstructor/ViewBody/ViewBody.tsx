@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./ViewBody.module.css";
+import styles from "./ViewBody.module.scss";
 import clsx from "clsx";
 
 interface IViewBody {

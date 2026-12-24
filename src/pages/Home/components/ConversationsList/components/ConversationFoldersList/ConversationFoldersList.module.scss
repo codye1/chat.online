@@ -1,0 +1,46 @@
+@use "@styles" as *;
+
+.list {
+  @include column;
+  @include scroll-area;
+
+  min-width: 0;
+  overflow-x: hidden;
+  scrollbar-width: none;
+
+  & > li {
+    flex-shrink: 0;
+  }
+
+  @include below("tablet") {
+    @include row(var(--gap-tight));
+
+    flex-direction: row;
+    overflow: auto hidden;
+  }
+}
+
+.newFolder {
+  @include center;
+  @include rail-item;
+  @include focus-inside;
+
+  width: 100%;
+
+  // As high as the box around a folder icon; the drawing stays in the middle.
+  & svg {
+    height: var(--size-control-sm);
+  }
+
+  @include below("tablet") {
+    // Keeps the hidden label inside the scrolling row.
+    position: relative;
+    width: var(--size-touch);
+    min-height: var(--size-touch);
+
+    & span {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
+}

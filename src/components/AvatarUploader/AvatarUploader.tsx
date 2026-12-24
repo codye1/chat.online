@@ -1,4 +1,4 @@
-import styles from "./AvatarUploader.module.css";
+import styles from "./AvatarUploader.module.scss";
 import InputFile, { type LoadedFile } from "@components/InputFile/InputFile";
 import { Camera } from "lucide-react";
 import clsx from "clsx";

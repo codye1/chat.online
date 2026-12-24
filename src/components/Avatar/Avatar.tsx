@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import styles from "./Avatar.module.css";
+import styles from "./Avatar.module.scss";
 import clsx from "clsx";
 import { Check, User, type LucideIcon } from "lucide-react";
 import getAvatarColors from "@utils/helpers/getAvatarColors";

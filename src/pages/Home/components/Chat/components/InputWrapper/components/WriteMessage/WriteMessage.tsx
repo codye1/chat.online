@@ -1,5 +1,5 @@
 import IconButton from "@components/IconButton/IconButton";
-import styles from "../../InputWrapper.module.css";
+import styles from "../../InputWrapper.module.scss";
 import { Image, Paperclip, Reply, SendHorizontal } from "lucide-react";
 import useWriteMessage from "../../hook/useWriteMessage";
 import InputHeader from "../InputHeader/InputHeader";

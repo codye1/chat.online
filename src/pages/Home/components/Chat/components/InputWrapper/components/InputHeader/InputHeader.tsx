@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { X } from "lucide-react";
 import IconButton from "@components/IconButton/IconButton";
-import styles from "./InputHeader.module.css";
+import styles from "./InputHeader.module.scss";
 
 interface IInputHeader {
   label: string;

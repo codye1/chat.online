@@ -6,7 +6,7 @@ import useHandleUnreadMessages from "./hook/useHandleUnreadMessages";
 import Button from "@components/Button/Button";
 import VList, { type VListSnapshot } from "../VList/VList";
 import resetUnreadMessagesCount from "@utils/helpers/resetUnreadMessagesCount";
-import styles from "./Messages.module.css";
+import styles from "./Messages.module.scss";
 import MessageSkeleton from "../Message/MessageSkeleton";
 import Message from "../Message/Message";
 import formatDay, { isSameDay } from "@utils/helpers/formatDay";
@@ -146,10 +146,6 @@ const Messages = ({ conversation, pages, setPages, snapshots }: IMessages) => {
                 dayLabel={startsDay ? formatDay(message.createdAt) : undefined}
                 isInGroup={conversation.type === "GROUP"}
                 style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  width: "100%",
                   transform: `translateY(${item.start}px)`,
                 }}
                 read={isRead}

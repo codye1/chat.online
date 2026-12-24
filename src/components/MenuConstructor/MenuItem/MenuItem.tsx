@@ -5,7 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
-import styles from "./MenuItem.module.css";
+import styles from "./MenuItem.module.scss";
 import clsx from "clsx";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 
@@ -57,7 +57,6 @@ const MenuItem = ({
       ref={itemRef}
       onMouseEnter={() => subContent && setIsSubOpen(true)}
       onMouseLeave={() => subContent && setIsSubOpen(false)}
-      style={{ position: "relative" }}
       className={clsx(styles.item, danger && styles.danger, className)}
     >
       <button
@@ -81,11 +80,7 @@ const MenuItem = ({
       </button>
 
       {isSubOpen && subContent && (
-        <div
-          ref={subRef}
-          className={styles.sub}
-          style={{ top: 0, position: "absolute" }}
-        >
+        <div ref={subRef} className={styles.sub}>
           {subContent}
         </div>
       )}

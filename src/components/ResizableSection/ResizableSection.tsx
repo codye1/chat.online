@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
-import styles from "./ResizableSection.module.css";
+import styles from "./ResizableSection.module.scss";
 import vwToPx from "@utils/helpers/vwToPx";
 import clsx from "clsx";
 

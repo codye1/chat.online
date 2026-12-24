@@ -1,0 +1,7 @@
+@use "@styles" as *;
+
+.buttons {
+  @include center;
+
+  gap: var(--gap-inline);
+}

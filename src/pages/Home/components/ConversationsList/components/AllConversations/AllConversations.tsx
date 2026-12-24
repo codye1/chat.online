@@ -6,7 +6,7 @@ import sortConversations from "./utils/sortConversations";
 import useFolderConversations from "@hooks/useFolderConversations";
 import { useMemo } from "react";
 import InfiniteScrolling from "@components/InfiniteScrolling/InfiniteScrolling";
-import styles from "./AllConversationsList.module.css";
+import styles from "./AllConversationsList.module.scss";
 import ConversationContextMenu from "../ConversationContextMenu/ConversationContextMenu";
 import { Archive } from "lucide-react";
 import { dndSensors, keepFocusAfterKeyboardDrop } from "@utils/dndSensors";

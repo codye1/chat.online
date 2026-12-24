@@ -1,0 +1,18 @@
+@use "@styles" as *;
+
+.uploader {
+  @include center;
+  @include accent;
+
+  border-radius: var(--radius-md);
+  overflow: hidden;
+
+  &:hover {
+    background: var(--pen-hover);
+  }
+
+  &:focus-within {
+    outline: var(--stroke-thick) solid var(--link);
+    outline-offset: var(--focus-outset);
+  }
+}

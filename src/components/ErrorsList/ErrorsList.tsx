@@ -1,4 +1,4 @@
-import styles from "./ErrorsList.module.css";
+import styles from "./ErrorsList.module.scss";
 import { CircleAlert } from "lucide-react";
 
 interface IErrorsList {

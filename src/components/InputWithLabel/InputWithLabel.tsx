@@ -1,4 +1,4 @@
-import styles from "./InputWithLabel.module.css";
+import styles from "./InputWithLabel.module.scss";
 import clsx from "clsx";
 import ErrorsList from "@components/ErrorsList/ErrorsList";
 

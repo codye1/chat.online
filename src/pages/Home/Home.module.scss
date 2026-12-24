@@ -1,0 +1,20 @@
+@use "@styles" as *;
+
+.home {
+  display: flex;
+  height: 100dvh;
+  background: var(--page);
+}
+
+.page {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+
+  // Small screens show either the list or the chat.
+  @include below("tablet") {
+    .listOpen & {
+      display: none;
+    }
+  }
+}

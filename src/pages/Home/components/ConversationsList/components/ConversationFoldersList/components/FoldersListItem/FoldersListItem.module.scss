@@ -1,0 +1,73 @@
+@use "@styles" as *;
+
+.folder {
+  @include rail-item;
+
+  border-radius: 0;
+  background: var(--rail);
+  text-align: center;
+
+  &:hover .icon {
+    background: var(--page-3);
+  }
+
+  &.active {
+    color: var(--link);
+
+    & .icon {
+      background: var(--selected);
+    }
+  }
+
+  &[data-dnd-dragging] {
+    border-radius: var(--radius-md);
+    background: var(--page-2);
+    box-shadow: var(--shadow-float);
+  }
+
+  // On a phone the folders are a row of pills above the list.
+  @include below("tablet") {
+    min-height: var(--size-control-sm);
+    padding: 0 var(--inset-control-sm-x);
+    border-radius: var(--radius-md);
+    background: var(--page);
+    font-size: var(--text-md);
+
+    &:hover {
+      background: var(--page-2);
+    }
+
+    &.active {
+      background: var(--selected);
+    }
+  }
+}
+
+.icon {
+  @include center;
+
+  width: var(--size-control-lg);
+  height: var(--size-control-sm);
+  border-radius: var(--radius-md);
+
+  @include below("tablet") {
+    display: none;
+  }
+}
+
+// Two lines in the rail, one in a pill.
+.title {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  @include below("tablet") {
+    @include truncate;
+
+    display: block;
+    max-width: var(--width-folder-pill);
+  }
+}

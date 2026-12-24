@@ -1,6 +1,6 @@
 import useEditMessage from "../../hook/useEditMessage";
 import IconButton from "@components/IconButton/IconButton";
-import styles from "../../InputWrapper.module.css";
+import styles from "../../InputWrapper.module.scss";
 import { Check, Image, ImageUp, Paperclip, Pencil } from "lucide-react";
 import { useAppDispatch } from "@hooks/hooks";
 import InputHeader from "../InputHeader/InputHeader";

@@ -1,5 +1,5 @@
 import vwToPx from "@utils/helpers/vwToPx";
-import styles from "./ConversationsList.module.css";
+import styles from "./ConversationsList.module.scss";
 import Input from "@components/Input/Input";
 import { useState } from "react";
 import AllConversations from "./components/AllConversations/AllConversations";

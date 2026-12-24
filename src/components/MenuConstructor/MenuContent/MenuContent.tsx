@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./MenuContent.module.css";
+import styles from "./MenuContent.module.scss";
 import clsx from "clsx";
 
 interface IMenuContent {

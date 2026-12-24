@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type ChangeEvent } from "react";
-import styles from "./Textarea.module.css";
+import styles from "./Textarea.module.scss";
 import clsx from "clsx";
 
 interface ITextarea {

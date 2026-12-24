@@ -1,0 +1,35 @@
+@use "@styles" as *;
+
+.scrollToBottom {
+  @include center;
+  @include square(var(--size-touch));
+
+  position: absolute;
+  right: var(--inset-column); // set by the container in Messages
+  bottom: var(--space-2);
+  z-index: var(--z-chat-button);
+  border-radius: var(--radius-lg);
+  background: var(--float);
+  color: var(--ink-soft);
+  box-shadow: var(--shadow-raised);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(var(--shift));
+  transition:
+    opacity var(--time-base) var(--ease),
+    transform var(--time-base) var(--ease);
+
+  &.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+.unreadCount {
+  @include counter;
+
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  right: calc(-1 * var(--space-2));
+}

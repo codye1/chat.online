@@ -1,0 +1,29 @@
+@use "@styles" as *;
+
+.reactionsList {
+  display: flex;
+  gap: var(--gap-inline);
+  // The space above leaves room for the focus ring, which scrolling clips.
+  padding: var(--space-1) var(--inset-panel) var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.reaction {
+  @include row(var(--gap-inline));
+
+  height: var(--size-control-sm);
+  padding: 0 var(--inset-control-sm-x);
+  border-radius: var(--radius-md);
+  background: var(--page-2);
+  font-weight: var(--weight-medium);
+
+  &:hover {
+    background: var(--page-3);
+  }
+}
+
+.selected,
+.selected:hover {
+  @include accent;
+}

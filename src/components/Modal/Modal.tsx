@@ -1,5 +1,5 @@
 import { createPortal } from "react-dom";
-import styles from "./Modal.module.css";
+import styles from "./Modal.module.scss";
 import type { ReactNode, KeyboardEvent } from "react";
 import { useEffect, useRef } from "react";
 import clsx from "clsx";

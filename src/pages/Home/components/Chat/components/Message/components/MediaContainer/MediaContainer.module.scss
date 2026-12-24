@@ -1,0 +1,44 @@
+@use "@styles" as *;
+
+.mediaContainer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-media);
+  // Pulled out of the bubble's padding, up to an even frame of --space-1.
+  margin: 0 calc(var(--space-1) - var(--inset-bubble-x));
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+
+  &[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &:first-child {
+    // Follows the corners of the bubble around it.
+    --radius-outer: calc(var(--radius-bubble) - var(--space-1));
+
+    margin-top: calc(var(--space-1) - var(--inset-bubble-y));
+    border-radius: var(--radius-outer) var(--radius-outer) var(--radius-xs)
+      var(--radius-xs);
+  }
+}
+
+.mediaItem {
+  @include wash(var(--wash));
+
+  aspect-ratio: 1;
+  cursor: pointer;
+
+  .image,
+  .video {
+    @include square(100%);
+
+    object-fit: cover;
+  }
+
+  // A lone item in the last row takes the whole row.
+  &:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+}

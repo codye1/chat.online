@@ -1,0 +1,48 @@
+@use "@styles" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-inline);
+  min-height: var(--size-control);
+  padding: 0 var(--inset-control-x);
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-medium);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+  }
+
+  // After :disabled, because a loading button is disabled too.
+  &.loading {
+    cursor: wait;
+    opacity: var(--opacity-busy);
+  }
+}
+
+.primary {
+  @include accent;
+
+  &:hover:not(:disabled) {
+    background: var(--pen-hover);
+  }
+}
+
+.quiet {
+  color: var(--link);
+
+  &:hover:not(:disabled) {
+    background: var(--tint);
+  }
+}
+
+.danger {
+  background: var(--danger-fill);
+  color: var(--on-fill);
+
+  &:hover:not(:disabled) {
+    background: var(--danger-fill-hover);
+  }
+}

@@ -3,7 +3,7 @@ import Modal from "@components/Modal/Modal";
 
 import { useRef, useState } from "react";
 import { useUpdateUserMutation } from "@api/slices/userSlice";
-import styles from "./EditProfileModal.module.css";
+import styles from "./EditProfileModal.module.scss";
 import EditNicknameModal from "./components/EditNickname";
 import EditNameModal from "./components/EditNameModal";
 import AvatarWithUploader from "./components/AvatarWithUploader/AvatarWithUploader";

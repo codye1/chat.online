@@ -1,6 +1,6 @@
 import Avatar from "@components/Avatar/Avatar";
 import Drawer from "@components/Drawer/Drawer";
-import styles from "./NavigationDrawer.module.css";
+import styles from "./NavigationDrawer.module.scss";
 import clsx from "clsx";
 import { CircleUser, LogOut, Moon, UsersRound } from "lucide-react";
 import { useLogoutMutation } from "@api/slices/authSlice";

@@ -9,7 +9,7 @@ import ContextMenu from "@components/ContextMenu/ContextMenu";
 import { DragDropProvider, type DragEndEvent } from "@dnd-kit/react";
 import { isSortableOperation } from "@dnd-kit/react/sortable";
 import { dndSensors, keepFocusAfterKeyboardDrop } from "@utils/dndSensors";
-import listStyles from "../AllConversations/AllConversationsList.module.css";
+import listStyles from "../AllConversations/AllConversationsList.module.scss";
 import { updatePinnedPositions } from "@api/slices/helpers/ConversationsManage";
 
 const ArchivedConversations = () => {

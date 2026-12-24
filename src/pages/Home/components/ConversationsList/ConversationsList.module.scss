@@ -1,0 +1,95 @@
+@use "@styles" as *;
+
+.conversationsList {
+  display: flex;
+  flex-shrink: 0;
+  border-right: var(--stroke) solid var(--line);
+
+  // !important beats the inline sizes of ResizableSection.
+  @include below("tablet") {
+    flex-direction: column;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100%;
+    border-right: 0;
+  }
+}
+
+.sheet {
+  @include column;
+
+  flex: 1;
+  min-width: 0;
+  background: var(--page);
+
+  @include below("tablet") {
+    min-height: 0;
+  }
+}
+
+.archivedHeader {
+  @include row(var(--gap-row));
+
+  flex-shrink: 0;
+  height: var(--size-bar);
+  padding: 0 var(--inset-bar);
+
+  & h2 {
+    font-size: var(--text-lg);
+  }
+}
+
+.searchWrapper {
+  position: relative;
+  flex-shrink: 0;
+  padding: var(--inset-bar);
+}
+
+// The icon and the button lie over the field, centred on its height.
+.searchIcon,
+.closeSearch {
+  position: absolute;
+  z-index: var(--z-raised);
+  inset-block: 0;
+  margin-block: auto;
+}
+
+.searchIcon {
+  @include square(var(--size-search-icon));
+
+  // In line with the avatars of the rows below.
+  left: calc(var(--inset-bar) + var(--inset-row-x));
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.closeSearch {
+  @include square(var(--size-control-sm));
+
+  // As far from the side of the field as from its top and bottom.
+  right: calc(
+    var(--inset-bar) + (var(--size-control) - var(--size-control-sm)) / 2
+  );
+}
+
+.searchInput input {
+  height: var(--size-control);
+  // Room for the icon and the button; the border is a part of the distance.
+  padding: 0 calc(var(--size-control-sm) + var(--gap-inline)) 0
+    calc(
+      var(--inset-row-x) + var(--size-search-icon) +
+        var(--gap-row) - var(--stroke-thick)
+    );
+  text-overflow: ellipsis;
+
+  &:focus {
+    background: var(--page);
+  }
+}
+
+.closed {
+  @include below("tablet") {
+    display: none;
+  }
+}

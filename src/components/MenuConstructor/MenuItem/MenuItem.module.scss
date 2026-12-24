@@ -1,0 +1,71 @@
+@use "@styles" as *;
+
+.item {
+  position: relative;
+
+  & > button {
+    @include row(var(--gap-row));
+    @include focus-inside;
+
+    width: 100%;
+    min-height: var(--size-control);
+    padding: 0 var(--inset-control-sm-x);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+    text-align: left;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--float-hover);
+    }
+  }
+}
+
+.label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.danger {
+  color: var(--danger);
+}
+
+// Beside its item. The script picks the side and moves it up to fit the screen.
+.sub {
+  position: absolute;
+  top: 0;
+  color: var(--ink);
+}
+
+// The submenu opens in the menu itself. It goes above its item because the
+// menu grows upwards, so the item stays where it was touched.
+@include below("tablet") {
+  .item {
+    display: flex;
+    flex-direction: column-reverse;
+
+    & > button {
+      min-height: var(--size-touch);
+    }
+
+    & > .sub {
+      position: static;
+    }
+
+    & > .sub > * {
+      @include wash(var(--wash-soft));
+
+      max-width: none;
+      max-height: none;
+      margin-bottom: var(--space-1);
+      box-shadow: none;
+    }
+
+    & > .sub button:hover {
+      background: var(--page-3);
+    }
+  }
+}

@@ -16,7 +16,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { ConversationPreview, ConversationsState } from "@utils/types";
-import styles from "./ConversationContextMenu.module.css";
+import styles from "./ConversationContextMenu.module.scss";
 import resetUnreadMessagesCount from "@utils/helpers/resetUnreadMessagesCount";
 import markMessageAsRead from "@utils/socket/actions/messageActions/marckMessageAsRead";
 import { useAppSelector } from "@hooks/hooks";

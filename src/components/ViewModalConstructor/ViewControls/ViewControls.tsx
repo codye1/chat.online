@@ -1,7 +1,7 @@
 import { ArrowLeft, Pencil, X } from "lucide-react";
 import clsx from "clsx";
 import IconButton from "@components/IconButton/IconButton";
-import styles from "./ViewControls.module.css";
+import styles from "./ViewControls.module.scss";
 
 interface IViewControls {
   title?: string;

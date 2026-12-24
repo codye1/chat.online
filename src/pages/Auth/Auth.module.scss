@@ -1,0 +1,78 @@
+@use "@styles" as *;
+
+.auth {
+  display: flex;
+  height: 100dvh;
+  padding: var(--inset-screen);
+  overflow-y: auto;
+  background: var(--wall);
+}
+
+.card {
+  width: 100%;
+  max-width: var(--width-dialog);
+  margin: auto;
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  background: var(--page);
+
+  form {
+    @include column(var(--gap-section));
+
+    margin-top: var(--space-6);
+
+    > button {
+      min-height: var(--size-control-lg);
+    }
+  }
+
+  @include below("phone") {
+    padding: var(--space-6) var(--inset-panel);
+  }
+}
+
+.header {
+  @include row(var(--gap-row));
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.04em;
+  }
+}
+
+.theme {
+  margin-left: auto;
+  color: var(--ink-soft);
+
+  &:hover {
+    color: var(--ink);
+  }
+}
+
+.modes {
+  display: flex;
+  gap: var(--gap-tight);
+  margin-top: var(--space-6);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+  background: var(--page-2);
+}
+
+.mode {
+  flex: 1;
+  height: var(--size-control);
+  border-radius: var(--radius-md);
+  color: var(--ink-soft);
+  font-weight: var(--weight-semibold);
+
+  &:hover {
+    color: var(--ink);
+  }
+
+  &.active {
+    background: var(--segment);
+    color: var(--ink);
+    box-shadow: var(--shadow-segment);
+  }
+}

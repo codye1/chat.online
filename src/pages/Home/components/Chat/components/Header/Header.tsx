@@ -1,5 +1,5 @@
 import type { Conversation } from "@utils/types";
-import styles from "./Header.module.css";
+import styles from "./Header.module.scss";
 import DirectHeader from "./components/DirectHeader";
 import GroupHeader from "./components/GroupHeader";
 import IconButton from "@components/IconButton/IconButton";

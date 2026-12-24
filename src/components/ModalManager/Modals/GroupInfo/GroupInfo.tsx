@@ -4,7 +4,7 @@ import ViewHeader from "@components/ViewModalConstructor/ViewHeader/ViewHeader";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import { closeModal, pushModal, setConversation } from "@redux/global";
 import type { GroupConversation } from "@utils/types";
-import styles from "./GroupInfo.module.css";
+import styles from "./GroupInfo.module.scss";
 import ViewBody from "@components/ViewModalConstructor/ViewBody/ViewBody";
 import ListItem from "@components/ListItem/ListItem";
 import ListItemInfo from "@components/ListItem/ListItemInfo";

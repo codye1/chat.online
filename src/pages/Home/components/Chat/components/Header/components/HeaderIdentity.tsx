@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Avatar from "@components/Avatar/Avatar";
-import styles from "../Header.module.css";
+import styles from "../Header.module.scss";
 
 interface IHeaderIdentity {
   title: string;

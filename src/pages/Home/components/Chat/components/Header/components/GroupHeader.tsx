@@ -1,5 +1,5 @@
 import type { GroupConversation } from "@utils/types";
-import styles from "../Header.module.css";
+import styles from "../Header.module.scss";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal } from "@redux/global";
 import HeaderIdentity from "./HeaderIdentity";

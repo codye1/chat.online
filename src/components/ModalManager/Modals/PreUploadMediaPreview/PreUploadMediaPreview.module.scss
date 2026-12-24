@@ -1,0 +1,52 @@
+@use "@styles" as *;
+
+.panel {
+  width: var(--width-dialog-wide);
+}
+
+.mediaPreview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-tight);
+  // As tall as the panel's content is wide: two full rows of square photos.
+  max-height: min(var(--width-dialog-wide) - 2 * var(--inset-panel), 50vh);
+  border-radius: var(--radius-md);
+  overflow-y: auto;
+
+  & > div {
+    aspect-ratio: 1;
+  }
+
+  & > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  & img,
+  & video {
+    @include square(100%);
+
+    background: var(--page-2);
+    object-fit: cover;
+  }
+}
+
+.caption {
+  // A long caption scrolls, so the button below stays in view.
+
+  @include field(":focus-within");
+
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--inset-control-x);
+
+  & > button {
+    color: var(--ink-soft);
+  }
+
+  & textarea {
+    max-height: var(--height-caption);
+    padding: var(--space-2) 0;
+  }
+}

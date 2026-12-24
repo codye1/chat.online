@@ -1,5 +1,5 @@
 import Spinner from "@components/Spinner/Spinner";
-import styles from "./SocketConnection.module.css";
+import styles from "./SocketConnection.module.scss";
 import { useSocketConnection } from "@hooks/useSocketConnection";
 
 const SocketConnection = () => {

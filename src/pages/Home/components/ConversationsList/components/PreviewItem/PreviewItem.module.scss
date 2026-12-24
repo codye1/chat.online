@@ -1,0 +1,78 @@
+@use "@styles" as *;
+
+// Padding, gap, corners and hover come from ListItem.
+.preview {
+  min-height: var(--size-row);
+
+  &.active {
+    background: var(--selected);
+
+    & .pinnedIcon,
+    & time,
+    & p {
+      color: var(--on-selected-soft);
+    }
+  }
+
+  // A dragged row floats over the others, so it needs its own surface.
+  &[data-dnd-dragging] {
+    background: var(--page);
+    box-shadow: var(--shadow-float);
+
+    &.active {
+      background: var(--selected);
+    }
+  }
+}
+
+.meta {
+  @include column(var(--gap-tight));
+
+  flex-shrink: 0;
+  align-items: flex-end;
+  align-self: stretch;
+  padding-top: var(--space-half);
+
+  & time {
+    @include row(var(--gap-tight));
+    @include steady-digits;
+
+    color: var(--ink-soft);
+    font-size: var(--text-xs);
+  }
+}
+
+.markers {
+  @include row(var(--gap-inline));
+}
+
+.unreadCount {
+  @include counter;
+}
+
+.muted {
+  background: var(--neutral-fill);
+  color: var(--on-fill);
+}
+
+.pinnedIcon {
+  color: var(--ink-soft);
+  rotate: 45deg;
+}
+
+// Takes the place of a row and of the list's own inset around it.
+.skeleton {
+  @include row(var(--gap-row));
+
+  flex-shrink: 0;
+  min-height: var(--size-row);
+  padding: var(--inset-row-y) calc(var(--inset-list) + var(--inset-row-x));
+
+  & > span {
+    display: flex;
+  }
+
+  & > div {
+    flex: 1;
+  }
+}

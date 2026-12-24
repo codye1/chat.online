@@ -4,7 +4,7 @@ import type { Area } from "react-easy-crop";
 import getCroppedImg from "@utils/helpers/getCroppedImg";
 import { useState } from "react";
 import Modal from "@components/Modal/Modal";
-import styles from "./AvatarWithUploader.module.css";
+import styles from "./AvatarWithUploader.module.scss";
 import Avatar from "@components/Avatar/Avatar";
 import {
   useUploadImageMutation,

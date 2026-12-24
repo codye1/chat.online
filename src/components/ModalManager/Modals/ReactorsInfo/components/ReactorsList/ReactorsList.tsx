@@ -1,5 +1,5 @@
 import Avatar from "@components/Avatar/Avatar";
-import styles from "./ReactorsList.module.css";
+import styles from "./ReactorsList.module.scss";
 import formatDate from "@utils/helpers/formatDate";
 import type { ReactorListItem } from "@utils/types";
 import InfiniteScrolling from "@components/InfiniteScrolling/InfiniteScrolling";

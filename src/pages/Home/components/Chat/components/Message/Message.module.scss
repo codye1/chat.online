@@ -1,0 +1,191 @@
+@use "@styles" as *;
+
+// The list is virtual: each row is placed by a transform set inline.
+.messageWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-top: var(--gap-messages);
+}
+
+.startsBlock {
+  padding-top: var(--gap-blocks);
+}
+
+.day {
+  padding: var(--space-2) 0 var(--space-3);
+  text-align: center;
+
+  span {
+    display: inline-block;
+    padding: var(--inset-note-y) var(--inset-note-x);
+    border-radius: var(--radius-sm);
+    background: var(--service);
+    color: var(--on-service);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+}
+
+.row {
+  --bubble: var(--bubble-in);
+  --bubble-ink: var(--ink);
+  --bubble-soft: var(--ink-soft);
+  --bubble-author: var(--link);
+
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap-inline);
+}
+
+.sentByCurrentUser {
+  --bubble: var(--bubble-out);
+  --bubble-ink: var(--on-bubble-out);
+  --focus: var(--on-bubble-out);
+  --bubble-soft: var(--bubble-out-soft);
+  --bubble-author: var(--bubble-out-accent);
+  // A chosen reaction turns the bubble inside out.
+  --chosen: var(--bubble-out-chosen);
+  --on-chosen: var(--on-bubble-out-chosen);
+
+  justify-content: flex-end;
+}
+
+.avatarSlot {
+  flex-shrink: 0;
+  width: var(--size-avatar-message);
+}
+
+.avatarButton {
+  display: block;
+  border-radius: var(--radius-avatar);
+
+  // Bigger areas for a finger; what is drawn stays the same size.
+  @include below("tablet") {
+    @include touch-area(var(--space-1));
+  }
+}
+
+.message {
+  @include column(var(--gap-tight));
+
+  position: relative;
+  min-width: 0;
+  max-width: min(80%, var(--width-bubble));
+  padding: var(--inset-bubble-y) var(--inset-bubble-x);
+  border-radius: var(--radius-bubble);
+  background: var(--bubble);
+  color: var(--bubble-ink);
+}
+
+// Messages from one person in a row read as one stack: the corners where they
+// meet, on that person's side, are tight.
+.messageWrapper:not(.startsBlock) .message {
+  border-top-left-radius: var(--radius-xs);
+}
+
+.message:not(.endsBlock) {
+  border-bottom-left-radius: var(--radius-xs);
+}
+
+.sentByCurrentUser {
+  .message:not(.endsBlock) {
+    border-bottom-right-radius: var(--radius-xs);
+    border-bottom-left-radius: var(--radius-bubble);
+  }
+
+  .messageWrapper:not(.startsBlock) & .message {
+    border-top-left-radius: var(--radius-bubble);
+    border-top-right-radius: var(--radius-xs);
+  }
+}
+
+.withMedia {
+  width: var(--width-media);
+}
+
+.authorName,
+.row:not(.sentByCurrentUser) .reply {
+  --name: var(--person);
+}
+
+.sentByCurrentUser .reply {
+  --name: var(--bubble-author);
+}
+
+.authorName {
+  align-self: flex-start;
+  color: var(--name);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-half);
+  }
+
+  @include below("tablet") {
+    @include touch-area(var(--space-3), var(--space-1));
+  }
+}
+
+.reply {
+  @include column;
+  @include wash(var(--wash), var(--name));
+
+  padding: var(--inset-note-y) var(--inset-note-x);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+
+  strong {
+    color: var(--name);
+    font-weight: var(--weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    @include truncate;
+  }
+}
+
+.textContainer {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+
+  // Contains the floated time.
+  &::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+}
+
+.metaContainer {
+  @include steady-digits;
+
+  position: relative;
+  top: var(--space-1);
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  height: calc(var(--leading-base) * 1em);
+  margin-left: var(--space-3);
+  color: var(--bubble-soft);
+  font-size: var(--text-xs);
+}
+
+.failed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--danger-fill);
+  color: var(--on-fill);
+  font-weight: var(--weight-semibold);
+}

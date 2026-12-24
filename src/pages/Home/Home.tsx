@@ -1,4 +1,4 @@
-import styles from "./Home.module.css";
+import styles from "./Home.module.scss";
 import clsx from "clsx";
 import Chat from "./components/Chat/Chat";
 import ConversationsList from "./components/ConversationsList/ConversationsList";

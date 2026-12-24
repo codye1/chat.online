@@ -1,5 +1,5 @@
 import type { MessageMedia } from "@utils/types";
-import styles from "./MediaContainer.module.css";
+import styles from "./MediaContainer.module.scss";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal } from "@redux/global";
 

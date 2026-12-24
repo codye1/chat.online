@@ -1,0 +1,41 @@
+@use "@styles" as *;
+
+// :where() lets the class passed by a parent override these defaults.
+:where(.item) {
+  @include row(var(--gap-row));
+
+  padding: var(--inset-row-y) var(--inset-row-x);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+:where(.item:hover) {
+  background: var(--hover);
+}
+
+.item {
+  @include focus-inside;
+}
+
+.info {
+  @include column;
+
+  flex: 1;
+  min-width: 0;
+
+  & h3,
+  & p {
+    @include truncate;
+  }
+
+  & h3 {
+    font-weight: var(--weight-medium);
+  }
+
+  // Keeps its line when the text is empty.
+  & p {
+    min-height: calc(1em * var(--leading-base));
+    color: var(--ink-soft);
+    font-size: var(--text-md);
+  }
+}

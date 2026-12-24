@@ -1,4 +1,4 @@
-import styles from "./ParticipantsPicker.module.css";
+import styles from "./ParticipantsPicker.module.scss";
 import { useState } from "react";
 import useDebounce from "@hooks/useDebounce";
 import { useSearchQuery } from "@api/slices/Chat/chatSlice";
@@ -90,9 +90,7 @@ const ParticipantsPicker = ({
                   name={getDisplayName(user)}
                   size={40}
                   selected={isSelected || isMember}
-                  selectedColor={
-                    isMember ? "light-dark(#5d6a6e, #6b777c)" : undefined
-                  }
+                  selectedColor={isMember ? "var(--neutral-fill)" : undefined}
                 />
                 <ListItemInfo
                   title={getDisplayName(user)}

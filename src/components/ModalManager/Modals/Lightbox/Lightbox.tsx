@@ -2,7 +2,7 @@ import Modal from "@components/Modal/Modal";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
 import type { MessageMedia } from "@utils/types";
-import styles from "./Lightbox.module.css";
+import styles from "./Lightbox.module.scss";
 import { X } from "lucide-react";
 import IconButton from "@components/IconButton/IconButton";
 

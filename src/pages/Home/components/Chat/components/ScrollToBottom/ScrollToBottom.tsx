@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { ArrowDown } from "lucide-react";
-import styles from "./ScrollToBottom.module.css";
+import styles from "./ScrollToBottom.module.scss";
 import checkIfNearBottom from "@utils/helpers/checkIfNearBottom";
 
 interface IScrollToBottom {

@@ -1,0 +1,13 @@
+@use "@styles" as *;
+
+.input {
+  @include cover;
+  @include square(100%);
+
+  opacity: 0;
+  cursor: pointer;
+
+  &::file-selector-button {
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,217 @@
+@use "@styles/base";
+
+// Every value of the design is set here and used everywhere through var().
+// To restyle the app, change this file; component styles hold no raw values.
+//
+// Themed values are light-dark() pairs: the app follows the system theme until
+// the person picks one, which sets data-theme="light" | "dark" on <html>
+// (see useTheme). Screen widths are in styles/_breakpoints.scss, because media
+// queries cannot read variables.
+
+:root {
+  color-scheme: light dark;
+
+  // ========== spacing ==========
+  // The scale. Change a step and everything built on it follows.
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  // Padding by role. Components use these before the bare scale.
+  --inset-screen: var(--space-4); // between content and the window edge
+  --inset-panel: var(--space-5); // dialogs, the drawer, their rows
+  --inset-bar: var(--space-2); // headers of the list and the chat
+  --inset-list: var(--space-2); // around lists of rows
+  --inset-row-y: var(--space-2); // rows: chats, people
+  --inset-row-x: var(--space-3);
+  --inset-control-x: var(--space-4); // buttons and fields
+  --inset-control-sm-x: var(--space-3); // small buttons, menu items, chips
+  --inset-menu: var(--space-2); // around the items of a menu
+  --inset-note-y: var(--space-1); // date labels, quotes, notices in the chat
+  --inset-note-x: var(--space-3);
+  --inset-bubble-y: var(--space-2);
+  --inset-bubble-x: var(--space-3);
+  --inset-counter-x: 6px;
+
+  // Gaps by role.
+  --gap-tight: var(--space-1); // lines of text, chips, photos
+  --gap-inline: var(--space-2); // an icon and its label, buttons in a row
+  --gap-row: var(--space-3); // an avatar or an icon and the text of a row
+  --gap-label: var(--space-2); // a label and its field
+  --gap-section: var(--space-5); // blocks of a form or a dialog
+  --gap-media: 3px; // photos of one message
+  --gap-messages: var(--space-half); // messages of one person
+  --gap-blocks: var(--space-2); // messages of different people
+
+  // ========== sizes ==========
+  --size-bar: 56px; // headers
+  --size-control-sm: 36px; // small buttons, chips
+  --size-control: 40px; // buttons, search
+  --size-control-lg: 48px; // fields, dialog rows, the message field
+  --size-touch: 44px; // the least height of a target for a finger
+  --size-counter: 22px;
+  --size-chip: 26px; // reactions under a message
+  --size-avatar-message: 32px;
+  --size-row: 64px; // a chat in the list, a folder in the rail
+
+  --width-rail: 76px;
+  --width-drawer: 290px;
+  --width-menu: 190px;
+  --width-toast: 340px;
+  --width-dialog: 400px;
+  --width-dialog-wide: 480px;
+  --width-chat: 728px; // the column of messages
+  --width-bubble: 480px;
+  --width-media: 400px; // a message with photos
+  --width-text: 44ch; // notices, so lines stay short
+
+  // Used by one component each.
+  --height-cropper-reserve: 150px; // kept free around the photo cropper
+  --height-participants: 300px; // list of people in the group dialog
+  --height-caption: 124px; // a longer photo caption scrolls
+  --height-reactors-min: 260px; // list of people who reacted
+  --height-reactors-max: 400px;
+  --width-profile-button: 84px;
+  --size-search-icon: 20px; // the same as `size` of the icon in ConversationsList.tsx
+  --width-folders-menu: 280px; // a longer folder name is cut
+  --width-folder-pill: 150px; // folder names on a phone
+  --switch-width: 34px; // the theme switch
+  --switch-height: 14px;
+  --switch-knob: 20px;
+
+  // ========== corners ==========
+  --radius-xs: 6px; // photos, corners where bubbles meet
+  --radius-sm: 8px; // menu items, chips, labels
+  --radius-md: 12px; // buttons, fields, rows, menus
+  --radius-lg: 16px; // dialogs, floating buttons
+  --radius-xl: 24px; // the sign-in card
+  --radius-bubble: 18px; // messages and the message field
+  --radius-round: 999px;
+  --radius-avatar: 32%;
+
+  // ========== type ==========
+  --font: "Onest Variable", "Segoe UI", system-ui, sans-serif;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 2rem;
+  --text-emoji: 1.5rem;
+  --text-touch-field: 1rem;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-base: 1.4;
+  --leading-field: 22px;
+
+  // ========== lines ==========
+  --stroke: 1px;
+  --stroke-thick: 2px;
+  --focus-outset: 2px;
+  --focus-inset: -3px;
+
+  // ========== colours ==========
+  // surfaces
+  --page: light-dark(#ffffff, #1d2022);
+  --page-2: light-dark(#f0f3f4, #292d30);
+  --page-3: light-dark(#e2e8ea, #363b3f);
+  --float: light-dark(var(--page), var(--page-2)); // menus, toasts, notices
+  --float-hover: light-dark(var(--page-2), var(--page-3));
+  --hover: light-dark(#f3f6f7, #26292c);
+  --rail: light-dark(#f3f6f7, #16181a);
+  --segment: light-dark(#ffffff, #42494e); // the chosen half of a switch
+  --line: light-dark(#dfe5e7, #2c3033);
+  --field-line: light-dark(#bcc7cb, #474e53);
+  --ink: light-dark(#14201f, #eff2f2);
+  --ink-soft: light-dark(#5d6a6e, #9ca7ab);
+
+  // accent: selection, primary actions, links
+  --pen: light-dark(#0d6e7e, #1f7a89);
+  --pen-hover: light-dark(#0a5c6a, #278b9b);
+  --on-pen: #ffffff;
+  --link: light-dark(#0b6b7b, #6cc7d6);
+  --tint: light-dark(#dceef1, #1d3a41);
+  --selected: light-dark(#d6ebef, #1f4049);
+  --on-selected-soft: light-dark(#4b595d, #b4c1c5);
+
+  // conversation
+  --wall: light-dark(#e8eeef, #121415);
+  --service: light-dark(#d5dfe1, #25292c);
+  --on-service: light-dark(#44535a, #b4bec2);
+  --bubble-in: light-dark(#ffffff, #24282b);
+  --bubble-out: light-dark(#0d6e7e, #1b5662);
+  --on-bubble-out: #ffffff;
+  --bubble-out-soft: light-dark(#cbe6eb, #b2d6de);
+  --bubble-out-accent: light-dark(#ffffff, #b9ebf4);
+  --bubble-out-chosen: #ffffff; // a reaction you chose on your own message
+  --on-bubble-out-chosen: #0b5260;
+
+  // states and fills
+  --danger: light-dark(#bf2d3c, #ff8a92);
+  --danger-fill: light-dark(#bf2d3c, #b83a47);
+  --danger-fill-hover: light-dark(#a82633, #a33340);
+  --online: light-dark(#1f8a4c, #5ccf8b);
+  --neutral-fill: light-dark(#5d6a6e, #4c565b); // muted counters, plain avatars
+  --on-fill: #ffffff; // on danger, neutral and avatar colours
+  --scrim: rgb(8 16 18 / 0.5);
+  --glass: rgb(0 0 0 / 0.5); // buttons over a photo
+  --glass-hover: rgb(0 0 0 / 0.75);
+  --on-glass: #ffffff;
+  --photo-back: #000000;
+
+  // strength of see-through layers and of what cannot be used
+  --wash-soft: 6%;
+  --wash: 10%;
+  --wash-strong: 18%;
+  --opacity-disabled: 0.5;
+  --opacity-busy: 0.8;
+
+  // ========== shadows ==========
+  --shadow-float: 0 4px 18px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.45));
+  --shadow-raised: 0 2px 8px rgb(0 0 0 / 0.18);
+  --shadow-segment: 0 1px 3px rgb(0 0 0 / 0.14);
+
+  // ========== motion ==========
+  --time-fast: 0.15s;
+  --time-base: 0.2s;
+  --time-spin: 0.8s;
+  --time-notice-delay: 0.8s;
+  --ease: ease-out;
+  --ease-slide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shift: 12px; // how far things slide in
+
+  // ========== layers ==========
+  --z-raised: 1; // above its neighbours in one component
+  --z-resizer: 5;
+  --z-chat-button: 10;
+  --z-chat-notice: 11;
+  --z-chat-cover: 12;
+  --z-notice: 50;
+  --z-drawer: 900;
+  --z-modal: 1000;
+  --z-popover: 1100;
+  --z-menu: 1200;
+  --z-toast: 1300;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}

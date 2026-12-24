@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import styles from "./ContextMenu.module.css";
+import styles from "./ContextMenu.module.scss";
 import clsx from "clsx";
 
 interface IContextMenu {

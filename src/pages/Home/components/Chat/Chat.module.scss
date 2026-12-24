@@ -1,0 +1,29 @@
+@use "@styles" as *;
+
+.chat {
+  @include column;
+
+  justify-content: flex-end;
+  height: 100%;
+  background: var(--wall);
+}
+
+.noConversation {
+  @include column(var(--space-4));
+
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--inset-screen);
+  background: var(--wall);
+
+  p {
+    max-width: var(--width-text);
+    padding: var(--inset-note-y) var(--inset-note-x);
+    border-radius: var(--radius-md);
+    background: var(--service);
+    color: var(--on-service);
+    font-weight: var(--weight-medium);
+    text-align: center;
+  }
+}

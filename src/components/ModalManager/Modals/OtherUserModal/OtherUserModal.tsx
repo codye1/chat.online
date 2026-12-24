@@ -1,6 +1,6 @@
 import Modal from "@components/Modal/Modal";
 import type { UserPreview } from "@utils/types";
-import styles from "./OtherUserModal.module.css";
+import styles from "./OtherUserModal.module.scss";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal, setConversation, setRecipient } from "@redux/global";
 import getDisplayName from "@utils/helpers/getDisplayName";

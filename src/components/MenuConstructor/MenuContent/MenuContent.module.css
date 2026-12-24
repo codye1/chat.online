@@ -1,7 +1,0 @@
-.content {
-  padding: 6px;
-  border-radius: var(--radius-menu);
-  background: light-dark(var(--page), var(--page-2));
-  color: var(--ink);
-  box-shadow: var(--shadow-float);
-}

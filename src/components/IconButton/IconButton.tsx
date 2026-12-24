@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import styles from "./IconButton.module.css";
+import styles from "./IconButton.module.scss";
 import clsx from "clsx";
 
 interface IIconButton extends Omit<

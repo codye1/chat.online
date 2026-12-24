@@ -1,5 +1,5 @@
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
-import styles from "./Sidebar.module.css";
+import styles from "./Sidebar.module.scss";
 import { Menu } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import NavigationDrawer from "./components/NavigationDrawer/NavigationDrawer";

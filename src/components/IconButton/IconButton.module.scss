@@ -1,0 +1,17 @@
+@use "@styles" as *;
+
+// :where() lets the class passed by a parent override these defaults.
+:where(.iconButton) {
+  @include square(var(--size-control));
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  color: inherit;
+}
+
+.iconButton:hover {
+  @include wash(var(--wash));
+}

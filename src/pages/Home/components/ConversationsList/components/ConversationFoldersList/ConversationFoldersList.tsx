@@ -1,4 +1,4 @@
-import styles from "./ConversationFoldersList.module.css";
+import styles from "./ConversationFoldersList.module.scss";
 import { useRef, useState } from "react";
 import type { WheelEvent } from "react";
 import type { Folder } from "@utils/types";

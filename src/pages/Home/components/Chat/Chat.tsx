@@ -1,4 +1,4 @@
-import styles from "./Chat.module.css";
+import styles from "./Chat.module.scss";
 import InputWrapper from "./components/InputWrapper/InputWrapper";
 import { useGetConversationQuery } from "@api/slices/Chat/chatSlice";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";

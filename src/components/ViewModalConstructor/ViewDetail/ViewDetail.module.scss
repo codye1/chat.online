@@ -1,0 +1,27 @@
+@use "@styles" as *;
+
+.detail {
+  @include row(var(--gap-row));
+
+  min-height: var(--size-control-lg);
+  padding: var(--inset-row-y) var(--inset-panel);
+
+  & svg {
+    color: var(--ink-soft);
+  }
+
+  // The value reads first, its name below it.
+  & dl {
+    display: flex;
+    flex-direction: column-reverse;
+    min-width: 0;
+  }
+
+  & dt {
+    @include caption;
+  }
+
+  & dd {
+    overflow-wrap: anywhere;
+  }
+}

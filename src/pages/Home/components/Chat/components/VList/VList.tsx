@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import styles from "./VList.module.css";
+import styles from "./VList.module.scss";
 import type { Message as MessageType } from "@utils/types";
 import { useInView } from "react-intersection-observer";
 import {
@@ -316,22 +316,16 @@ const VList = ({
         onPointerDown={handleUserInteraction}
       >
         {hasMoreUp && (
-          <div
-            ref={beforeInView.ref}
-            style={{
-              width: "100%",
-            }}
-          >
+          <div ref={beforeInView.ref} className={styles.sentinel}>
             {topSentinel}
           </div>
         )}
 
         <div>
           <div
+            className={styles.rows}
             style={{
               height: `${virtualizer.getTotalSize()}px`,
-              width: "100%",
-              position: "relative",
             }}
           >
             {virtualizer
@@ -341,12 +335,7 @@ const VList = ({
         </div>
 
         {hasMoreDown && (
-          <div
-            ref={afterInView.ref}
-            style={{
-              width: "100%",
-            }}
-          >
+          <div ref={afterInView.ref} className={styles.sentinel}>
             {bottomSentinel}
           </div>
         )}

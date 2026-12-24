@@ -2,7 +2,7 @@ import Modal from "@components/Modal/Modal";
 import { ModalActions, ModalBody } from "@components/Modal/ModalLayout";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
-import styles from "./CreateGroupModal.module.css";
+import styles from "./CreateGroupModal.module.scss";
 import InputWithLabel from "@components/InputWithLabel/InputWithLabel";
 import ErrorsList from "@components/ErrorsList/ErrorsList";
 import Button from "@components/Button/Button";

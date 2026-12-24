@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import styles from "./ViewDetail.module.css";
+import styles from "./ViewDetail.module.scss";
 
 interface IViewDetail {
   icon: LucideIcon;

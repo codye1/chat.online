@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import styles from "./PreviewItem.module.css";
+import styles from "./PreviewItem.module.scss";
 import Avatar from "@components/Avatar/Avatar";
 import {
   Children,

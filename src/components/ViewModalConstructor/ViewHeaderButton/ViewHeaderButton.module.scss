@@ -1,0 +1,29 @@
+@use "@styles" as *;
+
+.headerButton {
+  @include center;
+
+  flex-direction: column;
+  gap: var(--gap-tight);
+  width: var(--width-profile-button);
+  height: var(--size-bar);
+  border-radius: var(--radius-md);
+  background: var(--tint);
+  color: var(--link);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+
+  &:hover {
+    background: var(--page-3);
+  }
+}
+
+.danger {
+  @include wash(var(--wash), var(--danger));
+
+  color: var(--danger);
+
+  &:hover {
+    @include wash(var(--wash-strong), var(--danger));
+  }
+}

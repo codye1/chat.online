@@ -1,0 +1,13 @@
+@use "@styles" as *;
+
+.identity {
+  @include row(var(--gap-row));
+}
+
+.titleInput {
+  flex: 1;
+}
+
+.hint {
+  @include caption;
+}

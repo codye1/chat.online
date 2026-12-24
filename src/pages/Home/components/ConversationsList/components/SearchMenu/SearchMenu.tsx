@@ -2,7 +2,7 @@ import { useAppDispatch } from "@hooks/hooks";
 import { setConversation, setRecipient } from "@redux/global";
 import PreviewItem from "../PreviewItem/PreviewItem";
 import type { SearchResponse } from "@utils/types";
-import styles from "./SearchMenu.module.css";
+import styles from "./SearchMenu.module.scss";
 import { useConversationsQuery } from "@api/slices/Chat/chatSlice";
 import connectToConversation from "@utils/socket/actions/conversationActions/connectToConversation";
 

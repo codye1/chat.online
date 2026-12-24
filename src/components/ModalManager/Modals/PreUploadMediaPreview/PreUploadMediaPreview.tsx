@@ -1,7 +1,7 @@
 import type { LoadedFile } from "@components/InputFile/InputFile";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import Modal from "@components/Modal/Modal";
-import styles from "./PreUploadMediaPreview.module.css";
+import styles from "./PreUploadMediaPreview.module.scss";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import { closeModal, setReplyMessage } from "@redux/global";
 import { EllipsisVertical, Plus } from "lucide-react";

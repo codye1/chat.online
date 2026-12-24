@@ -1,0 +1,9 @@
+@use "@styles" as *;
+
+.field {
+  @include labelled-field;
+}
+
+.input {
+  @include text-input;
+}

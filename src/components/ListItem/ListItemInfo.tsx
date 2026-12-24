@@ -1,4 +1,4 @@
-import styles from "./ListItem.module.css";
+import styles from "./ListItem.module.scss";
 
 interface IListItemInfo {
   title: string;

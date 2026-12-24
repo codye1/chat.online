@@ -1,0 +1,44 @@
+@use "@styles" as *;
+
+.toasts {
+  @include column(var(--space-2));
+
+  position: fixed;
+  top: var(--inset-screen);
+  right: var(--inset-screen);
+  z-index: var(--z-toast);
+  width: min(var(--width-toast), calc(100vw - 2 * var(--inset-screen)));
+}
+
+.toast {
+  @include floating;
+
+  animation: drop var(--time-base) var(--ease);
+}
+
+.error > svg {
+  color: var(--danger);
+}
+
+.success > svg {
+  color: var(--online);
+}
+
+.message {
+  @include column;
+
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+
+  & span {
+    @include truncate;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--shift)));
+  }
+}
