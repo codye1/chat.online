@@ -3,6 +3,7 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
+  useState,
   type ReactNode,
 } from "react";
 import styles from "./VList.module.css";
@@ -24,6 +25,9 @@ export interface VListSnapshot {
   offsetInItem: number;
   measurements: VirtualItem[];
 }
+
+/** A place the list keeps while row heights change, until the reader scrolls. */
+type Hold = "end" | { itemId: string; offset: number };
 
 /** One instance shows one list. Give it a key per list. */
 interface IVList {
@@ -69,9 +73,19 @@ const VList = ({
   onJumpToLatest,
   listStyles,
 }: IVList) => {
-  // Set once the reader scrolls, sends or comes back: the anchor no longer applies.
-  const hasOwnPositionRef = useRef(false);
+  const [initialHold] = useState((): Hold | null => {
+    const has = (id?: string) => items.some((item) => item.id === id);
+    if (snapshot && has(snapshot.topItemId)) {
+      return { itemId: snapshot.topItemId, offset: snapshot.offsetInItem };
+    }
+    if (!anchor || !has(anchor)) return null;
+    const isLast = anchor === items.at(-1)?.id && !hasMoreDown;
+    return isLast ? "end" : { itemId: anchor, offset: 0 };
+  });
+  const holdRef = useRef(initialHold);
+  const heldSizeRef = useRef("");
   const isJumpingToLatestRef = useRef(false);
+  const isScrollingToEndRef = useRef(false);
   const vlistRef = useRef<HTMLDivElement | null>(null);
   const prevIdRef = useRef("");
   const joinedItemIdRef = useRef("");
@@ -105,6 +119,7 @@ const VList = ({
   // Rows above the view must not push it. The former first row counts as one:
   // it gives its day label to the page loaded above it.
   virtualizer.shouldAdjustScrollPositionOnItemSizeChange = (item, delta) => {
+    if (holdRef.current) return false;
     const isJoined = item.key === joinedItemIdRef.current && delta < 0;
     if (isJoined) joinedItemIdRef.current = "";
 
@@ -127,17 +142,8 @@ const VList = ({
     return () => observer.disconnect();
   }, []);
 
-  // Return to the place the reader left, and remember it on the way out.
+  // Remember the place on the way out.
   useLayoutEffect(() => {
-    if (snapshot) {
-      const index = items.findIndex((item) => item.id === snapshot.topItemId);
-      const start = virtualizer.getOffsetForIndex(index, "start")?.[0];
-      if (index !== -1 && start !== undefined) {
-        virtualizer.scrollToOffset(start + snapshot.offsetInItem);
-        hasOwnPositionRef.current = true;
-      }
-    }
-
     return () => {
       const offset = virtualizer.scrollOffset ?? 0;
       const topItem = virtualizer.getVirtualItemForOffset(offset);
@@ -160,14 +166,20 @@ const VList = ({
       // Trigger callback to load latest messages
       isJumpingToLatestRef.current = true;
       onJumpToLatest();
+      return;
+    }
+
+    const list = vlistRef.current;
+    const isFar = !checkIfNearBottom(list, list.clientHeight * 2);
+    const prefersNoMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (isFar || prefersNoMotion) {
+      holdRef.current = "end";
+      virtualizer.options.onChange(virtualizer, false);
     } else {
-      // Scroll to the last item in the current buffer
-      virtualizer.scrollToIndex(items.length - 1, {
-        align: "end",
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-      });
+      isScrollingToEndRef.current = true;
+      list.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
     }
   }, [items, virtualizer, hasMoreDown, onJumpToLatest]);
 
@@ -187,7 +199,7 @@ const VList = ({
   if (items.length > 0) {
     const firstId = items[0].id;
     const prevFirstId = prevIdRef.current;
-    if (firstId < prevFirstId) {
+    if (firstId < prevFirstId && !holdRef.current) {
       const prevFirstIndex = items.findIndex((item) => item.id === prevFirstId);
       virtualizer.getTotalSize(); // brings measurementsCache up to date
       const addedSize = virtualizer.measurementsCache[prevFirstIndex]?.start;
@@ -209,7 +221,7 @@ const VList = ({
     prependScrollRef.current = null;
   }, [items]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const lastId = items.at(-1)?.id;
     const hasNewLastMessage =
       lastId !== prevLastIdRef.current &&
@@ -217,58 +229,78 @@ const VList = ({
     const hasSameLastMessage = lastId === prevLastIdRef.current;
     prevLastIdRef.current = lastId;
 
-    if (isJumpingToLatestRef.current && !hasMoreDown) {
-      isJumpingToLatestRef.current = false;
-      hasOwnPositionRef.current = true;
-      virtualizer.scrollToIndex(items.length - 1, { align: "end" });
-      return;
-    }
-
+    const list = vlistRef.current;
+    const isJump = isJumpingToLatestRef.current && !hasMoreDown;
     // Stay at the bottom when a message is sent, arrives or changes height,
     // but not when a page of unread messages is added below.
-    if (
+    const isFollowing =
       isAtBottomRef.current &&
-      (attachToBottom || hasNewLastMessage || hasSameLastMessage)
-    ) {
-      hasOwnPositionRef.current = true;
-      virtualizer.scrollToIndex(items.length - 1, {
-        align: "end",
-      });
-      return;
-    }
+      (attachToBottom || hasNewLastMessage || hasSameLastMessage);
+
+    if (isJump) isJumpingToLatestRef.current = false;
+    if (isJump || isFollowing) holdRef.current = "end";
 
     // A list that fits has no scroll events, and its end is always in view.
-    const list = vlistRef.current;
     if (list && list.scrollHeight <= list.clientHeight) {
       isAtBottomRef.current = true;
     }
+  }, [items, attachToBottom, hasMoreDown]);
 
-    if (anchor && !hasOwnPositionRef.current) {
-      requestAnimationFrame(() => {
-        const anchorIndex = items.findIndex((msg) => msg.id === anchor);
-        if (anchorIndex !== -1) {
-          virtualizer.scrollToIndex(anchorIndex, {
-            align: "start",
-            behavior: "auto",
-          });
-        }
-      });
+  // Heights are guesses until rows are drawn, and each scroll draws new rows.
+  // Runs on every render, before the paint, until the place no longer moves.
+  useLayoutEffect(() => {
+    const list = vlistRef.current;
+    const hold = holdRef.current;
+    if (!list || !hold) return;
+
+    let target = list.scrollHeight - list.clientHeight;
+    if (hold !== "end") {
+      const index = items.findIndex((item) => item.id === hold.itemId);
+      const row = virtualizer.measurementsCache[index];
+      if (!row) return;
+      target = Math.min(target, row.start + hold.offset);
     }
-  }, [items]);
 
-  // Detect user scroll to prevent attaching to anchor
+    heldSizeRef.current = `${list.scrollHeight}/${list.clientHeight}`;
+    if (Math.abs(list.scrollTop - target) > 1) list.scrollTop = target;
+    if (Math.abs((virtualizer.scrollOffset ?? 0) - list.scrollTop) > 1) {
+      virtualizer.scrollOffset = list.scrollTop;
+      virtualizer.calculateRange();
+      virtualizer.options.onChange(virtualizer, false);
+    }
+  });
+
   const handleUserInteraction = () => {
-    hasOwnPositionRef.current = true;
+    holdRef.current = null;
+    isScrollingToEndRef.current = false;
   };
 
   // Growing content does not move the reader, so only scrolling up unpins.
   const handleScroll = () => {
     const list = vlistRef.current;
     if (!list) return;
+
+    // Moved with no change in size: a search in the page or a focused button.
+    const size = `${list.scrollHeight}/${list.clientHeight}`;
+    const hasMoved = Math.abs(list.scrollTop - lastScrollTopRef.current) > 1;
+    const isOurs =
+      Math.abs(list.scrollTop - (virtualizer.scrollOffset ?? 0)) <= 1;
+    if (hasMoved && !isOurs && size === heldSizeRef.current) {
+      holdRef.current = null;
+    }
+
     if (checkIfNearBottom(list)) isAtBottomRef.current = true;
     else if (list.scrollTop < lastScrollTopRef.current)
       isAtBottomRef.current = false;
     lastScrollTopRef.current = list.scrollTop;
+  };
+
+  // Rows drawn on the way may have made the list longer.
+  const handleScrollEnd = () => {
+    if (!isScrollingToEndRef.current) return;
+    isScrollingToEndRef.current = false;
+    holdRef.current = "end";
+    virtualizer.options.onChange(virtualizer, false);
   };
 
   return (
@@ -277,6 +309,7 @@ const VList = ({
         ref={vlistRef}
         className={clsx(styles.vlist, listStyles)}
         onScroll={handleScroll}
+        onScrollEnd={handleScrollEnd}
         onKeyDown={handleUserInteraction}
         onWheel={handleUserInteraction}
         onTouchMove={handleUserInteraction}

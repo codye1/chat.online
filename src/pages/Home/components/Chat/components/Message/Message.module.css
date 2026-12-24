@@ -40,6 +40,11 @@
   }
 }
 
+/* Known before the photos load, so messages do not grow and push the others. */
+.withMedia {
+  width: min(90%, 480px);
+}
+
 .sentByCurrentUser {
   background-color: var(--c-light);
   margin-left: auto;

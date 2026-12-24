@@ -76,6 +76,7 @@ const Message = ({
           }}
           className={clsx(styles.message, {
             [styles.sentByCurrentUser]: isSentByCurrentUser,
+            [styles.withMedia]: message.media && message.media.length > 0,
           })}
         >
           {isInGroup && !isSentByCurrentUser && (
