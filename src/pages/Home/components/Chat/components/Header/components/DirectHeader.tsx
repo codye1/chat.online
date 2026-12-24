@@ -36,7 +36,7 @@ const DirectHeader = ({ conversation, className, children }: IDirectHeader) => {
       {children}
       <span>
         <h1>{conversation.title}</h1>
-        {conversation.activeUsers.length > 0 && (
+        {conversation.activeUsers?.length > 0 && (
           <h2 className={headerStyles.typingUsers}>
             {conversation.activeUsers[0].reason}
           </h2>

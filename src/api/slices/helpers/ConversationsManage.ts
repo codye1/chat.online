@@ -14,6 +14,15 @@ const getConversationsState = () => {
   return chatSlice.endpoints.getConversations.select(undefined)(state)?.data;
 };
 
+const getConversation = (conversationId: string) => {
+  const state = store.getState() as RootState;
+
+  return chatSlice.endpoints.getConversation.select({
+    recipientId: null,
+    conversationId,
+  })(state)?.data;
+};
+
 const updateConversationsState = (
   updateFn: (state: ConversationsState) => void,
 ) => {
@@ -43,8 +52,6 @@ const updatePinnedPositions = async (
   folderId: string,
   updates: { conversationId: string; newPinnedPosition: number | null }[],
 ) => {
-  console.log("updating");
-
   updateConversationsState((state) => {
     let pinned: string[] | undefined;
     let unpinned: string[] | undefined;
@@ -245,6 +252,7 @@ export {
   addToFolder,
   removeFromFolder,
   updateConversation,
+  getConversation,
   getConversationsState,
   upsertConversation,
   deleteConversationFromState,

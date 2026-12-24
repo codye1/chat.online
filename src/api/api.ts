@@ -5,7 +5,7 @@ import {
   type FetchArgs,
   type FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
-import authSlice from "./slices/authSlice";
+import refreshSession from "./refreshSession";
 import getErrorCode from "@utils/helpers/getErrorCode";
 
 const API_BASE_URL =
@@ -28,16 +28,17 @@ const baseQueryWithReauth: BaseQueryFn<
   unknown,
   FetchBaseQueryError
 > = async (args, api, extraOptions) => {
-  let result = await baseQuery(args, api, extraOptions);
+  const token = localStorage.getItem("token");
+  const result = await baseQuery(args, api, extraOptions);
 
   const code = getErrorCode(result.error);
   const isUnauthorized =
     code === "UNAUTHORIZED" && result.error?.status === 401;
 
-  if (isUnauthorized) {
-    await api.dispatch(authSlice.endpoints.refresh.initiate());
-    result = await baseQuery(args, api, extraOptions);
+  if (isUnauthorized && (await refreshSession(api.dispatch, token))) {
+    return baseQuery(args, api, extraOptions);
   }
+
   return result;
 };
 

@@ -51,8 +51,10 @@ const ReactorsInfo = ({
   };
 
   const onTabClick = (tab: string) => {
-    if (reactors) {
-      const nextCursor = reactors.items[reactors.items.length - 1].reaction.id;
+    if (tab === reactionContent) return;
+
+    const nextCursor = reactors?.items.at(-1)?.reaction.id;
+    if (nextCursor) {
       setCursors((prev) => ({
         ...prev,
         [reactionContent]: nextCursor,

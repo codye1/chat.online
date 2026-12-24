@@ -44,8 +44,10 @@ const buildMessageEndpoints = (builder: Builder) => ({
         currentCache.hasMoreDown = newItems.hasMoreDown;
       }
 
-      if (arg.jumpToLatest) {
+      // Not a page next to the loaded ones, so it takes their place.
+      if (arg.jumpToLatest || !arg.direction) {
         currentCache.items = newItems.items;
+        currentCache.anchor = newItems.anchor ?? newItems.items.at(-1)?.id;
         return;
       }
 

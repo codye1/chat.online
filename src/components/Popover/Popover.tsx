@@ -1,11 +1,5 @@
 import { createPortal } from "react-dom";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./Popover.module.css";
 import clsx from "clsx";
 
@@ -91,11 +85,54 @@ const Popover = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen, onClose, anchorRef]);
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Escape") {
-      onClose();
-    }
-  };
+  // The popover sits at the end of the page, so Tab is led in and out of it.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const anchor = anchorRef.current;
+      const isInside = popoverRef.current?.contains(document.activeElement);
+      const isOnAnchor = !!anchor && document.activeElement === anchor;
+
+      if (e.key === "Escape") {
+        if (isInside) anchor?.focus();
+        onClose();
+      }
+      if (e.key !== "Tab") return;
+
+      if (isOnAnchor && !e.shiftKey) {
+        // A file input lies inside its button and is the one that reacts.
+        const popover = popoverRef.current;
+        const first =
+          popover?.querySelector("input") ?? popover?.querySelector("button");
+        if (!first) return;
+        e.preventDefault();
+        first.focus();
+      } else if (isOnAnchor) {
+        onClose();
+      }
+    };
+
+    const handleFocusIn = (e: FocusEvent) => {
+      const from = e.relatedTarget as Node | null;
+      const to = e.target as Node;
+      if (
+        from &&
+        popoverRef.current?.contains(from) &&
+        !popoverRef.current.contains(to) &&
+        !anchorRef.current?.contains(to)
+      ) {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("focusin", handleFocusIn);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("focusin", handleFocusIn);
+    };
+  }, [isOpen, onClose, anchorRef]);
 
   if (!isOpen) return null;
 
@@ -105,7 +142,6 @@ const Popover = ({
       role="dialog"
       className={clsx(styles.popover, styles[placement], className)}
       style={{ top: coords.top, left: coords.left }}
-      onKeyDown={handleKeyDown}
     >
       {children}
     </div>,

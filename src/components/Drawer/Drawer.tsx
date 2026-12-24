@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 import styles from "./Drawer.module.css";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import clsx from "clsx";
 
 interface IDrawer {
@@ -9,6 +9,15 @@ interface IDrawer {
   contentClass?: string;
 }
 const Drawer = ({ onClickOutside, children, contentClass }: IDrawer) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClickOutside?.();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [onClickOutside]);
+
   return createPortal(
     <div className={styles.drawer} onClick={onClickOutside}>
       <div

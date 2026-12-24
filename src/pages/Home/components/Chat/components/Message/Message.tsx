@@ -76,6 +76,7 @@ const Message = ({
           }}
           className={clsx(styles.message, {
             [styles.sentByCurrentUser]: isSentByCurrentUser,
+            [styles.withMedia]: message.media && message.media.length > 0,
           })}
         >
           {isInGroup && !isSentByCurrentUser && (
@@ -146,7 +147,10 @@ const Message = ({
       {showContextMenu && message.status === "SENT" && (
         <ContextMenu
           isOpen={showContextMenu}
-          onClose={() => setShowContextMenu(false)}
+          onClose={() => {
+            setShowContextMenu(false);
+            setMediaForContextMenu(undefined);
+          }}
           position={mousePosition}
         >
           <MessageContextMenu

@@ -17,6 +17,7 @@ const initialState: AuthState = {
     lastName: null,
     biography: null,
     firstName: null,
+    lastSeenAt: null,
   },
 };
 
@@ -38,6 +39,7 @@ export const authSlice = createSlice({
         lastName: null,
         firstName: null,
         biography: null,
+        lastSeenAt: null,
       };
     },
     updateUser(state, action: PayloadAction<Partial<User>>) {

@@ -1,5 +1,6 @@
 import { io, Socket } from "socket.io-client";
 import store from "@redux/store";
+import refreshSession from "@api/refreshSession";
 import chatSlice from "@api/slices/Chat/chatSlice";
 import connectToConversation from "./actions/conversationActions/connectToConversation";
 
@@ -9,6 +10,7 @@ const API_BASE_URL =
 const SOCKET_RECONNECTION_ATTEMPTS = 10;
 const SOCKET_RECONNECTION_DELAY = 1000;
 const SOCKET_RECONNECTION_DELAY_MAX = 30000;
+const SOCKET_REFUSED_DELAY = 5000;
 
 const socket: Socket = io(API_BASE_URL, {
   autoConnect: false,
@@ -42,6 +44,26 @@ interface SocketListenerCallbacks {
 }
 
 let pingInterval: number | null = null;
+let refusals = 0;
+let refusalTimeout: number | null = null;
+
+// The server refused the token, and socket.io does not retry after that.
+const reconnectWithNewToken = async () => {
+  // Wait after a repeated refusal, so this does not become a tight loop.
+  const delay = refusals > 0 ? SOCKET_REFUSED_DELAY : 0;
+  refusals += 1;
+
+  const { token } = socket.auth as { token?: string };
+  await refreshSession(store.dispatch, token);
+
+  if (refusalTimeout) clearTimeout(refusalTimeout);
+  refusalTimeout = window.setTimeout(() => {
+    // No token means the session has ended.
+    if (!localStorage.getItem("token") || socket.active) return;
+    syncSocketAuthorizationFromStorage();
+    socket.connect();
+  }, delay);
+};
 
 const initializeSocketListeners = (
   callbacks?: SocketListenerCallbacks,
@@ -54,13 +76,7 @@ const initializeSocketListeners = (
   const onConnectError = (error: Error) => {
     console.error("Socket connection error:", error.message);
 
-    if (
-      error.message.includes("auth") ||
-      error.message.includes("unauthorized")
-    ) {
-      console.log("Auth error detected, syncing token from storage");
-      syncSocketAuthorizationFromStorage();
-    }
+    if (!socket.active) reconnectWithNewToken();
 
     callbacks?.onConnectError?.(error);
   };
@@ -86,6 +102,7 @@ const initializeSocketListeners = (
 
   const onConnect = () => {
     console.log("Socket connected successfully");
+    refusals = 0;
 
     const state = store.getState();
     const conversationsState =
@@ -136,6 +153,9 @@ const initializeSocketListeners = (
   socket.io.on("reconnect_failed", onReconnectFailed);
   socket.io.on("reconnect", onReconnect);
 
+  // The socket may have connected before these listeners were attached.
+  if (socket.connected) onConnect();
+
   return () => {
     socket.off("connect_error", onConnectError);
     socket.off("disconnect", onDisconnect);
@@ -147,6 +167,11 @@ const initializeSocketListeners = (
     if (pingInterval) {
       clearInterval(pingInterval);
       pingInterval = null;
+    }
+
+    if (refusalTimeout) {
+      clearTimeout(refusalTimeout);
+      refusalTimeout = null;
     }
   };
 };

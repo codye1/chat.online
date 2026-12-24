@@ -31,6 +31,7 @@ const Toasts = () => {
                       conversationId: toast.newMessage.conversationId,
                     }),
                   );
+                  dispatch(removeToast({ id: toast.id }));
                 }}
                 className={clsx(styles.toast, styles[toast.type])}
               >
@@ -40,7 +41,10 @@ const Toasts = () => {
                 </div>
                 <button
                   className={styles.closeButton}
-                  onClick={() => dispatch(removeToast({ id: toast.id }))}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    dispatch(removeToast({ id: toast.id }));
+                  }}
                 >
                   <img src={closeIcon} alt="Close" />
                 </button>
@@ -63,7 +67,10 @@ const Toasts = () => {
                 {toast.message}
                 <button
                   className={styles.closeButton}
-                  onClick={() => dispatch(removeToast({ id: toast.id }))}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    dispatch(removeToast({ id: toast.id }));
+                  }}
                 >
                   <img src={closeIcon} alt="Close" />
                 </button>

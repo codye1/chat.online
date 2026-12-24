@@ -6,29 +6,7 @@
   overflow: hidden;
   margin-top: 8px;
 
-  &[data-count="1"] {
-    grid-template-columns: 1fr;
-  }
-
-  &[data-count="2"] {
-    grid-template-columns: 1fr 1fr;
-    aspect-ratio: 16 / 9;
-  }
-
-  &[data-count="3"] {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 200px 150px;
-
-    & .mediaItem:first-child {
-      grid-column: span 2;
-    }
-  }
-
-  &[data-count="4"] {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    aspect-ratio: 1 / 1;
-  }
+  grid-template-columns: 1fr 1fr;
 }
 
 .mediaItem {
@@ -53,6 +31,8 @@
     cursor: pointer;
   }
 }
+
+/* A lone item in the last row takes the whole row. */
 .mediaItem:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }

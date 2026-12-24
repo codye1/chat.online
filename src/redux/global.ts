@@ -77,6 +77,7 @@ export const globalSlice = createSlice({
   name: "global",
   initialState,
   reducers: {
+    resetGlobal: () => initialState,
     setConversation(
       state,
       action: PayloadAction<{ conversationId: string | null }>,
@@ -84,11 +85,13 @@ export const globalSlice = createSlice({
       state.conversationId = action.payload.conversationId;
       state.recipientId = null;
       state.messageToEdit = null;
+      state.replyMessage = null;
     },
     setRecipient(state, action: PayloadAction<{ recipientId: string | null }>) {
       state.recipientId = action.payload.recipientId;
       state.conversationId = null;
       state.messageToEdit = null;
+      state.replyMessage = null;
     },
     setMessageToEdit(state, action: PayloadAction<MessageToEdit | null>) {
       state.messageToEdit = action.payload;
@@ -134,6 +137,7 @@ export const addToastWithTimeout =
   };
 
 export const {
+  resetGlobal,
   setConversation,
   setRecipient,
   setMessageToEdit,

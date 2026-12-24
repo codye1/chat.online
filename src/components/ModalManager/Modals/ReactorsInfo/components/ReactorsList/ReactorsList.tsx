@@ -53,7 +53,7 @@ const ReactorsList = ({
     );
   }
 
-  if (!reactors) {
+  if (!reactors?.length) {
     return <div>No reactors available</div>;
   }
   return (

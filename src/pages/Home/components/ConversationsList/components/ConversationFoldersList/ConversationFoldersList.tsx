@@ -6,6 +6,7 @@ import ContextMenu from "@components/ContextMenu/ContextMenu";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import MenuItem from "@components/MenuConstructor/MenuItem/MenuItem";
 import editIcon from "@assets/edit.svg";
+import { dndSensors, keepFocusAfterKeyboardDrop } from "@utils/dndSensors";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal } from "@redux/global";
 import deleteIcon from "@assets/trash.svg";
@@ -44,7 +45,9 @@ const ConversationFoldersList = ({
   };
   const dispatch = useAppDispatch();
 
-  const handleDragEnd = ({ operation }: DragEndEvent) => {
+  const handleDragEnd = (event: DragEndEvent) => {
+    keepFocusAfterKeyboardDrop(event);
+    const { operation } = event;
     if (!isSortableOperation(operation)) return;
 
     const source = operation.source;
@@ -82,7 +85,7 @@ const ConversationFoldersList = ({
   };
 
   return (
-    <DragDropProvider onDragEnd={handleDragEnd}>
+    <DragDropProvider sensors={dndSensors} onDragEnd={handleDragEnd}>
       <ul className={styles.list} ref={listRef} onWheel={handleWheel}>
         <FoldersListItem
           activeFolder={activeFolder}

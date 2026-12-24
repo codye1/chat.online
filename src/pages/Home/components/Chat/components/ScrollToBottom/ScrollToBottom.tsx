@@ -7,14 +7,15 @@ import checkIfNearBottom from "@utils/helpers/checkIfNearBottom";
 interface IScrollToBottom {
   component: HTMLDivElement | null;
   unreadCount: number;
-  conversationId: string;
+  /** Newer messages exist that are not loaded yet. */
+  hasMoreDown: boolean;
   onClick: () => void;
 }
 
 const ScrollToBottom = ({
   component,
   unreadCount,
-  conversationId,
+  hasMoreDown,
   onClick,
 }: IScrollToBottom) => {
   const [isScrollToBottomVisible, setScrollToBottomVisible] = useState(false);
@@ -23,7 +24,8 @@ const ScrollToBottom = ({
     if (!component) return;
     const updateVisibility = () => {
       setScrollToBottomVisible(
-        !checkIfNearBottom(component, 100) ||
+        hasMoreDown ||
+          !checkIfNearBottom(component, 100) ||
           (unreadCount > 0 && !checkIfNearBottom(component, 10)),
       );
     };
@@ -31,10 +33,16 @@ const ScrollToBottom = ({
     updateVisibility();
 
     component.addEventListener("scroll", updateVisibility);
+    // Messages added below make the list longer without a scroll event.
+    const observer = new ResizeObserver(updateVisibility);
+    observer.observe(component);
+    Array.from(component.children).forEach((child) => observer.observe(child));
+
     return () => {
       component.removeEventListener("scroll", updateVisibility);
+      observer.disconnect();
     };
-  }, [component, unreadCount, conversationId]);
+  }, [component, unreadCount, hasMoreDown]);
 
   return (
     <div

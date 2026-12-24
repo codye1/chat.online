@@ -55,7 +55,9 @@ const PreUploadMediaPreview = ({
         });
         dispatch(closeModal());
         dispatch(setReplyMessage(null));
-      });
+      })
+      // The failure is already on screen through `error`.
+      .catch(() => {});
   };
 
   const onSendMessage = () => {
@@ -70,13 +72,17 @@ const PreUploadMediaPreview = ({
         });
         dispatch(closeModal());
         dispatch(setReplyMessage(null));
-      });
+      })
+      // The failure is already on screen through `error`.
+      .catch(() => {});
   };
 
   return (
     <Modal
       onClickOutside={() => {
-        dispatch(closeModal());
+        // Escape or a click outside first dismisses the open menu.
+        if (showOptions) setShowOptions(false);
+        else dispatch(closeModal());
       }}
     >
       <MenuContent className={styles.content}>
@@ -123,8 +129,8 @@ const PreUploadMediaPreview = ({
           </Popover>
         </div>
         <div className={styles.mediaPreview}>
-          {loadedFiles.map((file) => (
-            <div key={file.src}>
+          {loadedFiles.map((file, index) => (
+            <div key={`${index}-${file.src}`}>
               {file.type === "image" ? (
                 <img src={file.src} alt="preview" />
               ) : (

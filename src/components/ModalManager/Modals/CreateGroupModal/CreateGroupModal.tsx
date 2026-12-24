@@ -4,6 +4,7 @@ import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
 import styles from "./CreateGroupModal.module.css";
 import InputWithLabel from "@components/InputWithLabel/InputWithLabel";
+import ErrorsList from "@components/ErrorsList/ErrorsList";
 import Button from "@components/Button/Button";
 import { useState } from "react";
 import { useCreateConversationMutation } from "@api/slices/Chat/chatSlice";
@@ -16,7 +17,8 @@ const CreateGroupModal = () => {
   const [selectedUsers, setSelectedUsers] = useState<UserSearchPreview[]>([]);
   const [uploadedImg, setUploadedImg] = useState<string | null>(null);
   const [title, setTitle] = useState("");
-  const [createConversation, { isLoading }] = useCreateConversationMutation();
+  const [createConversation, { isLoading, error }] =
+    useCreateConversationMutation();
   return (
     <Modal
       onClickOutside={() => {
@@ -49,8 +51,11 @@ const CreateGroupModal = () => {
           selectedUsers={selectedUsers}
           onSelectedUsersChange={setSelectedUsers}
         />
+        {error && (
+          <ErrorsList errors="Error creating group. Please try again." />
+        )}
         <div className={styles.buttons}>
-          <Button>Cancel</Button>
+          <Button onClick={() => dispatch(closeModal())}>Cancel</Button>
           <Button
             disabled={
               title.trim().length === 0 ||
@@ -59,13 +64,13 @@ const CreateGroupModal = () => {
               isLoading
             }
             onClick={async () => {
-              await createConversation({
+              const result = await createConversation({
                 title,
                 participantIds: selectedUsers.map((u) => u.id),
                 avatarUrl: uploadedImg,
                 type: "GROUP",
               });
-              dispatch(closeModal());
+              if (!result.error) dispatch(closeModal());
             }}
             isLoading={isLoading}
           >

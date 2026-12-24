@@ -2,16 +2,9 @@ import userCircle from "@assets/userCircle.svg";
 import at from "@assets/at.svg";
 import Modal from "@components/Modal/Modal";
 
-import {
-  startTransition,
-  useActionState,
-  useRef,
-  useState,
-  type FormEvent,
-} from "react";
+import { useRef, useState } from "react";
 import { useUpdateUserMutation } from "@api/slices/userSlice";
 import styles from "./EditProfileModal.module.css";
-import editUser from "@actions/editUser";
 import EditNicknameModal from "./components/EditNickname";
 import EditNameModal from "./components/EditNameModal";
 import AvatarWithUploader from "./components/AvatarWithUploader/AvatarWithUploader";
@@ -34,15 +27,7 @@ const EditProfileModal = ({ canGoBack }: IEditProfileModal) => {
     "name" | "nickname" | null
   >(null);
 
-  const [state, action, isPending] = useActionState(editUser, undefined);
   const bioTimeoutRef = useRef<number | null>(null);
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    startTransition(() => {
-      action(formData);
-    });
-  };
   const handleBioChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newBio = e.target.value;
     setBioValue(newBio);
@@ -106,22 +91,10 @@ const EditProfileModal = ({ canGoBack }: IEditProfileModal) => {
       </Modal>
 
       {viewEditModle === "name" && (
-        <EditNameModal
-          user={user}
-          state={state}
-          onClose={() => setViewEditModle(null)}
-          onSubmit={handleSubmit}
-          isPending={isPending}
-        />
+        <EditNameModal user={user} onClose={() => setViewEditModle(null)} />
       )}
       {viewEditModle === "nickname" && (
-        <EditNicknameModal
-          user={user}
-          state={state}
-          onClose={() => setViewEditModle(null)}
-          onSubmit={handleSubmit}
-          isPending={isPending}
-        />
+        <EditNicknameModal user={user} onClose={() => setViewEditModle(null)} />
       )}
     </>
   );

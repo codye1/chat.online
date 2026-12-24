@@ -1,4 +1,4 @@
-import type { User } from "./types";
+import type { User } from "@utils/types";
 
 const getDisplayName = (
   user: Pick<User, "firstName" | "lastName" | "nickname">,
