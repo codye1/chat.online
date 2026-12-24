@@ -1,37 +1,46 @@
 .toasts {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  top: var(--space-5);
+  right: var(--space-5);
+  z-index: var(--z-toast);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  z-index: 1000;
+  gap: var(--space-2);
+  width: min(340px, calc(100vw - 2 * var(--space-5)));
 }
 
 .toast {
-  background-color: var(--c-foreground);
-  font-size: var(--text-lg);
-  padding: var(--space-3) var(--space-4);
-  box-shadow: var(--shadow-m);
+  background: light-dark(var(--page), var(--page-2));
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  animation: drop 0.2s ease-out;
 }
 
-.closeButton {
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-
-  background: none;
-  border: none;
-
-  margin-left: auto;
+.error > svg {
+  color: var(--danger);
 }
 
-.icon {
-  width: 25px;
-  height: 25px;
+.success > svg {
+  color: var(--online);
 }
 
 .message {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-sm);
+
+  & span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }

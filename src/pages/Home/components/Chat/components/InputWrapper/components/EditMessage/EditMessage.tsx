@@ -1,21 +1,16 @@
 import useEditMessage from "../../hook/useEditMessage";
-import styles from "./EditMessage.module.css";
-import checkIcon from "@assets/check.svg";
-import Button from "@components/Button/Button";
-import editIcon from "@assets/edit.svg";
+import IconButton from "@components/IconButton/IconButton";
+import styles from "../../InputWrapper.module.css";
+import { Check, Image, ImageUp, Paperclip, Pencil } from "lucide-react";
 import { useAppDispatch } from "@hooks/hooks";
 import InputHeader from "../InputHeader/InputHeader";
 import Textarea from "@components/Textarea/Textarea";
-import editMediaIcon from "@assets/change.svg";
-import clsx from "clsx";
 import { openModal, setMessageToEdit, type MessageToEdit } from "@redux/global";
 import Popover from "@components/Popover/Popover";
 import { useRef, useState } from "react";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import MenuItem from "@components/MenuConstructor/MenuItem/MenuItem";
-import photoIcon from "@assets/photo.svg";
 import InputFile from "@components/InputFile/InputFile";
-import clipIcon from "@assets/clip.svg";
 
 let timeoutId: number;
 const EditMessage = ({
@@ -46,26 +41,25 @@ const EditMessage = ({
   return (
     <div className={styles.inputContainer}>
       <InputHeader
-        icon={editIcon}
-        label="Edit Message"
+        icon={Pencil}
+        label="Editing message"
         description={messageToEdit.text}
         onCancel={onCancelEdit}
       />
-      <div className={styles.textareaContainer}>
+      <div className={styles.field}>
         <Textarea
           trackValue={{
             value: editingValue,
             onChange: handleEditingValue,
           }}
           onKeyDown={handleEnterKey}
-          placeholder="Edit your message..."
+          placeholder="Edit your message"
           name="editedMessage"
           className={styles.textarea}
         />
 
-        <Button
-          className={clsx(styles.buttonIcon, styles.mediaButton)}
-          ref={editMediaButtonRef}
+        <span
+          className={styles.attach}
           onMouseEnter={() => {
             clearTimeout(timeoutId);
             setShowPopover(true);
@@ -73,13 +67,17 @@ const EditMessage = ({
           onMouseLeave={() => {
             timeoutId = window.setTimeout(() => setShowPopover(false), 200);
           }}
-          onClick={() => setShowPopover(true)}
         >
-          {messageToEdit.mediaToEdit ? (
-            <img src={editMediaIcon} alt="Edit media" />
-          ) : (
-            <img src={clipIcon} alt="Add media" />
-          )}
+          <IconButton
+            ref={editMediaButtonRef}
+            icon={messageToEdit.mediaToEdit ? ImageUp : Paperclip}
+            label={
+              messageToEdit.mediaToEdit
+                ? "Replace media"
+                : "Attach photo or video"
+            }
+            onClick={() => setShowPopover(true)}
+          />
           <Popover
             anchorRef={editMediaButtonRef}
             isOpen={showPopover}
@@ -87,7 +85,7 @@ const EditMessage = ({
             placement="top"
           >
             <MenuContent>
-              <MenuItem label="Photo and Video" icon={photoIcon}>
+              <MenuItem label="Photo or video" icon={Image}>
                 <InputFile
                   allow={["image", "video"]}
                   multiple
@@ -106,15 +104,15 @@ const EditMessage = ({
               </MenuItem>
             </MenuContent>
           </Popover>
-        </Button>
+        </span>
       </div>
-      <Button
+      <IconButton
+        icon={Check}
+        label="Save changes"
+        className={styles.send}
         onClick={onConfirmEdit}
         disabled={!editingValue.trim() || editingValue === messageToEdit.text}
-        className={styles.buttonIcon}
-      >
-        <img src={checkIcon} alt="Check" />
-      </Button>
+      />
     </div>
   );
 };

@@ -1,26 +1,50 @@
 import styles from "./Auth.module.css";
 import { useState } from "react";
+import clsx from "clsx";
+import { Moon, Sun } from "lucide-react";
+import IconButton from "@components/IconButton/IconButton";
+import useTheme from "@hooks/useTheme";
 import Login from "./components/Login";
 import Register from "./components/Register";
 
 const Auth = () => {
   const [haveAccount, setHaveAccount] = useState<boolean>(true);
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
     <main className={styles.auth}>
-      {haveAccount ? (
-        <Login
-          onHaveAccount={() => {
-            setHaveAccount(false);
-          }}
-        />
-      ) : (
-        <Register
-          onHaveAccount={() => {
-            setHaveAccount(true);
-          }}
-        />
-      )}
+      <div className={styles.card}>
+        <header className={styles.header}>
+          <img src="/favicon.svg" alt="" width={56} height={56} />
+          <h1>chat.online</h1>
+          <IconButton
+            icon={isDark ? Sun : Moon}
+            label={isDark ? "Use light mode" : "Use dark mode"}
+            className={styles.theme}
+            onClick={toggleTheme}
+          />
+        </header>
+        <div className={styles.modes}>
+          <button
+            type="button"
+            aria-pressed={haveAccount}
+            className={clsx(styles.mode, haveAccount && styles.active)}
+            onClick={() => setHaveAccount(true)}
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            aria-pressed={!haveAccount}
+            className={clsx(styles.mode, !haveAccount && styles.active)}
+            onClick={() => setHaveAccount(false)}
+          >
+            New account
+          </button>
+        </div>
+        {haveAccount ? <Login /> : <Register />}
+      </div>
     </main>
   );
 };

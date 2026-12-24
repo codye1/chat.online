@@ -1,32 +1,21 @@
 .list {
-  position: absolute;
-  top: -60px;
-  width: 100%;
-  background-color: var(--c-foreground);
-  box-shadow: var(--shadow-s);
-  border-radius: var(--radius-sm);
-  margin-bottom: var(--space-2);
-  list-style: none;
-  padding: var(--space-2) var(--space-1);
-
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-1);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding: 6px;
+  border-radius: var(--radius-panel);
+  background: light-dark(var(--page), var(--page-2));
+  box-shadow: var(--shadow-float);
 }
 
 .reactionButton {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  background-color: transparent;
-  border: none;
-  color: var(--c-default);
-  height: 30px;
-  font-size: 20px;
-  line-height: 20px;
-  cursor: pointer;
+  width: 44px;
+  height: 40px;
+  border-radius: 9px;
+  font-size: 1.5rem;
+  line-height: 1;
 
   &:hover {
-    transform: scale(1.2);
+    background: light-dark(var(--page-2), var(--page-3));
   }
 }

@@ -1,0 +1,14 @@
+:where(.iconButton) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: inherit;
+}
+
+.iconButton:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}

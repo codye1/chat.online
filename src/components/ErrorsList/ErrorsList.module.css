@@ -1,19 +1,17 @@
 .errorsList {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  font-size: var(--text-base);
-  font-weight: 200;
-  color: var(--c-error);
+  gap: var(--space-1);
+  color: var(--danger);
+  font-size: var(--text-sm);
+  font-weight: 400;
+
+  & li {
+    display: flex;
+    gap: 6px;
+  }
 }
 
 .errorIcon {
-  width: 16px;
-  height: 16px;
-  margin-right: 8px;
-  vertical-align: middle;
+  margin-top: 1px;
 }

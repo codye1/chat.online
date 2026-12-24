@@ -1,34 +1,46 @@
 .btn {
-  padding: var(--space-2) var(--space-4);
-  background-color: var(--c-light);
-
-  border: none;
-  border-radius: var(--radius-sm);
-
-  box-shadow: var(--shadow-s);
-  color: var(--c-default);
-
-  cursor: pointer;
-  font-size: var(--text-lg);
-  font-weight: 700;
-
-  margin: var(--space-2) 0;
-
-  &:hover {
-    background-color: var(--c-hover);
-  }
-
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
+  min-height: 42px;
+  padding: 0 var(--space-5);
+  border-radius: 12px;
+  font-weight: 500;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 }
 
-.loading {
+.btn.loading {
   cursor: wait;
   opacity: 0.8;
 }
 
-.disabled {
-  cursor: not-allowed !important;
-  opacity: 0.6;
+.primary {
+  background: var(--pen);
+  color: var(--on-pen);
+
+  &:hover:not(:disabled) {
+    background: var(--pen-hover);
+  }
+}
+
+.quiet {
+  color: var(--link);
+
+  &:hover:not(:disabled) {
+    background: var(--tint);
+  }
+}
+
+.danger {
+  background: var(--danger-fill);
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.9);
+  }
 }

@@ -1,51 +1,28 @@
 .drawer {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-
-  z-index: 1000;
-}
-.drawer::before {
-  content: "";
-  position: absolute;
   inset: 0;
-  background-color: var(--c-dark);
-  opacity: 0.5;
-  z-index: -1;
+  z-index: var(--z-drawer);
+  background: var(--scrim);
+  animation: fade 0.2s ease-out;
 }
 
 .drawerContent {
   display: flex;
-  width: fit-content;
+  width: min(290px, 86vw);
   height: 100%;
-  background-color: var(--c-foreground);
-  border-radius: 0 8px 8px 0;
+  background: var(--page);
+  overflow: hidden auto;
+  animation: slide 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.drawer {
-  animation: fadeIn 0.2s ease-out;
-}
-
-.drawerContent {
-  animation: slideIn 0.3s ease-out;
-}
-
-@keyframes fadeIn {
+@keyframes fade {
   from {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
 }
 
-@keyframes slideIn {
+@keyframes slide {
   from {
     transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
   }
 }

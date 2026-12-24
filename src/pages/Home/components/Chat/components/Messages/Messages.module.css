@@ -1,49 +1,83 @@
-.messages {
-  padding: 0 var(--space-2);
-  scrollbar-width: thin;
-  scrollbar-color: var(--c-border) transparent;
-}
-
 .container {
+  position: relative;
   flex: 1;
   min-height: 0;
-  position: relative;
+}
+
+/* A readable column in the middle of a wide window. */
+.messages {
+  padding: 0 max(var(--space-4), 50% - 364px);
 }
 
 .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  padding: 0 var(--space-5);
-  flex-direction: column;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--c-border) transparent;
-  background-color: var(--c-dark);
+  inset: 0;
   z-index: 12;
-}
-
-.error,
-.pageError {
   display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-2) var(--space-5);
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 max(var(--space-4), 50% - 364px) var(--space-2);
+  background: var(--wall);
+  overflow: hidden;
 }
 
 .error {
-  flex: 1;
-  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin: auto;
+  padding: var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--page);
 }
 
+.empty {
+  position: absolute;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: var(--service);
+  color: var(--on-service);
+  font-weight: 500;
+}
+
+/* The messages already loaded stay readable below it. */
 .pageError {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 5;
-  background-color: var(--c-foreground);
+  top: var(--space-2);
+  left: 50%;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 6px 6px var(--space-4);
+  border-radius: var(--radius-menu);
+  background: light-dark(var(--page), var(--page-2));
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transform: translateX(-50%);
+
+  & button {
+    height: 32px;
+    padding: 0 var(--space-3);
+    border-radius: 7px;
+    color: var(--link);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--page-2);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .messages,
+  .overlay {
+    padding-inline: var(--space-3);
+  }
 }

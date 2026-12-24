@@ -1,21 +1,27 @@
 .contextMenu {
   position: fixed;
-  z-index: 1200;
-  min-width: 160px;
-  list-style: none;
-
-  animation: fadeIn 0.12s ease;
+  z-index: var(--z-menu);
+  min-width: 190px;
   outline: none;
+  animation: open 0.12s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes open {
   from {
     opacity: 0;
-    scale: 0.95;
-    transform-origin: top left;
+    scale: 0.96;
   }
-  to {
-    opacity: 1;
-    scale: 1;
+}
+
+/* A phone has no room beside the pointer: the menu sits at the bottom. */
+@media (max-width: 768px) {
+  .contextMenu {
+    inset: auto 0 0 !important;
+    max-width: 440px;
+    max-height: 100dvh;
+    margin-inline: auto;
+    padding: var(--space-2);
+    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+    overflow-y: auto;
   }
 }

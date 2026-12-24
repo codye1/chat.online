@@ -1,20 +1,17 @@
-import styles from "./WriteMessage.module.css";
-import Button from "@components/Button/Button";
-import sendIcon from "@assets/send.svg";
+import IconButton from "@components/IconButton/IconButton";
+import styles from "../../InputWrapper.module.css";
+import { Image, Paperclip, Reply, SendHorizontal } from "lucide-react";
 import useWriteMessage from "../../hook/useWriteMessage";
 import InputHeader from "../InputHeader/InputHeader";
-import replyIcon from "@assets/reply.svg";
+import getDisplayName from "@utils/helpers/getDisplayName";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal, setReplyMessage } from "@redux/global";
 import Textarea from "@components/Textarea/Textarea";
-import clipIcon from "@assets/clip.svg";
 import { useRef, useState } from "react";
 import Popover from "@components/Popover/Popover";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import MenuItem from "@components/MenuConstructor/MenuItem/MenuItem";
-import photo from "@assets/photo.svg";
 import InputFile from "@components/InputFile/InputFile";
-import clsx from "clsx";
 let timeoutId: number;
 
 const WriteMessage = () => {
@@ -33,28 +30,27 @@ const WriteMessage = () => {
     <div className={styles.inputContainer}>
       {replyMessage && (
         <InputHeader
-          icon={replyIcon}
-          label="Replying to message"
+          icon={Reply}
+          label={`Reply to ${getDisplayName(replyMessage.sender)}`}
           description={replyMessage.text}
           onCancel={() => {
             dispatch(setReplyMessage(null));
           }}
         />
       )}
-      <div className={styles.textareaContainer}>
+      <div className={styles.field}>
         <Textarea
           trackValue={{
             value: message,
             onChange: handleWriteMessage,
           }}
           onKeyDown={handleEnterKey}
-          placeholder="Type your message..."
+          placeholder="Write a message"
           name="message"
           className={styles.textarea}
         />
-        <Button
-          className={clsx(styles.buttonIcon, styles.clip)}
-          ref={clipButtonRef}
+        <span
+          className={styles.attach}
           onMouseEnter={() => {
             clearTimeout(timeoutId);
             setShowPopover(true);
@@ -62,9 +58,13 @@ const WriteMessage = () => {
           onMouseLeave={() => {
             timeoutId = window.setTimeout(() => setShowPopover(false), 200);
           }}
-          onClick={() => setShowPopover(true)}
         >
-          <img src={clipIcon} alt="Clip" className={styles.sendIcon} />
+          <IconButton
+            ref={clipButtonRef}
+            icon={Paperclip}
+            label={"Attach photo or video"}
+            onClick={() => setShowPopover(true)}
+          />
           <Popover
             anchorRef={clipButtonRef}
             isOpen={showPopover}
@@ -72,7 +72,7 @@ const WriteMessage = () => {
             placement="top"
           >
             <MenuContent>
-              <MenuItem label="Photo and Video" icon={photo}>
+              <MenuItem label="Photo or video" icon={Image}>
                 <InputFile
                   allow={["image", "video"]}
                   multiple
@@ -91,15 +91,15 @@ const WriteMessage = () => {
               </MenuItem>
             </MenuContent>
           </Popover>
-        </Button>
+        </span>
       </div>
-      <Button
-        className={styles.buttonIcon}
+      <IconButton
+        icon={SendHorizontal}
+        label="Send"
+        className={styles.send}
         onClick={onSendMessage}
         disabled={!message.trim()}
-      >
-        <img src={sendIcon} alt="Send" />
-      </Button>
+      />
     </div>
   );
 };

@@ -1,12 +1,8 @@
-import deleteIcon from "@assets/delete.svg";
-import editIcon from "@assets/edit.svg";
-import copyIcon from "@assets/copy.svg";
-import heart from "@assets/heart.svg";
+import { Copy, Pencil, Reply, SmilePlus, Trash2 } from "lucide-react";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal, setMessageToEdit, setReplyMessage } from "@redux/global";
 import Separator from "@components/Separator/Separator";
 import ReactionsPicker from "./components/ReactionsPicker/ReactionsPicker";
-import replyIcon from "@assets/reply.svg";
 import type { Message, MessageMedia } from "@utils/types";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import MenuItem from "@components/MenuConstructor/MenuItem/MenuItem";
@@ -57,23 +53,16 @@ const MessageContextMenu = ({
         conversationId={message.conversationId}
       />
       <MenuContent>
-        <MenuItem onClick={onReply} icon={replyIcon} label="Reply" />
-        <MenuItem
-          onClick={onCopyMessage}
-          icon={copyIcon}
-          label="Copy message"
-        />
+        <MenuItem onClick={onReply} icon={Reply} label="Reply" />
+        <MenuItem onClick={onCopyMessage} icon={Copy} label="Copy text" />
         {message.sentByCurrentUser && (
           <>
-            <MenuItem
-              onClick={onEditMessage}
-              icon={editIcon}
-              label="Edit message"
-            />
+            <MenuItem onClick={onEditMessage} icon={Pencil} label="Edit" />
             <MenuItem
               onClick={onDeleteMessage}
-              icon={deleteIcon}
-              label="Delete message"
+              icon={Trash2}
+              danger
+              label="Delete"
             />
             {Object.keys(message.reactions).length > 0 && (
               <>
@@ -91,8 +80,8 @@ const MessageContextMenu = ({
                       }),
                     );
                   }}
-                  icon={heart}
-                  label="Reactors"
+                  icon={SmilePlus}
+                  label="See reactions"
                 />
               </>
             )}

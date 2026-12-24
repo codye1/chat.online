@@ -1,10 +1,10 @@
 import InputWithLabel from "@components/InputWithLabel/InputWithLabel";
-import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import Modal from "@components/Modal/Modal";
+import { ModalActions, ModalBody } from "@components/Modal/ModalLayout";
+import ErrorsList from "@components/ErrorsList/ErrorsList";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
-import { useState } from "react";
-import styles from "./CreateFolderModal.module.css";
+import { useState, type FormEvent } from "react";
 import Button from "@components/Button/Button";
 import {
   useCreateFolderMutation,
@@ -21,7 +21,8 @@ const CreateFolderModal = ({ selectedConversation }: ICreateFolderModal) => {
   const [title, setTitle] = useState("");
   const { data: conversationsState } = useConversationsQuery();
 
-  const handleCreate = async () => {
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
     if (title.trim().length === 0 || isLoading) return;
 
     const result = await createFolder({
@@ -34,38 +35,36 @@ const CreateFolderModal = ({ selectedConversation }: ICreateFolderModal) => {
   };
 
   return (
-    <Modal onClickOutside={() => dispatch(closeModal())}>
-      <MenuContent className={styles.content}>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleCreate();
-          }}
-        >
-          <h2>Create Folder</h2>
+    <Modal
+      title="New folder"
+      onClickOutside={() => dispatch(closeModal())}
+      closeButton
+    >
+      <form onSubmit={handleSubmit}>
+        <ModalBody>
           <InputWithLabel
-            label="Title"
+            label="Folder name"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             name="folder.title"
           />
-        </form>
-        <div className={styles.twoButtons}>
-          <Button onClick={() => dispatch(closeModal())}>Cancel</Button>
-          <Button
-            onClick={handleCreate}
-            disabled={title.trim().length === 0}
-            isLoading={isLoading}
-          >
-            Create
-          </Button>
-        </div>
-        {error && (
-          <div className={styles.error}>
-            Error creating folder. Please try again.
-          </div>
-        )}
-      </MenuContent>
+          {error && (
+            <ErrorsList errors="The folder was not created. Try again." />
+          )}
+          <ModalActions>
+            <Button variant="quiet" onClick={() => dispatch(closeModal())}>
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              disabled={title.trim().length === 0}
+              isLoading={isLoading}
+            >
+              Create folder
+            </Button>
+          </ModalActions>
+        </ModalBody>
+      </form>
     </Modal>
   );
 };

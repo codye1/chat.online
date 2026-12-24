@@ -1,17 +1,28 @@
-import Button from "@components/Button/Button";
+import type { LucideIcon } from "lucide-react";
+import clsx from "clsx";
 import styles from "./ViewHeaderButton.module.css";
 
 interface IViewHeaderButton {
   title: string;
-  icon: string;
+  icon: LucideIcon;
   onClick: () => void;
+  danger?: boolean;
 }
-const ViewHeaderButton = ({ title, icon, onClick }: IViewHeaderButton) => {
+const ViewHeaderButton = ({
+  title,
+  icon: Icon,
+  onClick,
+  danger,
+}: IViewHeaderButton) => {
   return (
-    <Button className={styles.headerButton} onClick={onClick}>
-      <img src={icon} alt={title} className={styles.icon} />
+    <button
+      type="button"
+      className={clsx(styles.headerButton, danger && styles.danger)}
+      onClick={onClick}
+    >
+      <Icon size={22} aria-hidden />
       {title}
-    </Button>
+    </button>
   );
 };
 

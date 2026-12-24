@@ -10,6 +10,7 @@ interface LoadedFile {
 
 interface InputFileBase {
   allow?: FileType[];
+  label?: string;
 }
 
 interface InputFileSingle extends InputFileBase {
@@ -52,7 +53,12 @@ const processFile = (file: File): Promise<LoadedFile> => {
   });
 };
 
-const InputFile = ({ allow, multiple = false, onLoaded }: InputFileProps) => {
+const InputFile = ({
+  allow,
+  multiple = false,
+  onLoaded,
+  label = "Choose files",
+}: InputFileProps) => {
   const accept = allow
     ? allow
         .filter((t) => t !== "other")
@@ -88,6 +94,8 @@ const InputFile = ({ allow, multiple = false, onLoaded }: InputFileProps) => {
       accept={accept}
       multiple={multiple}
       onChange={handleChange}
+      aria-label={label}
+      title=""
       className={styles.input}
     />
   );

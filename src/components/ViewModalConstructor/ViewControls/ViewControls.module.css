@@ -1,28 +1,31 @@
 .controls {
-  position: absolute;
-  top: 0;
-  right: 0;
   display: flex;
-  justify-content: flex-end;
-  width: 100%;
-  gap: var(--space-2);
-  padding: var(--space-2);
-  & img {
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-  }
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 56px;
+  padding: 12px 12px 6px;
+}
+
+/* No title: the buttons sit on top of the profile header. */
+.floating {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  pointer-events: none;
 
   & button {
-    background-color: transparent;
-    border: none;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    pointer-events: auto;
   }
 }
 
-.backIcon {
-  margin-right: auto;
+.title {
+  flex: 1;
+  min-width: 0;
+  padding-left: 12px;
+  font-size: var(--text-lg);
+}
+
+.end {
+  display: flex;
+  margin-left: auto;
 }

@@ -1,8 +1,7 @@
 import Button from "@components/Button/Button";
 import Modal from "@components/Modal/Modal";
-import styles from "./EditFormModal.module.css";
+import { ModalActions, ModalBody } from "@components/Modal/ModalLayout";
 import ErrorsList from "@components/ErrorsList/ErrorsList";
-import Spinner from "@components/Spinner/Spinner";
 import type { FormEvent } from "react";
 
 interface EditModalProps {
@@ -25,17 +24,20 @@ export function EditModal({
   forbidden,
 }: EditModalProps) {
   return (
-    <Modal onClickOutside={onClose}>
-      <form className={styles.editModal} onSubmit={onSubmit}>
-        <h3>{title}</h3>
-        {children}
-        <span className={styles.editModalButtons}>
-          <Button onClick={onClose}>Cancel</Button>
-          <Button type="submit" disabled={isPending || forbidden}>
-            {isPending ? <Spinner /> : "Save"}
-          </Button>
-        </span>
-        {apiErrors && <ErrorsList errors={apiErrors} />}
+    <Modal title={title} onClickOutside={onClose} closeButton>
+      <form onSubmit={onSubmit}>
+        <ModalBody>
+          {children}
+          {apiErrors && <ErrorsList errors={apiErrors} />}
+          <ModalActions>
+            <Button variant="quiet" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={forbidden} isLoading={isPending}>
+              Save
+            </Button>
+          </ModalActions>
+        </ModalBody>
       </form>
     </Modal>
   );

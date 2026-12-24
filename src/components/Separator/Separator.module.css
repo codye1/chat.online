@@ -1,6 +1,5 @@
 .separator {
-  border: none;
-  background-color: var(--c-border);
-  height: 10px;
-  margin: var(--space-2) 0;
+  height: 1px;
+  margin: 6px var(--space-3);
+  background: var(--line);
 }

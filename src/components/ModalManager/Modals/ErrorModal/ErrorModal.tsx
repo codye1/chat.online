@@ -1,8 +1,9 @@
-import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import Modal from "@components/Modal/Modal";
+import { ModalActions, ModalBody } from "@components/Modal/ModalLayout";
+import Button from "@components/Button/Button";
+import ErrorsList from "@components/ErrorsList/ErrorsList";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
-import styles from "./ErrorModal.module.css";
 
 interface IErrorModal {
   title: string;
@@ -15,14 +16,19 @@ const ErrorModal = ({ title, message, canGoBack }: IErrorModal) => {
 
   return (
     <Modal
+      title={title}
       onClickOutside={() => dispatch(closeModal())}
       closeButton
       backButton={canGoBack}
     >
-      <MenuContent className={styles.content}>
-        <h2 style={{ color: "red" }}>{title}</h2>
-        <p>{message}</p>
-      </MenuContent>
+      <ModalBody>
+        <ErrorsList errors={message} />
+        <ModalActions>
+          <Button variant="quiet" onClick={() => dispatch(closeModal())}>
+            Close
+          </Button>
+        </ModalActions>
+      </ModalBody>
     </Modal>
   );
 };

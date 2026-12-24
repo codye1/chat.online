@@ -1,33 +1,14 @@
-.content {
-  padding: var(--space-5);
-  width: 350px;
-}
-
-.inputsContainer {
+.identity {
   display: flex;
   align-items: center;
-}
-
-.avatarUploader {
-  position: relative;
-  margin-right: var(--space-4);
-
-  min-width: 75px;
-  height: 75px;
-}
-
-.avatarUploaderButton {
-  width: 30px;
-  height: 30px;
+  gap: var(--space-4);
 }
 
 .titleInput {
-  width: 100%;
+  flex: 1;
 }
 
-.buttons {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: var(--space-5);
-  gap: var(--space-4);
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
 }

@@ -1,6 +1,6 @@
 import styles from "./AvatarUploader.module.css";
 import InputFile, { type LoadedFile } from "@components/InputFile/InputFile";
-import photoCamera from "@assets/photoCamera.svg";
+import { Camera } from "lucide-react";
 import clsx from "clsx";
 
 interface IAvatarUploader {
@@ -10,10 +10,10 @@ interface IAvatarUploader {
 
 const AvatarUploader = ({ onLoaded, className }: IAvatarUploader) => {
   return (
-    <button className={clsx(styles.avatarButton, className)}>
-      <img src={photoCamera} alt="photo camera icon" />
-      <InputFile allow={["image"]} onLoaded={onLoaded} />
-    </button>
+    <span className={clsx(styles.uploader, className)}>
+      <Camera size={20} aria-hidden />
+      <InputFile allow={["image"]} onLoaded={onLoaded} label="Choose a photo" />
+    </span>
   );
 };
 

@@ -1,5 +1,5 @@
-import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import Modal from "@components/Modal/Modal";
+import { ModalActions, ModalBody } from "@components/Modal/ModalLayout";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
 import styles from "./CreateGroupModal.module.css";
@@ -19,26 +19,27 @@ const CreateGroupModal = () => {
   const [title, setTitle] = useState("");
   const [createConversation, { isLoading, error }] =
     useCreateConversationMutation();
+  const isIncomplete =
+    title.trim().length === 0 ||
+    selectedUsers.length === 0 ||
+    uploadedImg === null;
+
   return (
     <Modal
+      title="New group"
       onClickOutside={() => {
         dispatch(closeModal());
       }}
       closeButton
     >
-      <MenuContent className={styles.content}>
-        <h2>Create Group</h2>
-        <div className={styles.inputsContainer}>
+      <ModalBody>
+        <div className={styles.identity}>
           <AvatarWithUploader
             onUpload={(result) => setUploadedImg(result.secure_url)}
-            buttonClassName={styles.avatarUploaderButton}
-            className={styles.avatarUploader}
-            width={"75px"}
-            height={"75px"}
+            size={72}
             defaultAvatarUrl={uploadedImg}
             fullSizeUploader
           />
-
           <InputWithLabel
             label="Group name"
             name="conversationTitle"
@@ -51,18 +52,18 @@ const CreateGroupModal = () => {
           selectedUsers={selectedUsers}
           onSelectedUsersChange={setSelectedUsers}
         />
-        {error && (
-          <ErrorsList errors="Error creating group. Please try again." />
+        {isIncomplete && (
+          <p className={styles.hint}>
+            A group needs a photo, a name and at least one other person.
+          </p>
         )}
-        <div className={styles.buttons}>
-          <Button onClick={() => dispatch(closeModal())}>Cancel</Button>
+        {error && <ErrorsList errors="The group was not created. Try again." />}
+        <ModalActions>
+          <Button variant="quiet" onClick={() => dispatch(closeModal())}>
+            Cancel
+          </Button>
           <Button
-            disabled={
-              title.trim().length === 0 ||
-              selectedUsers.length === 0 ||
-              uploadedImg === null ||
-              isLoading
-            }
+            disabled={isIncomplete}
             onClick={async () => {
               const result = await createConversation({
                 title,
@@ -74,10 +75,10 @@ const CreateGroupModal = () => {
             }}
             isLoading={isLoading}
           >
-            Create
+            Create group
           </Button>
-        </div>
-      </MenuContent>
+        </ModalActions>
+      </ModalBody>
     </Modal>
   );
 };

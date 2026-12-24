@@ -1,13 +1,21 @@
 import styles from "./Home.module.css";
+import clsx from "clsx";
 import Chat from "./components/Chat/Chat";
 import ConversationsList from "./components/ConversationsList/ConversationsList";
 import SocketConnection from "@components/SocketConnection/SocketConnection";
+import { useAppSelector } from "@hooks/hooks";
 
 const Home = () => {
+  const isListOpen = useAppSelector(
+    (state) => state.global.conversationsListOpen,
+  );
+
   return (
-    <main className={styles.home}>
+    <main className={clsx(styles.home, isListOpen && styles.listOpen)}>
       <ConversationsList />
-      <Chat />
+      <div className={styles.page}>
+        <Chat />
+      </div>
       <SocketConnection />
     </main>
   );

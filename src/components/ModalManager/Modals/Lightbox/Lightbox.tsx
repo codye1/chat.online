@@ -3,7 +3,8 @@ import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
 import type { MessageMedia } from "@utils/types";
 import styles from "./Lightbox.module.css";
-import closeIcon from "@assets/close.svg";
+import { X } from "lucide-react";
+import IconButton from "@components/IconButton/IconButton";
 
 interface ILightbox {
   media: MessageMedia;
@@ -14,18 +15,19 @@ const Lightbox = ({ media }: ILightbox) => {
 
   return (
     <Modal
+      bare
       onClickOutside={() => {
         dispatch(closeModal());
       }}
     >
       <div className={styles.header}>
-        <button
+        <IconButton
+          icon={X}
+          label="Close"
           onClick={() => {
             dispatch(closeModal());
           }}
-        >
-          <img src={closeIcon} alt="Close" />
-        </button>
+        />
       </div>
       <div className={styles.lightbox}>
         {media.type === "image" ? (

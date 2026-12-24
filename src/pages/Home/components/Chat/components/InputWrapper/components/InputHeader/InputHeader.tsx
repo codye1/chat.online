@@ -1,29 +1,31 @@
-import clsx from "clsx";
+import type { LucideIcon } from "lucide-react";
+import { X } from "lucide-react";
+import IconButton from "@components/IconButton/IconButton";
 import styles from "./InputHeader.module.css";
-import cancelIcon from "@assets/close.svg";
 
 interface IInputHeader {
   label: string;
   description: string;
-  icon: string;
+  icon: LucideIcon;
   onCancel: () => void;
 }
 
-const InputHeader = ({ label, description, icon, onCancel }: IInputHeader) => {
+const InputHeader = ({
+  label,
+  description,
+  icon: Icon,
+  onCancel,
+}: IInputHeader) => {
   return (
-    <span className={styles.header}>
+    <div className={styles.header}>
       {/*TODO: On click scroll to selected message */}
-      <button className={styles.icon}>
-        <img src={icon} alt={label} />
-      </button>
+      <Icon size={20} aria-hidden />
       <div className={styles.text}>
-        <h2>{label}</h2>
-        <h3>{description}</h3>
+        <strong>{label}</strong>
+        <span>{description}</span>
       </div>
-      <button onClick={onCancel} className={clsx(styles.icon, styles.cancel)}>
-        <img src={cancelIcon} alt="Cancel" />
-      </button>
-    </span>
+      <IconButton icon={X} label="Cancel" onClick={onCancel} />
+    </div>
   );
 };
 

@@ -56,6 +56,7 @@ const Textarea = ({
       maxLength={maxLength}
       rows={1}
       placeholder={placeholder}
+      aria-label={placeholder}
       onKeyDown={onKeyDownHandler}
     />
   );

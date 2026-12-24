@@ -58,6 +58,11 @@ const ArchivedConversations = () => {
     ]);
   };
 
+  const { pinned, unpinned } = conversationsState.archivedIds;
+  if (pinned.length + unpinned.length === 0) {
+    return <p className={listStyles.notice}>No archived chats.</p>;
+  }
+
   return (
     <DragDropProvider sensors={dndSensors} onDragEnd={handleDragEnd}>
       <InfiniteScrolling

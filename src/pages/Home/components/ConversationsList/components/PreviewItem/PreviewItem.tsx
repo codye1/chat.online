@@ -13,13 +13,15 @@ import {
 import ContextMenu, {
   ContextMenuSlot,
 } from "@components/ContextMenu/ContextMenu";
-import pinIcon from "@assets/pin.svg";
+import { BellOff, Pin, type LucideIcon } from "lucide-react";
+import formatPreviewTime from "@utils/helpers/formatPreviewTime";
 import ListItem from "@components/ListItem/ListItem";
 import ListItemInfo from "@components/ListItem/ListItemInfo";
 import { useSortable } from "@dnd-kit/react/sortable";
 
 interface IPreviewItem extends LiHTMLAttributes<HTMLLIElement> {
   avatarUrl: string | null;
+  avatarIcon?: LucideIcon;
 
   title: string;
   description: string;
@@ -40,6 +42,7 @@ interface IPreviewItem extends LiHTMLAttributes<HTMLLIElement> {
 
 const PreviewItemBase = ({
   avatarUrl,
+  avatarIcon,
   title,
   description,
   meta,
@@ -61,7 +64,8 @@ const PreviewItemBase = ({
   return (
     <ListItem
       ref={listItemRef}
-      className={clsx({ [styles.active]: isActive })}
+      className={clsx(styles.preview, { [styles.active]: isActive })}
+      aria-current={isActive || undefined}
       onClick={onClick}
       onContextMenu={(el) => {
         const hasContextMenu = Children.toArray(children).some(
@@ -75,29 +79,32 @@ const PreviewItemBase = ({
       onMouseDown={onMouseDown}
       {...listItemProps}
     >
-      <Avatar avatarUrl={avatarUrl} />
+      <Avatar avatarUrl={avatarUrl} name={title} icon={avatarIcon} />
       <ListItemInfo title={title} subtitle={description} />
       {meta && (
         <div className={styles.meta}>
-          <p>
-            {new Date(meta.lastMessageTime).toLocaleString(undefined, {
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </p>
-          {meta.unreadMessagesCount > 0 && (
-            <span
-              className={clsx(styles.unreadCount, { [styles.muted]: isMuted })}
-            >
-              {meta.unreadMessagesCount}
-            </span>
-          )}
-
-          {isPinned && meta.unreadMessagesCount === 0 && (
-            <span className={styles.pinnedIcon}>
-              <img src={pinIcon} alt="Pinned" />
-            </span>
-          )}
+          <time>
+            {isMuted && <BellOff size={13} aria-label="Muted" />}
+            {formatPreviewTime(meta.lastMessageTime)}
+          </time>
+          <div className={styles.markers}>
+            {isPinned && (
+              <Pin
+                size={16}
+                aria-label="Pinned"
+                className={styles.pinnedIcon}
+              />
+            )}
+            {meta.unreadMessagesCount > 0 && (
+              <span
+                className={clsx(styles.unreadCount, {
+                  [styles.muted]: isMuted,
+                })}
+              >
+                {meta.unreadMessagesCount}
+              </span>
+            )}
+          </div>
         </div>
       )}
       {children &&

@@ -1,38 +1,25 @@
 .header {
   position: fixed;
-  display: flex;
-  top: 0;
-  justify-content: end;
-  width: 100%;
-  padding: var(--space-2) var(--space-2) 0 0;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 1;
 
   & button {
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    background: rgb(0 0 0 / 0.5);
+    color: #ffffff;
+
+    &:hover {
+      background: rgb(0 0 0 / 0.75);
+    }
   }
-
-  & img {
-    width: var(--height-md);
-    height: var(--height-md);
-  }
-}
-
-.lightbox {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  padding: var(--space-5);
 }
 
 .image,
 .video {
-  display: block;
   max-width: 100%;
-  max-height: calc(100vh - (var(--space-5) * 4));
-  width: auto;
-  height: auto;
+  max-height: calc(100dvh - 2 * var(--space-4));
+  border-radius: var(--radius-control);
   object-fit: contain;
-  border-radius: 8px;
 }

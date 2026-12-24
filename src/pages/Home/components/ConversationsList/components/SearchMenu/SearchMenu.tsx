@@ -3,26 +3,38 @@ import { setConversation, setRecipient } from "@redux/global";
 import PreviewItem from "../PreviewItem/PreviewItem";
 import type { SearchResponse } from "@utils/types";
 import styles from "./SearchMenu.module.css";
-import noSearchResults from "@assets/noSearchResult.svg";
 import { useConversationsQuery } from "@api/slices/Chat/chatSlice";
 import connectToConversation from "@utils/socket/actions/conversationActions/connectToConversation";
 
-const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
+interface ISearchMenu {
+  searchResults?: SearchResponse;
+  query: string;
+  isSearching: boolean;
+}
+
+const SearchMenu = ({ searchResults, query, isSearching }: ISearchMenu) => {
   const dispatch = useAppDispatch();
   const { data: conversationsState } = useConversationsQuery();
+
+  if (query.trim().length === 0) {
+    return (
+      <p className={styles.notice}>
+        Type a chat name, or a nickname to find someone new.
+      </p>
+    );
+  }
+
   if (
     !searchResults ||
     (searchResults.conversations.length === 0 &&
       searchResults.global.length === 0)
   ) {
     return (
-      <div className={styles.noResultsContainer}>
-        <img
-          src={noSearchResults}
-          alt="No search results"
-          className={styles.noResultsImage}
-        />
-      </div>
+      <p className={styles.notice}>
+        {!searchResults || isSearching
+          ? "Searching…"
+          : `Nothing found for “${query}”.`}
+      </p>
     );
   }
 
@@ -48,7 +60,7 @@ const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
   };
 
   return (
-    <>
+    <ul className={styles.results}>
       {searchResults.conversations.map((item) => (
         <PreviewItem
           key={item.id}
@@ -65,7 +77,7 @@ const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
 
       {searchResults.global.length > 0 && (
         <>
-          <div className={styles.globalResults}>Global</div>
+          <li className={styles.globalResults}>People</li>
           {searchResults.global.map((global) => {
             if (global.type === "user") {
               return (
@@ -81,7 +93,7 @@ const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
           })}
         </>
       )}
-    </>
+    </ul>
   );
 };
 

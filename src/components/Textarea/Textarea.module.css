@@ -1,17 +1,13 @@
-.textArea {
-  margin-top: var(--space-2);
+:where(.textArea) {
+  display: block;
   width: 100%;
-  max-width: 100%;
-  height: auto;
-  resize: none;
-  overflow: hidden;
+  max-height: 40vh;
   border: none;
-  background-color: transparent;
-
-  color: var(--c-default);
-  font-size: var(--text-base);
+  background: transparent;
+  resize: none;
+  overflow-y: auto;
 }
 
-.textArea:focus {
-  background-color: transparent;
+:where(.textArea:focus) {
+  outline: none;
 }

@@ -12,15 +12,18 @@ const SocketConnection = () => {
 
   return (
     !isConnected && (
-      <div className={styles.connectionStatus}>
+      <div className={styles.connectionStatus} role="status">
         <Spinner />
-        {reconnectAttempts > 0 && (
-          <p>
-            {reconnectAttempts}
-            {secondsUntilNextReconnectAttempt !== null &&
-              ` - next attempt in ${secondsUntilNextReconnectAttempt}s`}
-          </p>
-        )}
+        <p>
+          <strong>Connecting</strong>
+          {reconnectAttempts > 0 && (
+            <span>
+              Attempt {reconnectAttempts}
+              {secondsUntilNextReconnectAttempt !== null &&
+                `, next in ${secondsUntilNextReconnectAttempt} s`}
+            </span>
+          )}
+        </p>
         <button onClick={reconnectNow}>Try now</button>
       </div>
     )

@@ -1,3 +1,6 @@
 .contextMenu {
-  min-width: 130px;
+  min-width: 170px;
+  max-width: 280px;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
 }

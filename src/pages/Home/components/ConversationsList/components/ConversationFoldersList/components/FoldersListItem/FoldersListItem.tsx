@@ -2,6 +2,8 @@ import { useCallback, type LiHTMLAttributes, type Ref } from "react";
 import styles from "./FoldersListItem.module.css";
 import clsx from "clsx";
 import { useSortable } from "@dnd-kit/react/sortable";
+import ListItem from "@components/ListItem/ListItem";
+import { Folder, type LucideIcon } from "lucide-react";
 
 interface IFoldersListItemBase {
   activeFolder: string;
@@ -9,6 +11,7 @@ interface IFoldersListItemBase {
     id: string;
     title: string;
   };
+  icon?: LucideIcon;
   onFolderClick: (folderId: string) => void;
   listItemProps?: LiHTMLAttributes<HTMLLIElement>;
   listItemRef?: Ref<HTMLLIElement>;
@@ -23,28 +26,30 @@ interface IFoldersListItemSortable extends IFoldersListItemBase {
 const FoldersListItemBase = ({
   activeFolder,
   folder,
+  icon: Icon = Folder,
   onFolderClick,
   listItemProps,
   listItemRef,
 }: IFoldersListItemBase) => {
   const { className, ...restListItemProps } = listItemProps ?? {};
   return (
-    <li
+    <ListItem
       ref={listItemRef}
+      title={folder.title}
+      aria-pressed={activeFolder === folder.id}
       className={clsx(
         styles.folder,
         { [styles.active]: activeFolder === folder.id },
         className,
       )}
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") onFolderClick(folder.id);
-      }}
       onClick={() => onFolderClick(folder.id)}
       {...restListItemProps}
     >
-      {folder.title}
-    </li>
+      <span className={styles.icon}>
+        <Icon size={22} strokeWidth={1.9} aria-hidden />
+      </span>
+      <span className={styles.title}>{folder.title}</span>
+    </ListItem>
   );
 };
 

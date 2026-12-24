@@ -1,46 +1,40 @@
 .modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  z-index: var(--z-modal);
   display: flex;
-  justify-content: center;
   align-items: safe center;
-  z-index: 1000;
+  justify-content: center;
+  padding: var(--space-4);
   overflow-y: auto;
-  padding: var(--space-5);
-
-  background-color: color-mix(in srgb, var(--c-dark) 80%, transparent);
+  background: var(--scrim);
+  color: var(--ink);
 }
 
 .content {
   position: relative;
   max-width: 100%;
   outline: none;
+}
+
+.panel {
+  width: 400px;
+  border-radius: var(--radius-panel);
+  background: var(--page);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+
+/* Shared layout for modal content */
+.body {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-2) var(--space-6) var(--space-6);
 }
 
-.closeButton,
-.backButton {
-  position: absolute;
-  top: 0;
-  right: 0;
-  padding: var(--space-2);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-
-  z-index: 10;
-  & img {
-    width: var(--height-xs);
-    height: var(--height-xs);
-  }
-}
-
-.backButton {
-  right: auto;
-  left: 0;
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
 }

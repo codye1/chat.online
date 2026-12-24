@@ -1,45 +1,35 @@
 .popover {
   position: fixed;
-  z-index: 1100;
+  z-index: var(--z-popover);
   min-width: 120px;
-  animation: fadeIn 0.15s ease;
+  animation: open 0.12s ease-out;
 }
 
-.bottom::before {
-  top: -4px;
-  left: 50%;
-  translate: -50% 0;
-  box-shadow: -2px -2px 4px -2px rgba(0, 0, 0, 0.15);
+/* A file input is invisible, so the button around it shows the focus. */
+.popover button:has(input:focus-visible) {
+  outline: 2px solid var(--link);
+  outline-offset: -3px;
 }
 
-.top::before {
-  bottom: -4px;
-  left: 50%;
-  translate: -50% 0;
-  box-shadow: 2px 2px 4px -2px rgba(0, 0, 0, 0.15);
+.top {
+  transform-origin: bottom center;
 }
 
-.left::before {
-  right: -4px;
-  top: 50%;
-  translate: 0 -50%;
-  box-shadow: 2px -2px 4px -2px rgba(0, 0, 0, 0.15);
+.bottom {
+  transform-origin: top center;
 }
 
-.right::before {
-  left: -4px;
-  top: 50%;
-  translate: 0 -50%;
-  box-shadow: -2px 2px 4px -2px rgba(0, 0, 0, 0.15);
+.left {
+  transform-origin: center right;
 }
 
-@keyframes fadeIn {
+.right {
+  transform-origin: center left;
+}
+
+@keyframes open {
   from {
     opacity: 0;
-    scale: 0.95;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
+    scale: 0.96;
   }
 }

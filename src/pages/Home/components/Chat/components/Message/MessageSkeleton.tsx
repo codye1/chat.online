@@ -13,7 +13,7 @@ const MessageSkeleton = ({
   return (
     <div
       style={{
-        margin: "5px 0",
+        margin: "4px 0",
         maxWidth: "50%",
         marginLeft: alignRight ? "auto" : 0,
       }}
@@ -21,8 +21,9 @@ const MessageSkeleton = ({
       <Skeleton
         width={width}
         height={height}
-        baseColor="var(--c-border)"
-        highlightColor="var(--c-hover)"
+        borderRadius={16}
+        baseColor="var(--bubble-in)"
+        highlightColor="var(--page-2)"
       />
     </div>
   );

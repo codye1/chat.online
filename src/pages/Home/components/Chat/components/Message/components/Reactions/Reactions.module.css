@@ -1,29 +1,47 @@
 .reactions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: 4px;
+  padding-bottom: 2px;
 }
 
 .groupReactions {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  background-color: var(--c-light-x2);
-  border-radius: var(--radius-md);
-  border: none;
-  color: var(--c-default);
-  padding: 0 var(--space-1);
-  height: 30px;
-  font-size: 20px;
-  line-height: 20px;
-  cursor: pointer;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bubble-ink) 9%, transparent);
+  color: var(--bubble-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  &:hover {
+    background: color-mix(in srgb, var(--bubble-ink) 17%, transparent);
+  }
 }
 
-.count {
-  padding: var(--space-1);
+.chosen,
+.chosen:hover {
+  background: var(--chosen, var(--pen));
+  color: var(--on-chosen, var(--on-pen));
 }
 
-.chosen {
-  background-color: var(--c-light-x3);
+/* The chip stays small; the area that takes a touch is 40px high. */
+@media (max-width: 768px) {
+  .reactions {
+    row-gap: 12px;
+  }
+
+  .groupReactions {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -6px -2px;
+    }
+  }
 }

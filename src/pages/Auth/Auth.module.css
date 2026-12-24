@@ -1,32 +1,81 @@
 .auth {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  height: 100dvh;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: var(--wall);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: var(--space-8);
+  border-radius: 24px;
+  background: var(--page);
 
   & form {
     display: flex;
     flex-direction: column;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
 
-    background-color: var(--c-foreground);
-    padding: var(--space-8);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-m);
-    font-size: var(--text-3xl);
+  & form > button {
+    min-height: 48px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  & h1 {
+    font-size: 2rem;
     font-weight: 700;
-    margin: auto;
+    letter-spacing: -0.04em;
+  }
+}
 
-    text-align: center;
+.theme {
+  margin-left: auto;
+  color: var(--ink-soft);
 
-    & p {
-      font-size: var(--text-xl);
-      font-weight: 300;
-      margin-bottom: var(--space-4);
+  &:hover {
+    color: var(--ink);
+  }
+}
 
-      & strong {
-        color: var(--c-primary);
-        cursor: pointer;
-        text-shadow: var(--text-shadow-m);
-      }
-    }
+.modes {
+  display: flex;
+  gap: 4px;
+  margin-top: var(--space-6);
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--page-2);
+}
+
+.mode {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--ink-soft);
+  font-weight: 600;
+
+  &:hover {
+    color: var(--ink);
+  }
+
+  &.active {
+    background: light-dark(#ffffff, #42494e);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-6) var(--space-5);
   }
 }

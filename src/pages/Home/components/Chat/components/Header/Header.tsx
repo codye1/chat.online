@@ -2,10 +2,9 @@ import type { Conversation } from "@utils/types";
 import styles from "./Header.module.css";
 import DirectHeader from "./components/DirectHeader";
 import GroupHeader from "./components/GroupHeader";
-import Button from "@components/Button/Button";
-import backIcon from "@assets/back.svg";
-import { useAppDispatch, useAppSelector } from "@hooks/hooks";
-import clsx from "clsx";
+import IconButton from "@components/IconButton/IconButton";
+import { ArrowLeft } from "lucide-react";
+import { useAppDispatch } from "@hooks/hooks";
 import { toggleConversationsList } from "@redux/global";
 
 interface IHeader {
@@ -13,38 +12,23 @@ interface IHeader {
 }
 
 const Header = ({ conversation }: IHeader) => {
-  const conversationListOpen = useAppSelector(
-    (state) => state.global.conversationsListOpen,
-  );
   const dispatch = useAppDispatch();
 
-  const backButton = (
-    <Button
-      onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dispatch(toggleConversationsList());
-      }}
-      className={clsx(styles.backButton, !conversationListOpen && styles.open)}
-    >
-      <img src={backIcon} alt="Back" />
-    </Button>
+  return (
+    <header className={styles.header}>
+      <IconButton
+        icon={ArrowLeft}
+        label="Back to chats"
+        className={styles.backButton}
+        onClick={() => dispatch(toggleConversationsList())}
+      />
+      {conversation.type === "DIRECT" ? (
+        <DirectHeader conversation={conversation} />
+      ) : (
+        <GroupHeader conversation={conversation} />
+      )}
+    </header>
   );
-
-  switch (conversation.type) {
-    case "DIRECT":
-      return (
-        <DirectHeader conversation={conversation} className={styles.header}>
-          {backButton}
-        </DirectHeader>
-      );
-    case "GROUP":
-      return (
-        <GroupHeader conversation={conversation} className={styles.header}>
-          {backButton}
-        </GroupHeader>
-      );
-  }
 };
 
 export default Header;

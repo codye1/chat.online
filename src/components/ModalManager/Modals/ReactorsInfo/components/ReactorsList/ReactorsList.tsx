@@ -20,16 +20,17 @@ interface IReactorsList {
 
 const SKELETON_COUNT = 3;
 
+const skeletonColors = {
+  baseColor: "var(--page-2)",
+  highlightColor: "var(--page-3)",
+};
+
 const ReactorSkeleton = () => (
   <li className={styles.reactor}>
-    <Skeleton
-      className={styles.skeletonAvatar}
-      baseColor="var(--c-light-x2)"
-      highlightColor="var(--c-light-x3)"
-    />
+    <Skeleton circle width={44} height={44} {...skeletonColors} />
     <div className={styles.skeletonInfo}>
-      <Skeleton className={styles.skeletonLineName} />
-      <Skeleton className={styles.skeletonLineDate} />
+      <Skeleton width="60%" {...skeletonColors} />
+      <Skeleton width="40%" {...skeletonColors} />
     </div>
   </li>
 );
@@ -54,7 +55,7 @@ const ReactorsList = ({
   }
 
   if (!reactors?.length) {
-    return <div>No reactors available</div>;
+    return <p className={styles.empty}>No reactions yet.</p>;
   }
   return (
     <InfiniteScrolling
@@ -62,7 +63,6 @@ const ReactorsList = ({
       className={styles.reactorsList}
       renderItem={(reactor) => (
         <ListItem
-          className={styles.reactor}
           key={reactor.reaction.id}
           onClick={() => {
             dispatch(pushModal({ type: "otherUser", userPreview: reactor }));
@@ -70,8 +70,8 @@ const ReactorsList = ({
         >
           <Avatar
             avatarUrl={reactor.avatarUrl}
-            width={"50px"}
-            height={"50px"}
+            name={getDisplayName(reactor)}
+            size={44}
           />
           <ListItemInfo
             title={getDisplayName(reactor)}

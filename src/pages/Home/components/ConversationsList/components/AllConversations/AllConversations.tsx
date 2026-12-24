@@ -3,13 +3,12 @@ import PreviewItemSkeleton from "../PreviewItem/PreviewItemSkeleton";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import { setConversation } from "@redux/global";
 import sortConversations from "./utils/sortConversations";
-import ConversationFoldersList from "../ConversationFoldersList/ConversationFoldersList";
 import useFolderConversations from "@hooks/useFolderConversations";
 import { useMemo } from "react";
 import InfiniteScrolling from "@components/InfiniteScrolling/InfiniteScrolling";
 import styles from "./AllConversationsList.module.css";
 import ConversationContextMenu from "../ConversationContextMenu/ConversationContextMenu";
-import archiveAvatar from "@assets/archiveAvatar.png";
+import { Archive } from "lucide-react";
 import { dndSensors, keepFocusAfterKeyboardDrop } from "@utils/dndSensors";
 import type { views } from "../../ConversationsList";
 import ContextMenu from "@components/ContextMenu/ContextMenu";
@@ -21,14 +20,9 @@ import { updatePinnedPositions } from "@api/slices/helpers/ConversationsManage";
 interface IAllConversations {
   setView: (view: views) => void;
   activeFolderId: string;
-  setActiveFolderId: (folderId: string) => void;
 }
 
-const AllConversations = ({
-  setView,
-  activeFolderId,
-  setActiveFolderId,
-}: IAllConversations) => {
+const AllConversations = ({ setView, activeFolderId }: IAllConversations) => {
   const { pinnedConversations, unpinnedConversations, conversationsState } =
     useFolderConversations(activeFolderId);
 
@@ -42,6 +36,14 @@ const AllConversations = ({
         conversationsState.archivedIds.unpinned.length > 0)
     );
   }, [activeFolderId, conversationsState.archivedIds]);
+
+  const isEmpty =
+    !conversationsState.loading &&
+    !conversationsState.error &&
+    !showArchive &&
+    !conversationsState.hasMore &&
+    Object.keys(pinnedConversations).length === 0 &&
+    Object.keys(unpinnedConversations).length === 0;
 
   const handleDragEnd = (event: DragEndEvent) => {
     keepFocusAfterKeyboardDrop(event);
@@ -85,18 +87,22 @@ const AllConversations = ({
 
   return (
     <>
-      <ConversationFoldersList
-        onFolderClick={(id: string) => {
-          setActiveFolderId(id);
-        }}
-        activeFolder={activeFolderId}
-        folders={conversationsState.folders}
-      />
       {conversationsState.loading &&
         Array.from({ length: 10 }).map((_, index) => (
           <PreviewItemSkeleton key={index} />
         ))}
-      {conversationsState.error && <div>Error loading conversations.</div>}
+      {conversationsState.error && (
+        <p className={styles.notice}>
+          Your chats did not load. Refresh the page to try again.
+        </p>
+      )}
+      {isEmpty && (
+        <p className={styles.notice}>
+          {activeFolderId === "ACTIVE"
+            ? "No chats yet. Search for a person above to start one."
+            : "This folder is empty. Right-click a chat and choose “Add to folder”."}
+        </p>
+      )}
       <DragDropProvider sensors={dndSensors} onDragEnd={handleDragEnd}>
         <InfiniteScrolling
           items={[
@@ -190,7 +196,8 @@ const AllConversations = ({
             <PreviewItem
               title="Archived"
               description={getArchiveDescription(conversationsState)}
-              avatarUrl={archiveAvatar}
+              avatarUrl={null}
+              avatarIcon={Archive}
               isArchived
               isActive={false}
               onClick={() => {

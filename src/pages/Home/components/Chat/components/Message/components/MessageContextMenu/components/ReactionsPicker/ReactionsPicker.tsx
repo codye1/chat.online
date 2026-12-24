@@ -19,6 +19,8 @@ const ReactionsPicker = ({
       {reactions.map((reaction) => (
         <li key={reaction}>
           <button
+            type="button"
+            aria-label={`React with ${reaction}`}
             className={styles.reactionButton}
             onClick={() => {
               addReaction({
