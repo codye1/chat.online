@@ -1,7 +1,9 @@
 import type { AppStartListening } from "@api/listenerMiddleware";
+import apiSlice from "@api/api";
 import type { AuthResponse } from "@api/slices/authSlice";
 import authSlice from "@api/slices/authSlice";
 import { authUser, logoutUser } from "@redux/auth";
+import { resetGlobal } from "@redux/global";
 import type { AppDispatch, RootState } from "@redux/store";
 import { isAnyOf } from "@reduxjs/toolkit";
 import type { ListenerEffectAPI } from "@reduxjs/toolkit";
@@ -17,6 +19,15 @@ export const handleAuthSuccess = (
   api.dispatch(authUser(response.user));
   syncSocketAuthorizationFromStorage();
   socket.connect();
+};
+
+// Chats stay in the store, so the next person to log in here would see them.
+const clearSession = (api: ListenerEffectAPI<RootState, AppDispatch>) => {
+  localStorage.removeItem("token");
+  api.dispatch(logoutUser());
+  api.dispatch(resetGlobal());
+  api.dispatch(apiSlice.util.resetApiState());
+  socket.disconnect();
 };
 
 export const addAuthListeners = (startAppListening: AppStartListening) => {
@@ -36,9 +47,7 @@ export const addAuthListeners = (startAppListening: AppStartListening) => {
   startAppListening({
     matcher: authSlice.endpoints.logout.matchFulfilled,
     effect: async (_action, api) => {
-      localStorage.removeItem("token");
-      api.dispatch(logoutUser());
-      socket.disconnect();
+      clearSession(api);
     },
   });
 
@@ -53,8 +62,7 @@ export const addAuthListeners = (startAppListening: AppStartListening) => {
   startAppListening({
     matcher: authSlice.endpoints.refresh.matchRejected,
     effect: async (_action, api) => {
-      localStorage.removeItem("token");
-      api.dispatch(logoutUser());
+      clearSession(api);
     },
   });
 };

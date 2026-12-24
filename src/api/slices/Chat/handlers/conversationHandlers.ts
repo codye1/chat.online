@@ -64,10 +64,15 @@ interface CreateOnLastSeenAtUpdateData {
   initiator: string;
   recipientId?: string;
   firstMessage?: Message;
+  firstMessageTempId?: string;
 }
 
 const onNewConversation = (data: CreateOnLastSeenAtUpdateData) => {
-  const { conversation, recipientId, initiator, firstMessage } = data;
+  const { recipientId, initiator, firstMessage, firstMessageTempId } = data;
+  // The server sends lastMessage without an id, so edits would not reach it.
+  const conversation = firstMessage
+    ? { ...data.conversation, lastMessage: firstMessage }
+    : data.conversation;
   const { dispatch, getState } = store;
   const state = getState() as RootState;
   const selectedConversationId = state.global.conversationId;
@@ -83,7 +88,12 @@ const onNewConversation = (data: CreateOnLastSeenAtUpdateData) => {
   const migratedMessages =
     tempMessages?.items.map((message) => ({
       ...message,
-      status: "SENT" as const,
+      // The first message is saved: take its real id. The ones sent right
+      // after it get theirs from "message:sent".
+      ...(message.id === firstMessageTempId && {
+        ...firstMessage,
+        status: "SENT" as const,
+      }),
       conversationId: conversation.id,
       sender: {
         ...message.sender,
