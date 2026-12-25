@@ -3,13 +3,10 @@ import Button from "@components/Button/Button";
 import ErrorsList from "@components/ErrorsList/ErrorsList";
 import Input from "@components/Input/Input";
 import { startTransition, useActionState, type FormEvent } from "react";
+import ui from "@styles/ui.module.scss";
 import GoogleButton from "./GoogleButton";
 
-interface IRegister {
-  onHaveAccount: () => void;
-}
-
-const Register = ({ onHaveAccount }: IRegister) => {
+const Register = () => {
   const [state, action, isPending] = useActionState(register, undefined);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -21,44 +18,43 @@ const Register = ({ onHaveAccount }: IRegister) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      Register
-      {isPending && <p>Loading...</p>}
+    <form className={ui.stack} onSubmit={handleSubmit}>
       <Input
+        label="Nickname"
         type="text"
-        placeholder="nickname"
         name="nickname"
+        autoComplete="username"
         errors={state?.errors?.nickname}
         isLoading={isPending}
       />
       <Input
+        label="Email"
         type="email"
-        placeholder="example@example.com"
         name="email"
+        autoComplete="email"
         errors={state?.errors?.email}
         isLoading={isPending}
       />
       <Input
+        label="Password"
         type="password"
-        placeholder="password"
         name="password"
+        autoComplete="new-password"
         errors={state?.errors?.password}
         isLoading={isPending}
       />
       <Input
+        label="Repeat password"
         type="password"
-        placeholder="confirm password"
         name="confirmPassword"
+        autoComplete="new-password"
         errors={state?.errors?.confirmPassword}
         isLoading={isPending}
       />
       {state?.errors?.auth && <ErrorsList errors={state.errors.auth} />}
       <Button type="submit" isLoading={isPending}>
-        Register
+        Create account
       </Button>
-      <p>
-        Do you have an account? <strong onClick={onHaveAccount}>Login</strong>
-      </p>
       <GoogleButton />
     </form>
   );

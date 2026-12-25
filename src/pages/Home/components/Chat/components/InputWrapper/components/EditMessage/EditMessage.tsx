@@ -1,21 +1,18 @@
+import clsx from "clsx";
 import useEditMessage from "../../hook/useEditMessage";
-import styles from "./EditMessage.module.css";
-import checkIcon from "@assets/check.svg";
-import Button from "@components/Button/Button";
-import editIcon from "@assets/edit.svg";
+import IconButton from "@components/IconButton/IconButton";
+import ui from "@styles/ui.module.scss";
+import styles from "../../InputWrapper.module.scss";
+import { Check, Image, ImageUp, Paperclip, Pencil } from "lucide-react";
 import { useAppDispatch } from "@hooks/hooks";
 import InputHeader from "../InputHeader/InputHeader";
 import Textarea from "@components/Textarea/Textarea";
-import editMediaIcon from "@assets/change.svg";
-import clsx from "clsx";
 import { openModal, setMessageToEdit, type MessageToEdit } from "@redux/global";
 import Popover from "@components/Popover/Popover";
 import { useRef, useState } from "react";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import MenuItem from "@components/MenuConstructor/MenuItem/MenuItem";
-import photoIcon from "@assets/photo.svg";
 import InputFile from "@components/InputFile/InputFile";
-import clipIcon from "@assets/clip.svg";
 
 let timeoutId: number;
 const EditMessage = ({
@@ -44,77 +41,82 @@ const EditMessage = ({
   };
 
   return (
-    <div className={styles.inputContainer}>
-      <InputHeader
-        icon={editIcon}
-        label="Edit Message"
-        description={messageToEdit.text}
-        onCancel={onCancelEdit}
-      />
-      <div className={styles.textareaContainer}>
-        <Textarea
-          trackValue={{
-            value: editingValue,
-            onChange: handleEditingValue,
-          }}
-          onKeyDown={handleEnterKey}
-          placeholder="Edit your message..."
-          name="editedMessage"
-          className={styles.textarea}
+    <div className={clsx(ui.buttons, styles.inputContainer)}>
+      <div className={clsx(ui.grow, styles.box)}>
+        <InputHeader
+          icon={Pencil}
+          label="Editing message"
+          description={messageToEdit.text}
+          onCancel={onCancelEdit}
         />
+        <div className={styles.field}>
+          <Textarea
+            trackValue={{
+              value: editingValue,
+              onChange: handleEditingValue,
+            }}
+            onKeyDown={handleEnterKey}
+            placeholder="Edit your message"
+            name="editedMessage"
+            className={styles.textarea}
+          />
 
-        <Button
-          className={clsx(styles.buttonIcon, styles.mediaButton)}
-          ref={editMediaButtonRef}
-          onMouseEnter={() => {
-            clearTimeout(timeoutId);
-            setShowPopover(true);
-          }}
-          onMouseLeave={() => {
-            timeoutId = window.setTimeout(() => setShowPopover(false), 200);
-          }}
-          onClick={() => setShowPopover(true)}
-        >
-          {messageToEdit.mediaToEdit ? (
-            <img src={editMediaIcon} alt="Edit media" />
-          ) : (
-            <img src={clipIcon} alt="Add media" />
-          )}
-          <Popover
-            anchorRef={editMediaButtonRef}
-            isOpen={showPopover}
-            onClose={() => setShowPopover(false)}
-            placement="top"
+          <span
+            className={ui.soft}
+            onMouseEnter={() => {
+              clearTimeout(timeoutId);
+              setShowPopover(true);
+            }}
+            onMouseLeave={() => {
+              timeoutId = window.setTimeout(() => setShowPopover(false), 200);
+            }}
           >
-            <MenuContent>
-              <MenuItem label="Photo and Video" icon={photoIcon}>
-                <InputFile
-                  allow={["image", "video"]}
-                  multiple
-                  onLoaded={(files) => {
-                    dispatch(
-                      openModal({
-                        type: "preUploadMediaPreview",
-                        files,
-                        initialCaption: editingValue,
-                      }),
-                    );
-                    setShowPopover(false);
-                    setEditingValue("");
-                  }}
-                />
-              </MenuItem>
-            </MenuContent>
-          </Popover>
-        </Button>
+            <IconButton
+              ref={editMediaButtonRef}
+              icon={messageToEdit.mediaToEdit ? ImageUp : Paperclip}
+              label={
+                messageToEdit.mediaToEdit
+                  ? "Replace media"
+                  : "Attach photo or video"
+              }
+              onClick={() => setShowPopover(true)}
+            />
+            <Popover
+              anchorRef={editMediaButtonRef}
+              isOpen={showPopover}
+              onClose={() => setShowPopover(false)}
+              placement="top"
+            >
+              <MenuContent>
+                <MenuItem label="Photo or video" icon={Image}>
+                  <InputFile
+                    allow={["image", "video"]}
+                    multiple
+                    onLoaded={(files) => {
+                      dispatch(
+                        openModal({
+                          type: "preUploadMediaPreview",
+                          files,
+                          initialCaption: editingValue,
+                        }),
+                      );
+                      setShowPopover(false);
+                      setEditingValue("");
+                    }}
+                  />
+                </MenuItem>
+              </MenuContent>
+            </Popover>
+          </span>
+        </div>
       </div>
-      <Button
+      <IconButton
+        icon={Check}
+        label="Save changes"
+        className={clsx(ui.accent, styles.send)}
         onClick={onConfirmEdit}
         disabled={!editingValue.trim() || editingValue === messageToEdit.text}
-        className={styles.buttonIcon}
-      >
-        <img src={checkIcon} alt="Check" />
-      </Button>
+      />
     </div>
   );
 };

@@ -1,0 +1,38 @@
+@use "@styles" as *;
+
+.avatarUploader {
+  @include square(var(--size-control));
+
+  position: absolute;
+  right: calc(-1 * var(--space-1));
+  bottom: calc(-1 * var(--space-1));
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 var(--stroke-thick) var(--page);
+}
+
+.fullSize {
+  @include cover;
+
+  border-radius: inherit;
+}
+
+// Height kept free for the buttons, an error and the window edges.
+.cropperWrapper {
+  position: relative;
+  height: min(
+    var(--width-dialog-wide),
+    92vw,
+    100dvh - var(--height-cropper-reserve)
+  );
+  background: var(--photo-back);
+}
+
+// The saved photo is square; avatars show it with these corners.
+.cropArea {
+  border-radius: var(--radius-avatar);
+}
+
+.cropperFooter {
+  gap: var(--space-4);
+  padding: var(--space-4) var(--inset-panel);
+}

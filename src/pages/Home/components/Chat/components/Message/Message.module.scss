@@ -1,0 +1,131 @@
+@use "@styles" as *;
+
+// The list is virtual: each row is placed by a transform set inline.
+.messageWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-top: var(--gap-messages);
+
+  // Messages from one person in a row read as one stack: the corners where they
+  // meet, on that person's side, are tight.
+  --corner-top: var(--radius-xs);
+  --corner-bottom: var(--radius-xs);
+}
+
+.startsBlock {
+  --corner-top: var(--radius-bubble);
+
+  padding-top: var(--gap-blocks);
+}
+
+.day {
+  margin: var(--space-2) auto var(--space-3);
+}
+
+.row {
+  align-items: flex-end;
+}
+
+.avatarSlot {
+  width: var(--size-avatar-message);
+}
+
+.avatarButton {
+  display: block;
+  border-radius: var(--radius-avatar);
+
+  // Bigger areas for a finger; what is drawn stays the same size.
+  @include below("tablet") {
+    @include touch-area(var(--space-1));
+  }
+}
+
+.message {
+  @include column(var(--gap-tight));
+
+  max-width: min(80%, var(--width-bubble));
+  padding: var(--inset-bubble-y) var(--inset-bubble-x);
+  border-radius: var(--corner-top) var(--radius-bubble) var(--radius-bubble)
+    var(--corner-bottom);
+  background: var(--bubble-in);
+  overflow-wrap: anywhere;
+}
+
+.endsBlock {
+  --corner-bottom: var(--radius-bubble);
+}
+
+.withMedia {
+  width: var(--width-media);
+}
+
+.reply {
+  --name: var(--person);
+}
+
+.sentByCurrentUser {
+  --focus: var(--on-bubble-out);
+  --bubble-soft: var(--bubble-out-soft);
+  // A chosen reaction turns the bubble inside out.
+  --chosen: var(--bubble-out-chosen);
+  --on-chosen: var(--on-bubble-out-chosen);
+
+  justify-content: flex-end;
+
+  .message {
+    border-radius: var(--radius-bubble) var(--corner-top) var(--corner-bottom)
+      var(--radius-bubble);
+    background: var(--bubble-out);
+    color: var(--on-bubble-out);
+  }
+
+  .reply {
+    --name: var(--bubble-out-accent);
+  }
+}
+
+.authorName {
+  align-self: flex-start;
+  color: var(--person);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  @include below("tablet") {
+    @include touch-area(var(--space-3), var(--space-1));
+  }
+}
+
+.textContainer {
+  white-space: pre-wrap;
+}
+
+.metaContainer,
+.failed {
+  @include row(var(--gap-tight));
+}
+
+.metaContainer {
+  @include steady-digits;
+
+  position: relative;
+  top: var(--space-1);
+  float: right;
+  margin-left: var(--space-3);
+  color: var(--bubble-soft, var(--ink-soft));
+  font-size: var(--text-xs);
+}
+
+.failed {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--danger-fill);
+  color: var(--on-fill);
+  font-weight: var(--weight-semibold);
+}

@@ -1,28 +1,41 @@
+import ListItem from "@components/ListItem/ListItem";
 import { useAppDispatch } from "@hooks/hooks";
 import { setConversation, setRecipient } from "@redux/global";
 import PreviewItem from "../PreviewItem/PreviewItem";
 import type { SearchResponse } from "@utils/types";
-import styles from "./SearchMenu.module.css";
-import noSearchResults from "@assets/noSearchResult.svg";
+import ui from "@styles/ui.module.scss";
 import { useConversationsQuery } from "@api/slices/Chat/chatSlice";
 import connectToConversation from "@utils/socket/actions/conversationActions/connectToConversation";
 
-const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
+interface ISearchMenu {
+  searchResults?: SearchResponse;
+  query: string;
+  isSearching: boolean;
+}
+
+const SearchMenu = ({ searchResults, query, isSearching }: ISearchMenu) => {
   const dispatch = useAppDispatch();
   const { data: conversationsState } = useConversationsQuery();
+
+  if (query.trim().length === 0) {
+    return (
+      <p className={ui.listText}>
+        Type a chat name, or a nickname to find someone new.
+      </p>
+    );
+  }
+
   if (
     !searchResults ||
     (searchResults.conversations.length === 0 &&
       searchResults.global.length === 0)
   ) {
     return (
-      <div className={styles.noResultsContainer}>
-        <img
-          src={noSearchResults}
-          alt="No search results"
-          className={styles.noResultsImage}
-        />
-      </div>
+      <p className={ui.listText}>
+        {!searchResults || isSearching
+          ? "Searching…"
+          : `Nothing found for “${query}”.`}
+      </p>
     );
   }
 
@@ -48,7 +61,7 @@ const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
   };
 
   return (
-    <>
+    <ul className={ui.list}>
       {searchResults.conversations.map((item) => (
         <PreviewItem
           key={item.id}
@@ -65,7 +78,7 @@ const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
 
       {searchResults.global.length > 0 && (
         <>
-          <div className={styles.globalResults}>Global</div>
+          <ListItem className={ui.caption}>People</ListItem>
           {searchResults.global.map((global) => {
             if (global.type === "user") {
               return (
@@ -81,7 +94,7 @@ const SearchMenu = ({ searchResults }: { searchResults?: SearchResponse }) => {
           })}
         </>
       )}
-    </>
+    </ul>
   );
 };
 

@@ -1,6 +1,6 @@
 import type { KeyboardEvent, LiHTMLAttributes } from "react";
 import { forwardRef } from "react";
-import styles from "./ListItem.module.css";
+import styles from "./ListItem.module.scss";
 import clsx from "clsx";
 
 const ListItem = forwardRef<HTMLLIElement, LiHTMLAttributes<HTMLLIElement>>(

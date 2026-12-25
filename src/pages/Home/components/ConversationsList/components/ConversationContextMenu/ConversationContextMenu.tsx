@@ -1,23 +1,25 @@
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import MenuItem from "@components/MenuConstructor/MenuItem/MenuItem";
-import folderArrowIcon from "@assets/folderArrow.svg";
-import pinIcon from "@assets/pin.svg";
-import unpinIcon from "@assets/unpin.svg";
-import archiveArrowDownIcon from "@assets/archiveArrowDown.svg";
-import archiveArrowUpIcon from "@assets/archiveArrowUp.svg";
-import folderPlusIcon from "@assets/folderPlus.svg";
-import folderIcon from "@assets/folder.svg";
-import checkIcon from "@assets/check.svg";
+import {
+  Archive,
+  ArchiveRestore,
+  Bell,
+  BellOff,
+  Check,
+  Folder as FolderIcon,
+  FolderInput,
+  FolderPlus,
+  LogOut,
+  MailCheck,
+  Pin,
+  PinOff,
+  Trash2,
+} from "lucide-react";
 import type { ConversationPreview, ConversationsState } from "@utils/types";
-import styles from "./ConversationContextMenu.module.css";
-import trashIcon from "@assets/trash.svg";
+import styles from "./ConversationContextMenu.module.scss";
 import resetUnreadMessagesCount from "@utils/helpers/resetUnreadMessagesCount";
-import markAsReadIcon from "@assets/messageWitchCheck.svg";
 import markMessageAsRead from "@utils/socket/actions/messageActions/marckMessageAsRead";
-import muted from "@assets/muted.svg";
-import unmuted from "@assets/unmuted.svg";
 import { useAppSelector } from "@hooks/hooks";
-import leaveIcon from "@assets/leave.svg";
 import useGetConversationActions from "@hooks/useGetConversationActions";
 
 interface IConversationContextMenu {
@@ -55,20 +57,18 @@ const ConversationContextMenu = ({
     <MenuContent>
       <MenuItem
         label={isPinned ? "Unpin" : "Pin"}
-        icon={isPinned ? unpinIcon : pinIcon}
+        icon={isPinned ? PinOff : Pin}
         onClick={() => togglePin({ isPinned, nextPinPosition, activeFolderId })}
       />
       <MenuItem
         label={conversation.isArchived ? "Unarchive" : "Archive"}
-        icon={
-          conversation.isArchived ? archiveArrowUpIcon : archiveArrowDownIcon
-        }
+        icon={conversation.isArchived ? ArchiveRestore : Archive}
         onClick={toggleArchive}
       />
       {conversation.unreadMessages > 0 && (
         <MenuItem
-          label="Mark as Read"
-          icon={markAsReadIcon}
+          label="Mark as read"
+          icon={MailCheck}
           onClick={() => {
             if (!conversation.lastMessage) return;
             resetUnreadMessagesCount(conversation.id);
@@ -78,12 +78,12 @@ const ConversationContextMenu = ({
       )}
       <MenuItem
         label={conversation.isMuted ? "Unmute" : "Mute"}
-        icon={conversation.isMuted ? unmuted : muted}
+        icon={conversation.isMuted ? Bell : BellOff}
         onClick={toggleMute}
       />
       <MenuItem
         label="Add to folder"
-        icon={folderArrowIcon}
+        icon={FolderInput}
         subContent={
           <MenuContent className={styles.contextMenu}>
             {conversationsState.folders.map((folder) => {
@@ -94,25 +94,21 @@ const ConversationContextMenu = ({
                 <MenuItem
                   key={folder.id}
                   label={folder.title}
-                  icon={folderIcon}
+                  icon={FolderIcon}
                   onClick={(event) =>
                     toggleFolder({ event, isInFolder, folderId: folder.id })
                   }
                 >
                   {isInFolder && (
-                    <img
-                      src={checkIcon}
-                      alt="Check icon"
-                      style={{ marginLeft: "auto" }}
-                    />
+                    <Check size={17} aria-label="In this folder" />
                   )}
                 </MenuItem>
               );
             })}
             <MenuItem
               key="create-folder"
-              label="Create Folder"
-              icon={folderPlusIcon}
+              label="New folder"
+              icon={FolderPlus}
               onClick={createFolder}
             />
           </MenuContent>
@@ -121,21 +117,24 @@ const ConversationContextMenu = ({
       {conversation.type === "GROUP" && conversation.ownerId === user.id && (
         <MenuItem
           label="Delete"
-          icon={trashIcon}
+          icon={Trash2}
+          danger
           onClick={handleDeleteConversation}
         />
       )}
       {conversation.type === "GROUP" && conversation.ownerId !== user.id && (
         <MenuItem
-          label="Leave Group"
-          icon={leaveIcon}
+          label="Leave group"
+          icon={LogOut}
+          danger
           onClick={handleLeaveConversation}
         />
       )}
       {conversation.type === "DIRECT" && (
         <MenuItem
           label="Delete"
-          icon={trashIcon}
+          icon={Trash2}
+          danger
           onClick={handleDeleteConversation}
         />
       )}

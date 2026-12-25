@@ -1,0 +1,26 @@
+.selectedUsers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-tight);
+  // Three lines of people, then it scrolls.
+  max-height: calc(
+    3 * var(--size-control) + 2 * var(--gap-tight) + 2 * var(--space-1)
+  );
+  // Room for the focus outline, which the scroll box would clip.
+  margin: calc(-1 * var(--space-1));
+  padding: var(--space-1);
+  overflow-y: auto;
+
+  li,
+  button {
+    max-width: 100%;
+  }
+}
+
+.searchResults {
+  height: 25vh;
+  min-height: calc(2 * var(--size-row));
+  // Lines the text of the rows up with the field above.
+  margin: 0 calc(-1 * var(--inset-row-x));
+  overflow-y: auto;
+}

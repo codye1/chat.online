@@ -1,0 +1,32 @@
+@use "@styles" as *;
+
+.sidebar {
+  @include column;
+
+  width: var(--width-rail);
+  background: var(--rail);
+  color: var(--ink-soft);
+
+  @include below("tablet") {
+    flex-direction: row;
+    width: 100%;
+    height: var(--size-control-lg);
+    background: var(--page);
+  }
+}
+
+.menu {
+  width: 100%;
+  height: var(--size-bar);
+  border-radius: 0;
+
+  @include below("tablet") {
+    @include square(var(--size-control-lg));
+  }
+}
+
+.profile {
+  margin: var(--space-3) auto;
+  // Follows the avatar inside.
+  border-radius: var(--radius-avatar);
+}

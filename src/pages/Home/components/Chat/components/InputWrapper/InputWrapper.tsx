@@ -1,6 +1,6 @@
 import { useAppSelector } from "@hooks/hooks";
 import WriteMessage from "./components/WriteMessage/WriteMessage";
-import styles from "./InputWrapper.module.css";
+import styles from "./InputWrapper.module.scss";
 import EditMessage from "./components/EditMessage/EditMessage";
 
 const InputWrapper = () => {

@@ -1,18 +1,19 @@
-import userCircle from "@assets/userCircle.svg";
-import at from "@assets/at.svg";
+import clsx from "clsx";
+import { AtSign, ChevronRight, CircleUser } from "lucide-react";
 import Modal from "@components/Modal/Modal";
 
 import { useRef, useState } from "react";
 import { useUpdateUserMutation } from "@api/slices/userSlice";
-import styles from "./EditProfileModal.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./EditProfileModal.module.scss";
 import EditNicknameModal from "./components/EditNickname";
 import EditNameModal from "./components/EditNameModal";
 import AvatarWithUploader from "./components/AvatarWithUploader/AvatarWithUploader";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
-import { closeModal, popModal } from "@redux/global";
+import { closeModal } from "@redux/global";
 import Textarea from "@components/Textarea/Textarea";
 import getDisplayName from "@utils/helpers/getDisplayName";
-import ViewControls from "@components/ViewModalConstructor/ViewControls/ViewControls";
+import ViewBody from "@components/ViewModalConstructor/ViewBody/ViewBody";
 import ViewHeader from "@components/ViewModalConstructor/ViewHeader/ViewHeader";
 interface IEditProfileModal {
   canGoBack?: boolean;
@@ -39,55 +40,63 @@ const EditProfileModal = ({ canGoBack }: IEditProfileModal) => {
   };
   return (
     <>
-      <Modal onClickOutside={() => dispatch(closeModal())}>
+      <Modal
+        onClickOutside={() => dispatch(closeModal())}
+        closeButton
+        backButton={canGoBack}
+      >
         <ViewHeader>
-          <ViewControls
-            onClose={() => dispatch(closeModal())}
-            onBack={canGoBack ? () => dispatch(popModal()) : undefined}
-          />
           <AvatarWithUploader
             onUpload={(result) => {
               updateUser({ avatarUrl: result.secure_url });
             }}
             defaultAvatarUrl={user.avatarUrl}
-            width={"100px"}
-            height={"100px"}
+            name={getDisplayName(user)}
+            size={104}
           />
 
           <h2>{getDisplayName(user)}</h2>
 
-          <div className={styles.bioSection}>
+          <div className={clsx(ui.textBox, styles.bio)}>
             <Textarea
-              placeholder="Bio"
+              placeholder="Write a short bio"
               maxLength={70}
               name="bioValue"
               trackValue={{ value: bioValue, onChange: handleBioChange }}
             />
-            <span>{70 - bioValue.length}</span>
+            <span className={ui.caption} aria-label="Characters left">
+              {70 - bioValue.length}
+            </span>
           </div>
         </ViewHeader>
-        <div className={styles.modalBody}>
+        <ViewBody>
           <button
-            className={styles.editModalButton}
+            className={ui.panelRow}
             onClick={() => {
               setViewEditModle("name");
             }}
           >
-            <img src={userCircle} alt="user circle icon" />
+            <CircleUser size={22} aria-hidden />
             Name
-            <span className={styles.link}>{getDisplayName(user)}</span>
+            <span className={clsx(ui.grow, ui.truncate, ui.soft, styles.value)}>
+              {getDisplayName(user)}
+            </span>
+            <ChevronRight size={18} aria-hidden />
           </button>
           <button
-            className={styles.editModalButton}
+            className={ui.panelRow}
             onClick={() => {
               setViewEditModle("nickname");
             }}
           >
-            <img src={at} alt="at icon" />
-            Username
-            <span className={styles.link}>@{user.nickname}</span>
+            <AtSign size={22} aria-hidden />
+            Nickname
+            <span className={clsx(ui.grow, ui.truncate, ui.soft, styles.value)}>
+              @{user.nickname}
+            </span>
+            <ChevronRight size={18} aria-hidden />
           </button>
-        </div>
+        </ViewBody>
       </Modal>
 
       {viewEditModle === "name" && (

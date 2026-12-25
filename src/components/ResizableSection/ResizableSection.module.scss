@@ -1,0 +1,21 @@
+.resizableSection {
+  position: relative;
+}
+
+.resizer {
+  position: absolute;
+  top: 0;
+  // Outside the section, so it does not cover the list's scrollbar.
+  left: 100%;
+  z-index: var(--z-resizer);
+  width: var(--space-2);
+  height: 100%;
+  border-left: var(--stroke-thick) solid transparent;
+  cursor: col-resize;
+  transition: border-color var(--time-fast);
+
+  &:hover,
+  &:active {
+    border-color: var(--pen);
+  }
+}

@@ -5,14 +5,17 @@ import {
   useRef,
   useState,
 } from "react";
-import styles from "./MenuItem.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./MenuItem.module.scss";
 import clsx from "clsx";
+import { ChevronRight, type LucideIcon } from "lucide-react";
 
 interface IMenuItem {
   onClick?: (el: MouseEvent<HTMLButtonElement>) => void;
-  icon?: string;
+  icon?: LucideIcon;
   label: string;
   subContent?: ReactNode;
+  danger?: boolean;
   className?: string;
   children?: ReactNode;
 }
@@ -21,8 +24,9 @@ const SCREEN_MARGIN = 8;
 
 const MenuItem = ({
   onClick,
-  icon,
+  icon: Icon,
   label,
+  danger,
   subContent,
   className,
   children,
@@ -54,10 +58,10 @@ const MenuItem = ({
       ref={itemRef}
       onMouseEnter={() => subContent && setIsSubOpen(true)}
       onMouseLeave={() => subContent && setIsSubOpen(false)}
-      style={{ position: "relative" }}
-      className={clsx(styles.item, className)}
+      className={clsx(styles.item, danger && styles.danger, className)}
     >
       <button
+        type="button"
         onClick={(e) => {
           // A submenu opens on hover; tap and Enter open it too.
           if (subContent && !onClick) {
@@ -67,15 +71,17 @@ const MenuItem = ({
           }
           onClick?.(e);
         }}
+        aria-haspopup={subContent ? "menu" : undefined}
+        aria-expanded={subContent ? isSubOpen : undefined}
       >
-        {icon && <img src={icon} alt={label} />}
-        <h3>{label}</h3>
-
+        {Icon && <Icon size={19} aria-hidden />}
+        <span className={clsx(ui.grow, ui.truncate)}>{label}</span>
+        {subContent && <ChevronRight size={16} aria-hidden />}
         {children}
       </button>
 
       {isSubOpen && subContent && (
-        <div ref={subRef} style={{ top: 0, position: "absolute" }}>
+        <div ref={subRef} className={styles.sub}>
           {subContent}
         </div>
       )}

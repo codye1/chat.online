@@ -1,63 +1,71 @@
-import type { ReactNode } from "react";
-import styles from "./Avatar.module.css";
-import userIcon from "@assets/user.svg";
+import type { CSSProperties, ReactNode } from "react";
+import ui from "@styles/ui.module.scss";
+import styles from "./Avatar.module.scss";
 import clsx from "clsx";
-import check from "@assets/check.svg";
+import { Check, User, type LucideIcon } from "lucide-react";
+import getAvatarColors from "@utils/helpers/getAvatarColors";
 
 interface IAvatar {
   avatarUrl: string | null;
-  width?: string | number;
-  height?: string | number;
+  /** Used for initials when there is no picture. */
+  name?: string;
+  /** Shown instead of a picture or initials. */
+  icon?: LucideIcon;
+  size?: number;
   children?: ReactNode;
   className?: string;
   selected?: boolean;
   selectedColor?: string;
 }
 
+const getInitials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0] ?? "")
+    .join("")
+    .toUpperCase();
+
 const Avatar = ({
   avatarUrl,
-  width,
-  height,
+  name = "",
+  icon: Icon,
+  size = 48,
   children,
   className,
   selected,
   selectedColor,
 }: IAvatar) => {
-  return avatarUrl ? (
+  const initials = getInitials(name);
+
+  return (
     <div
-      className={clsx(styles.avatar, className, {
+      className={clsx(ui.center, styles.avatar, className, {
         [styles.selected]: selected,
+        [styles.plain]: Icon,
       })}
       style={
         {
-          width,
-          height,
+          "--size": `${size}px`,
+          "--color": getAvatarColors(name)[1],
           "--selected-color": selectedColor,
-        } as React.CSSProperties
+        } as CSSProperties
       }
     >
-      <img src={avatarUrl} alt="User avatar" className={styles.avatarImg} />
-      {children}
-      {selected && (
-        <img src={check} alt="Selected" className={styles.selectedIcon} />
+      {Icon ? (
+        <Icon size={size * 0.45} strokeWidth={2} aria-hidden />
+      ) : avatarUrl ? (
+        <img src={avatarUrl} alt="" className={styles.image} />
+      ) : initials ? (
+        <span aria-hidden>{initials}</span>
+      ) : (
+        <User size={size * 0.5} aria-hidden />
       )}
-    </div>
-  ) : (
-    <div
-      className={clsx(styles.placeholderIcon, styles.avatar, className, {
-        [styles.selected]: selected,
-      })}
-      style={
-        {
-          width,
-          height,
-          "--selected-color": selectedColor,
-        } as React.CSSProperties
-      }
-    >
-      <img src={userIcon} alt="User icon" className={styles.avatarImg} />
       {selected && (
-        <img src={check} alt="Selected" className={styles.selectedIcon} />
+        <span className={clsx(ui.center, styles.badge)}>
+          <Check size={14} strokeWidth={3} aria-label="Selected" />
+        </span>
       )}
       {children}
     </div>

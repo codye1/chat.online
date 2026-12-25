@@ -1,15 +1,16 @@
-import styles from "./ConversationFoldersList.module.css";
+import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
+import styles from "./ConversationFoldersList.module.scss";
 import { useRef, useState } from "react";
 import type { WheelEvent } from "react";
 import type { Folder } from "@utils/types";
 import ContextMenu from "@components/ContextMenu/ContextMenu";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import MenuItem from "@components/MenuConstructor/MenuItem/MenuItem";
-import editIcon from "@assets/edit.svg";
+import { FolderPlus, MessagesSquare, Pencil, Trash2 } from "lucide-react";
 import { dndSensors, keepFocusAfterKeyboardDrop } from "@utils/dndSensors";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal } from "@redux/global";
-import deleteIcon from "@assets/trash.svg";
 import {
   useDeleteFolderMutation,
   useUpdateFolderPositionMutation,
@@ -86,11 +87,16 @@ const ConversationFoldersList = ({
 
   return (
     <DragDropProvider sensors={dndSensors} onDragEnd={handleDragEnd}>
-      <ul className={styles.list} ref={listRef} onWheel={handleWheel}>
+      <ul
+        className={clsx(ui.list, styles.list)}
+        ref={listRef}
+        onWheel={handleWheel}
+      >
         <FoldersListItem
           activeFolder={activeFolder}
           onFolderClick={() => onFolderClick("ACTIVE")}
-          folder={{ id: "ACTIVE", title: "All" }}
+          folder={{ id: "ACTIVE", title: "All chats" }}
+          icon={MessagesSquare}
         />
         {folders && (
           <>
@@ -118,13 +124,11 @@ const ConversationFoldersList = ({
               isOpen={showContextMenu}
               position={contextMenuPosition}
               onClose={() => setShowContextMenu(false)}
-              className={styles.contextMenu}
             >
               <MenuContent>
                 <MenuItem
-                  label="Edit"
-                  icon={editIcon}
-                  className={styles.contextItem}
+                  label="Rename"
+                  icon={Pencil}
                   onClick={() => {
                     if (selectedFolder) {
                       dispatch(
@@ -139,8 +143,8 @@ const ConversationFoldersList = ({
                 />
                 <MenuItem
                   label="Delete"
-                  icon={deleteIcon}
-                  className={styles.contextItem}
+                  icon={Trash2}
+                  danger
                   onClick={() => {
                     if (selectedFolder) {
                       deleteFolder({ folderId: selectedFolder.id });
@@ -157,6 +161,17 @@ const ConversationFoldersList = ({
             </ContextMenu>
           </>
         )}
+        <li>
+          <button
+            type="button"
+            className={clsx(ui.railItem, styles.newFolder)}
+            title="New folder"
+            onClick={() => dispatch(openModal({ type: "createFolder" }))}
+          >
+            <FolderPlus size={24} strokeWidth={1.75} aria-hidden />
+            <span>New folder</span>
+          </button>
+        </li>
       </ul>
     </DragDropProvider>
   );

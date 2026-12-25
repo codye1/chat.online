@@ -1,13 +1,18 @@
-import styles from "./Chat.module.css";
+import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
+import styles from "./Chat.module.scss";
 import InputWrapper from "./components/InputWrapper/InputWrapper";
 import { useGetConversationQuery } from "@api/slices/Chat/chatSlice";
-import { useAppSelector } from "@hooks/hooks";
+import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import Header from "./components/Header/Header";
 import Messages, { type MessagesPage } from "./components/Messages/Messages";
 import type { VListSnapshot } from "./components/VList/VList";
 import { useEffect, useState } from "react";
 import socket from "@utils/socket/socket";
 import type { Conversation } from "@utils/types";
+import Spinner from "@components/Spinner/Spinner";
+import Button from "@components/Button/Button";
+import { setConversation } from "@redux/global";
 
 const Chat = () => {
   // Kept here because Messages unmounts whenever no conversation is open.
@@ -15,6 +20,7 @@ const Chat = () => {
   const [snapshots] = useState(() => new Map<string, VListSnapshot>());
   const conversationId = useAppSelector((state) => state.global.conversationId);
   const recipientId = useAppSelector((state) => state.global.recipientId);
+  const dispatch = useAppDispatch();
   const { data, isLoading, error } = useGetConversationQuery(
     { recipientId, conversationId },
     { skip: !conversationId && !recipientId },
@@ -34,18 +40,32 @@ const Chat = () => {
 
   if (!conversationId && !recipientId) {
     return (
-      <div className={styles.noConversation}>No conversation selected.</div>
+      <div className={clsx(ui.center, styles.chat, styles.noConversation)}>
+        <p className={ui.note}>Select a chat to start messaging</p>
+      </div>
     );
   }
 
   if (isLoading) {
-    return <div className={styles.noConversation}>Loading conversation...</div>;
+    return (
+      <div className={clsx(ui.center, styles.chat, styles.noConversation)}>
+        <Spinner size={32} />
+      </div>
+    );
   }
 
   if (error || !data) {
     return (
-      <div className={styles.noConversation}>
-        Error loading conversation. Please try again.
+      <div className={clsx(ui.center, styles.chat, styles.noConversation)}>
+        <p className={ui.note}>
+          This chat did not load. Check your connection, then open it from the
+          list again.
+        </p>
+        <Button
+          onClick={() => dispatch(setConversation({ conversationId: null }))}
+        >
+          Back to chats
+        </Button>
       </div>
     );
   }

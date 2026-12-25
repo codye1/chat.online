@@ -1,0 +1,4 @@
+// What component styles load: @use "@styles" as *;
+// It only gives them mixins and never outputs CSS of its own.
+@forward "breakpoints";
+@forward "mixins";

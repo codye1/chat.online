@@ -1,0 +1,21 @@
+@use "@styles" as *;
+
+.drawer {
+  z-index: var(--z-drawer);
+}
+
+.drawerContent {
+  @include column;
+
+  width: min(var(--width-drawer), 86vw);
+  height: 100%;
+  background: var(--page);
+  overflow: hidden auto;
+  animation: slide var(--time-base) var(--ease-slide);
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+}

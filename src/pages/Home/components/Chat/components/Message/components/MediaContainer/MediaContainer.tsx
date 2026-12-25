@@ -1,5 +1,8 @@
+import clsx from "clsx";
+import Media from "@components/Media/Media";
 import type { MessageMedia } from "@utils/types";
-import styles from "./MediaContainer.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./MediaContainer.module.scss";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal } from "@redux/global";
 
@@ -21,14 +24,10 @@ const MediaContainer = ({
   };
 
   return (
-    <div
-      className={styles.mediaContainer}
-      data-count={mediaItems.length > 4 ? 4 : mediaItems.length}
-    >
+    <div className={clsx(ui.photos, styles.mediaContainer)}>
       {mediaItems.map((media) => (
         <div
           key={media.id}
-          className={styles.mediaItem}
           onClick={() => onMediaClick(media)}
           onContextMenu={(e) => {
             e.preventDefault();
@@ -36,17 +35,7 @@ const MediaContainer = ({
           }}
           data-media-id={media.id}
         >
-          {media.type === "image" ? (
-            <img
-              src={media.src}
-              alt={media.filename}
-              className={styles.image}
-            />
-          ) : (
-            <video className={styles.video} loop autoPlay muted playsInline>
-              <source src={media.src} type="video/mp4" />
-            </video>
-          )}
+          <Media media={media} />
         </div>
       ))}
     </div>

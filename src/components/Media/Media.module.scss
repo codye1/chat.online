@@ -1,0 +1,13 @@
+@use "@styles" as *;
+
+// The parent needs a position.
+.status {
+  @include cover;
+
+  // Photos from the cache appear sooner than this, so nothing flashes.
+  animation-delay: var(--time-base);
+}
+
+.failed {
+  @include wash(var(--wash));
+}

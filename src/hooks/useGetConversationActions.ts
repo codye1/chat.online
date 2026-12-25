@@ -99,8 +99,8 @@ const useGetConversationActions = ({
     dispatch(
       openModal({
         type: "confirmation",
-        title: "Delete Conversation",
-        message: "Are you sure you want to delete this conversation?",
+        title: "Delete chat",
+        message: "Are you sure you want to delete this chat?",
         onContinue: async () => {
           document.body.classList.add("wait");
           try {
@@ -119,7 +119,7 @@ const useGetConversationActions = ({
             dispatch(
               openModal({
                 type: "error",
-                title: "Failed to Delete Conversation",
+                title: "Could not delete the chat",
                 message: getErorMessage(error) || "Unexpected error occurred.",
               }),
             );
@@ -135,8 +135,8 @@ const useGetConversationActions = ({
     dispatch(
       openModal({
         type: "confirmation",
-        title: "Leave Conversation",
-        message: "Are you sure you want to leave this conversation?",
+        title: "Leave group",
+        message: "Are you sure you want to leave this group?",
         onContinue: async () => {
           document.body.classList.add("wait");
           try {
@@ -155,7 +155,7 @@ const useGetConversationActions = ({
             dispatch(
               openModal({
                 type: "error",
-                title: "Failed to Leave Conversation",
+                title: "Could not leave the group",
                 message: getErorMessage(error) || "Unexpected error occurred.",
               }),
             );
@@ -199,7 +199,7 @@ const useGetConversationActions = ({
       dispatch(
         openModal({
           type: "error",
-          title: "Failed to Add Participants",
+          title: "Could not add participants",
           message: getErorMessage(error) || "Unexpected error occurred.",
         }),
       );
@@ -228,7 +228,7 @@ const useGetConversationActions = ({
       dispatch(
         pushModal({
           type: "error",
-          title: "Failed to remove user",
+          title: "Could not remove the participant",
           message: getErorMessage(error) || "Something went wrong",
         }),
       );

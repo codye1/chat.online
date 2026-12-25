@@ -1,0 +1,23 @@
+@use "@styles" as *;
+
+// The rows add their own padding, so their content lines up with the panel.
+.body {
+  padding: var(--space-2) calc(var(--inset-panel) - var(--inset-row-x));
+}
+
+.participantsHeader {
+  padding: 0 0 var(--space-1) var(--inset-row-x);
+}
+
+.participantsList {
+  // The tallest the list gets before it scrolls.
+  max-height: min(var(--height-participants), 40vh);
+  overflow-y: auto;
+}
+
+// With a mouse, "Remove" appears on the row you point at.
+@include with-mouse {
+  .participantItem:not(:hover, :focus-within) .removeButton {
+    opacity: 0;
+  }
+}

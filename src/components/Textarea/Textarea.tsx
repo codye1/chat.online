@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type ChangeEvent } from "react";
-import styles from "./Textarea.module.css";
+import styles from "./Textarea.module.scss";
 import clsx from "clsx";
 
 interface ITextarea {
@@ -56,6 +56,7 @@ const Textarea = ({
       maxLength={maxLength}
       rows={1}
       placeholder={placeholder}
+      aria-label={placeholder}
       onKeyDown={onKeyDownHandler}
     />
   );

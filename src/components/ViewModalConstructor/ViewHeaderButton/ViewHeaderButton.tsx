@@ -1,15 +1,26 @@
 import Button from "@components/Button/Button";
-import styles from "./ViewHeaderButton.module.css";
+import type { LucideIcon } from "lucide-react";
+import styles from "./ViewHeaderButton.module.scss";
 
 interface IViewHeaderButton {
   title: string;
-  icon: string;
+  icon: LucideIcon;
   onClick: () => void;
+  danger?: boolean;
 }
-const ViewHeaderButton = ({ title, icon, onClick }: IViewHeaderButton) => {
+const ViewHeaderButton = ({
+  title,
+  icon: Icon,
+  onClick,
+  danger,
+}: IViewHeaderButton) => {
   return (
-    <Button className={styles.headerButton} onClick={onClick}>
-      <img src={icon} alt={title} className={styles.icon} />
+    <Button
+      variant={danger ? "softDanger" : "soft"}
+      className={styles.headerButton}
+      onClick={onClick}
+    >
+      <Icon size={22} aria-hidden />
       {title}
     </Button>
   );

@@ -1,0 +1,12 @@
+.header {
+  padding: var(--space-2) var(--space-2) 0 var(--inset-control-x);
+
+  > svg {
+    color: var(--link);
+  }
+}
+
+// Stands out more than a quote inside a message.
+.preview {
+  background: var(--tint);
+}

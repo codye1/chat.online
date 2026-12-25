@@ -1,9 +1,7 @@
 import ViewHeaderButton from "@components/ViewModalConstructor/ViewHeaderButton/ViewHeaderButton";
 import type { Conversation } from "@utils/types";
-import mutedIcon from "@assets/muted.svg";
-import unmutedIcon from "@assets/unmuted.svg";
+import { Bell, BellOff, Trash2 } from "lucide-react";
 import useGetConversationActions from "@hooks/useGetConversationActions";
-import deleteIcon from "@assets/trash.svg";
 
 interface IDirectConversationButtons {
   conversation: Conversation;
@@ -20,12 +18,13 @@ const DirectConversationButtons = ({
     <>
       <ViewHeaderButton
         title={conversation.isMuted ? "Unmute" : "Mute"}
-        icon={conversation.isMuted ? mutedIcon : unmutedIcon}
+        icon={conversation.isMuted ? Bell : BellOff}
         onClick={toggleMute}
       />
       <ViewHeaderButton
+        danger
         title="Delete"
-        icon={deleteIcon}
+        icon={Trash2}
         onClick={handleDeleteConversation}
       />
     </>

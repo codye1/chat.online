@@ -1,0 +1,16 @@
+.mediaPreview {
+  // As tall as the panel's content is wide: two full rows of square photos.
+  max-height: min(var(--width-dialog-wide) - 2 * var(--inset-panel), 50vh);
+  border-radius: var(--radius-md);
+  overflow-y: auto;
+}
+
+.caption {
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--inset-control-x);
+
+  // A long caption scrolls, so the button below stays in view.
+  textarea {
+    max-height: var(--height-caption);
+    padding: var(--space-2) 0;
+  }
+}

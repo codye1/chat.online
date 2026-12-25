@@ -1,5 +1,8 @@
+import clsx from "clsx";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./Message.module.scss";
 
 const MessageSkeleton = ({
   alignRight,
@@ -11,18 +14,13 @@ const MessageSkeleton = ({
   width: number;
 }) => {
   return (
-    <div
-      style={{
-        margin: "5px 0",
-        maxWidth: "50%",
-        marginLeft: alignRight ? "auto" : 0,
-      }}
-    >
+    <div className={clsx(ui.buttons, alignRight && styles.sentByCurrentUser)}>
       <Skeleton
         width={width}
         height={height}
-        baseColor="var(--c-border)"
-        highlightColor="var(--c-hover)"
+        borderRadius="var(--radius-lg)"
+        baseColor="var(--bubble-in)"
+        highlightColor="var(--page-2)"
       />
     </div>
   );

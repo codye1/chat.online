@@ -1,5 +1,7 @@
+import clsx from "clsx";
 import addReaction from "@utils/socket/actions/reactionActions/addReaction";
-import styles from "./ReactionsPicker.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./ReactionsPicker.module.scss";
 
 const reactions = ["👍", "❤️", "😂", "😮"];
 
@@ -15,10 +17,12 @@ const ReactionsPicker = ({
   conversationId,
 }: IReactionsPicker) => {
   return (
-    <ul className={styles.list}>
+    <ul className={clsx(ui.floating, styles.list)}>
       {reactions.map((reaction) => (
         <li key={reaction}>
           <button
+            type="button"
+            aria-label={`React with ${reaction}`}
             className={styles.reactionButton}
             onClick={() => {
               addReaction({

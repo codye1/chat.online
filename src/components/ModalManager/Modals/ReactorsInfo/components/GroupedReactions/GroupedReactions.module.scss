@@ -1,0 +1,6 @@
+.reactionsList {
+  // The space above leaves room for the focus ring, which scrolling clips.
+  padding: var(--space-1) var(--inset-panel) var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}

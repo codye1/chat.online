@@ -1,0 +1,15 @@
+.mediaContainer {
+  // Pulled out of the bubble's padding, up to an even frame of --space-1.
+  margin: 0 calc(var(--space-1) - var(--inset-bubble-x));
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+
+  &:first-child {
+    // Follows the corners of the bubble around it.
+    --radius-outer: calc(var(--radius-bubble) - var(--space-1));
+
+    margin-top: calc(var(--space-1) - var(--inset-bubble-y));
+    border-radius: var(--radius-outer) var(--radius-outer) var(--radius-xs)
+      var(--radius-xs);
+  }
+}

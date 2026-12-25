@@ -1,49 +1,26 @@
+import clsx from "clsx";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import styles from "./PreviewItem.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./PreviewItem.module.scss";
+
+const colors = {
+  baseColor: "var(--page-2)",
+  highlightColor: "var(--page-3)",
+};
 
 const PreviewItemSkeleton = () => {
   return (
-    <div className={styles.previewItem}>
-      <div className={styles.icon}>
-        <Skeleton
-          circle
-          width={50}
-          height={50}
-          baseColor="var(--c-border)"
-          highlightColor="var(--c-hover)"
-        />
-      </div>
-      <div className={styles.details}>
-        <div className={styles.mainInfo}>
-          <h2>
-            <Skeleton
-              width={120}
-              height={20}
-              baseColor="var(--c-border)"
-              highlightColor="var(--c-hover)"
-            />
-          </h2>
-          <p>
-            <Skeleton
-              width={180}
-              height={16}
-              baseColor="var(--c-border)"
-              highlightColor="var(--c-hover)"
-            />
-          </p>
-        </div>
-
-        <div className={styles.meta}>
-          <p>
-            <Skeleton
-              width={40}
-              height={14}
-              baseColor="var(--c-border)"
-              highlightColor="var(--c-hover)"
-            />
-          </p>
-        </div>
+    <div className={clsx(ui.row, ui.listText, styles.skeleton)}>
+      <Skeleton
+        width={48}
+        height={48}
+        borderRadius="var(--radius-avatar)"
+        {...colors}
+      />
+      <div className={ui.grow}>
+        <Skeleton width="45%" height="var(--text-lg)" {...colors} />
+        <Skeleton width="75%" height="var(--text-sm)" {...colors} />
       </div>
     </div>
   );

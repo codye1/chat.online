@@ -1,0 +1,42 @@
+@use "@styles" as *;
+
+.container {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.messages {
+  padding: 0 var(--inset-column);
+}
+
+.overlay {
+  @include cover;
+  @include column(var(--space-2));
+
+  z-index: var(--z-chat-cover);
+  justify-content: flex-end;
+  padding: 0 var(--inset-column) var(--space-3);
+  background: var(--wall);
+  overflow: hidden;
+}
+
+.error {
+  margin: auto;
+}
+
+.empty,
+.pageError {
+  @include cover;
+
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+}
+
+// The messages already loaded stay readable below it.
+.pageError {
+  top: var(--space-2);
+  bottom: auto;
+  z-index: var(--z-chat-notice);
+}

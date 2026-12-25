@@ -1,0 +1,41 @@
+@use "@styles" as *;
+
+.avatar {
+  @include square(var(--size));
+
+  position: relative;
+  flex-shrink: 0;
+  border-radius: var(--radius-avatar);
+  background: var(--color);
+  color: var(--on-fill);
+  font-size: calc(var(--size) * 0.38);
+  font-weight: var(--weight-medium);
+}
+
+.plain {
+  background: var(--neutral-fill);
+}
+
+.image {
+  @include square(100%);
+
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+// A ring with a gap of the page colour between it and the picture.
+.selected {
+  box-shadow:
+    0 0 0 var(--stroke-thick) var(--page),
+    0 0 0 calc(2 * var(--stroke-thick)) var(--selected-color, var(--pen));
+}
+
+.badge {
+  @include square(var(--size-counter));
+
+  position: absolute;
+  right: calc(-1 * var(--space-1));
+  bottom: calc(-1 * var(--space-1));
+  border-radius: var(--radius-sm);
+  background: var(--selected-color, var(--pen));
+}

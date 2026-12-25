@@ -1,0 +1,9 @@
+.vlist {
+  height: 100%;
+  overflow-y: auto;
+}
+
+// As tall as all rows together; the height is set inline.
+.rows {
+  position: relative;
+}

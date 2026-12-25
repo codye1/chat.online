@@ -1,0 +1,42 @@
+@use "@styles" as *;
+
+.header {
+  margin-bottom: auto;
+  border-bottom: var(--stroke) solid var(--line);
+  background: var(--page);
+}
+
+.backButton {
+  display: none;
+
+  @include below("tablet") {
+    display: inline-flex;
+  }
+}
+
+.identity {
+  @include focus-inside;
+
+  height: 100%;
+  padding: 0 var(--inset-bar);
+  text-align: left;
+
+  @include below("tablet") {
+    padding-left: var(--space-1);
+  }
+}
+
+.text {
+  @include column;
+
+  min-width: 0;
+  line-height: var(--leading-tight);
+
+  strong {
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.activity {
+  color: var(--link);
+}

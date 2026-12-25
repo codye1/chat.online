@@ -1,0 +1,17 @@
+.list {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+.reactionButton {
+  width: var(--size-touch);
+  height: var(--size-control);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-emoji);
+
+  &:hover {
+    background: var(--float-hover);
+  }
+}

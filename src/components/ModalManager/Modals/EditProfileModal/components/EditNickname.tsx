@@ -23,7 +23,7 @@ const EditNicknameModal = ({ user, onClose }: IEditNameModal) => {
       forbidden={user.nickname === nickname}
     >
       <InputWithLabel
-        label="@nickname"
+        label="Nickname"
         name="nickname"
         onChange={(e) => setNickname(e.target.value)}
         value={nickname}

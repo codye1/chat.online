@@ -1,18 +1,18 @@
+import clsx from "clsx";
 import socket from "@utils/socket/socket";
 import type { DirectConversation } from "@utils/types";
-import { useEffect, type ReactNode } from "react";
-import headerStyles from "../Header.module.css";
+import { useEffect } from "react";
+import styles from "../Header.module.scss";
 import getOnlineStatus from "@utils/helpers/getOnlineStatus";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal } from "@redux/global";
+import HeaderIdentity from "./HeaderIdentity";
 
 interface IDirectHeader {
   conversation: DirectConversation;
-  className: string;
-  children?: ReactNode;
 }
 
-const DirectHeader = ({ conversation, className, children }: IDirectHeader) => {
+const DirectHeader = ({ conversation }: IDirectHeader) => {
   useEffect(() => {
     socket.emit("subscribe:lastSeenAt", conversation.otherParticipant.id);
     return () => {
@@ -21,9 +21,13 @@ const DirectHeader = ({ conversation, className, children }: IDirectHeader) => {
   }, [conversation.otherParticipant.id]);
   const dispatch = useAppDispatch();
 
+  const activity = conversation.activeUsers?.[0];
+  const status = getOnlineStatus(conversation.otherParticipant.lastSeenAt);
+
   return (
-    <header
-      className={className}
+    <HeaderIdentity
+      title={conversation.title}
+      avatarUrl={conversation.avatarUrl}
       onClick={() =>
         dispatch(
           openModal({
@@ -33,19 +37,14 @@ const DirectHeader = ({ conversation, className, children }: IDirectHeader) => {
         )
       }
     >
-      {children}
-      <span>
-        <h1>{conversation.title}</h1>
-        {conversation.activeUsers?.length > 0 && (
-          <h2 className={headerStyles.typingUsers}>
-            {conversation.activeUsers[0].reason}
-          </h2>
-        )}
-        {!conversation.activeUsers?.length && (
-          <h2>{getOnlineStatus(conversation.otherParticipant.lastSeenAt)}</h2>
-        )}
-      </span>
-    </header>
+      {activity ? (
+        <span className={styles.activity}>{activity.reason}…</span>
+      ) : (
+        <span className={clsx(status === "online" && styles.activity)}>
+          {status}
+        </span>
+      )}
+    </HeaderIdentity>
   );
 };
 

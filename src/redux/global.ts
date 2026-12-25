@@ -86,12 +86,15 @@ export const globalSlice = createSlice({
       state.recipientId = null;
       state.messageToEdit = null;
       state.replyMessage = null;
+      // Small screens show either the list or the chat.
+      state.conversationsListOpen = !action.payload.conversationId;
     },
     setRecipient(state, action: PayloadAction<{ recipientId: string | null }>) {
       state.recipientId = action.payload.recipientId;
       state.conversationId = null;
       state.messageToEdit = null;
       state.replyMessage = null;
+      state.conversationsListOpen = !action.payload.recipientId;
     },
     setMessageToEdit(state, action: PayloadAction<MessageToEdit | null>) {
       state.messageToEdit = action.payload;

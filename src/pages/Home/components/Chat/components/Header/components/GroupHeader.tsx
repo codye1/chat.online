@@ -1,41 +1,35 @@
 import type { GroupConversation } from "@utils/types";
-import headerStyles from "../Header.module.css";
+import styles from "../Header.module.scss";
 import { useAppDispatch } from "@hooks/hooks";
 import { openModal } from "@redux/global";
-import type { ReactNode } from "react";
+import HeaderIdentity from "./HeaderIdentity";
 
 interface IGroupHeader {
   conversation: GroupConversation;
-  className: string;
-  children?: ReactNode;
 }
 
-const GroupHeader = ({ conversation, className, children }: IGroupHeader) => {
+const GroupHeader = ({ conversation }: IGroupHeader) => {
   const dispatch = useAppDispatch();
+  const activity = conversation.activeUsers?.[0];
 
   return (
-    <header
-      className={className}
+    <HeaderIdentity
+      title={conversation.title}
+      avatarUrl={conversation.avatarUrl}
       onClick={() => {
         dispatch(
           openModal({ type: "groupInfo", initialConversation: conversation }),
         );
       }}
     >
-      {children}
-      <span>
-        <h1>{conversation.title}</h1>
-        {conversation.activeUsers?.length > 0 && (
-          <h2 className={headerStyles.typingUsers}>
-            {conversation.activeUsers[0].nickname}{" "}
-            {conversation.activeUsers[0].reason}
-          </h2>
-        )}
-        {!conversation.activeUsers?.length && (
-          <h2>{conversation.participantsCount} participants</h2>
-        )}
-      </span>
-    </header>
+      {activity ? (
+        <span className={styles.activity}>
+          {activity.nickname} is {activity.reason}…
+        </span>
+      ) : (
+        `${conversation.participantsCount} participants`
+      )}
+    </HeaderIdentity>
   );
 };
 

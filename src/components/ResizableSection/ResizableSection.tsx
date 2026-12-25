@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
-import styles from "./ResizableSection.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./ResizableSection.module.scss";
 import vwToPx from "@utils/helpers/vwToPx";
 import clsx from "clsx";
 
@@ -64,7 +65,10 @@ const ResizableSection = ({
       }}
     >
       {children}
-      <div className={styles.resizer} onMouseDown={handleMouseDown}></div>
+      <div
+        className={clsx(ui.wideOnly, styles.resizer)}
+        onMouseDown={handleMouseDown}
+      ></div>
     </section>
   );
 };

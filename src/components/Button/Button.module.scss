@@ -1,0 +1,71 @@
+@use "@styles" as *;
+
+@layer parts {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-inline);
+    min-height: var(--size-control);
+    padding: 0 var(--inset-control-x);
+    border-radius: var(--radius-md);
+    font-weight: var(--weight-medium);
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: var(--opacity-disabled);
+    }
+
+    // After :disabled, because a loading button is disabled too.
+    &.loading {
+      cursor: wait;
+      opacity: var(--opacity-busy);
+    }
+  }
+
+  .small {
+    min-height: var(--size-control-sm);
+    padding: 0 var(--inset-control-sm-x);
+    font-size: var(--text-sm);
+
+    @include below("tablet") {
+      min-height: var(--size-control);
+    }
+  }
+
+  .quiet,
+  .soft {
+    color: var(--link);
+
+    &:hover:not(:disabled) {
+      background: var(--tint);
+    }
+  }
+
+  .soft {
+    background: var(--tint);
+
+    &:hover:not(:disabled) {
+      background: var(--page-3);
+    }
+  }
+
+  .danger {
+    background: var(--danger-fill);
+    color: var(--on-fill);
+
+    &:hover:not(:disabled) {
+      background: var(--danger-fill-hover);
+    }
+  }
+
+  .softDanger {
+    @include wash(var(--wash), var(--danger));
+
+    color: var(--danger);
+
+    &:hover:not(:disabled) {
+      @include wash(var(--wash-strong), var(--danger));
+    }
+  }
+}

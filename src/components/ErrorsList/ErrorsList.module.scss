@@ -1,0 +1,12 @@
+@use "@styles" as *;
+
+.errorsList {
+  @include column(var(--gap-tight));
+
+  color: var(--danger);
+
+  li {
+    display: flex;
+    gap: var(--gap-inline);
+  }
+}

@@ -1,0 +1,6 @@
+// The value reads first, its name below it.
+.detail {
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-wrap: anywhere;
+}

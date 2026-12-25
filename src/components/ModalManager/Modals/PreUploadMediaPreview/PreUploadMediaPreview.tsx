@@ -1,17 +1,20 @@
+import clsx from "clsx";
 import type { LoadedFile } from "@components/InputFile/InputFile";
 import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import Modal from "@components/Modal/Modal";
-import styles from "./PreUploadMediaPreview.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./PreUploadMediaPreview.module.scss";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import { closeModal, setReplyMessage } from "@redux/global";
-import closeIcon from "@assets/close.svg";
+import { EllipsisVertical, Plus } from "lucide-react";
+import IconButton from "@components/IconButton/IconButton";
+import ErrorsList from "@components/ErrorsList/ErrorsList";
+import { ModalBody } from "@components/Modal/ModalLayout";
 import { useRef, useState } from "react";
 import Textarea from "@components/Textarea/Textarea";
 import Button from "@components/Button/Button";
-import threePointsIcon from "@assets/threePointLeader.svg";
 import Popover from "@components/Popover/Popover";
 import MenuItem from "@components/MenuConstructor/MenuItem/MenuItem";
-import plus from "@assets/plus.svg";
 import InputFile from "@components/InputFile/InputFile";
 import { useUploadMediaMutation } from "@api/slices/mediaSlice";
 import sendMessage from "@utils/socket/actions/messageActions/sendMessage";
@@ -77,45 +80,61 @@ const PreUploadMediaPreview = ({
       .catch(() => {});
   };
 
+  const isReplacing = Boolean(messageToEdit?.mediaToEdit);
+
   return (
     <Modal
+      title={
+        isReplacing
+          ? "Replace media"
+          : messageToEdit
+            ? "Add media"
+            : "Send media"
+      }
+      closeButton
+      wide
       onClickOutside={() => {
         // Escape or a click outside first dismisses the open menu.
         if (showOptions) setShowOptions(false);
         else dispatch(closeModal());
       }}
     >
-      <MenuContent className={styles.content}>
-        <div className={styles.header}>
-          <span>
-            <button
-              className={styles.icon}
-              onClick={() => {
-                dispatch(closeModal());
-              }}
-            >
-              <img src={closeIcon} alt="Close" />
-            </button>
-            {messageToEdit?.mediaToEdit ? (
-              <h2>Replace media</h2>
-            ) : (
-              <h2>Send media</h2>
-            )}
-          </span>
-          <button
+      <ModalBody>
+        <div className={clsx(ui.photos, styles.mediaPreview)}>
+          {loadedFiles.map((file, index) => (
+            <div key={`${index}-${file.src}`}>
+              {file.type === "image" ? (
+                <img src={file.src} alt={file.file.name} />
+              ) : (
+                <video src={file.src} controls />
+              )}
+            </div>
+          ))}
+        </div>
+        <div className={clsx(ui.textBox, styles.caption)}>
+          <Textarea
+            trackValue={{
+              value: caption,
+              onChange: (e) => setCaption(e.target.value),
+            }}
+            name="caption"
+            placeholder="Add a caption to send"
+          />
+          <IconButton
             ref={optionsAnchorRef}
-            className={styles.icon}
+            icon={EllipsisVertical}
+            label="Options"
+            className={ui.soft}
             onClick={() => setShowOptions((prev) => !prev)}
-          >
-            <img src={threePointsIcon} alt="Options" />
-          </button>
+          />
           <Popover
             anchorRef={optionsAnchorRef}
             isOpen={showOptions}
             onClose={() => setShowOptions(false)}
+            placement="top"
           >
             <MenuContent>
-              <MenuItem label="Add" onClick={() => {}} icon={plus}>
+              <MenuItem label="Add more" icon={Plus}>
                 <InputFile
                   allow={["image", "video"]}
                   multiple
@@ -128,48 +147,17 @@ const PreUploadMediaPreview = ({
             </MenuContent>
           </Popover>
         </div>
-        <div className={styles.mediaPreview}>
-          {loadedFiles.map((file, index) => (
-            <div key={`${index}-${file.src}`}>
-              {file.type === "image" ? (
-                <img src={file.src} alt="preview" />
-              ) : (
-                <video src={file.src} controls />
-              )}
-            </div>
-          ))}
-        </div>
-        <div className={styles.footer}>
-          <div className={styles.captionAndSend}>
-            <div className={styles.captionInput}>
-              <Textarea
-                trackValue={{
-                  value: caption,
-                  onChange: (e) => setCaption(e.target.value),
-                }}
-                name="caption"
-                placeholder="Add a caption..."
-              />
-            </div>
-            <Button
-              className={styles.button}
-              isLoading={isUploading}
-              disabled={
-                isUploading || loadedFiles.length === 0 || caption.trim() === ""
-              }
-              onClick={messageToEdit ? onReplaceMedia : onSendMessage}
-            >
-              Save
-            </Button>
-          </div>
-
-          {error && (
-            <div className={styles.error}>
-              Error uploading media. Please try again.
-            </div>
-          )}
-        </div>
-      </MenuContent>
+        {error && (
+          <ErrorsList errors="The upload did not finish. Check your connection and try again." />
+        )}
+        <Button
+          isLoading={isUploading}
+          disabled={loadedFiles.length === 0 || caption.trim() === ""}
+          onClick={messageToEdit ? onReplaceMedia : onSendMessage}
+        >
+          {messageToEdit ? "Save" : "Send"}
+        </Button>
+      </ModalBody>
     </Modal>
   );
 };

@@ -1,6 +1,6 @@
 import Modal from "@components/Modal/Modal";
 import type { UserPreview } from "@utils/types";
-import styles from "./OtherUserModal.module.css";
+import ui from "@styles/ui.module.scss";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal, setConversation, setRecipient } from "@redux/global";
 import getDisplayName from "@utils/helpers/getDisplayName";
@@ -11,7 +11,7 @@ import Avatar from "@components/Avatar/Avatar";
 import { useGetUserQuery } from "@api/slices/userSlice";
 import getOnlineStatus from "@utils/helpers/getOnlineStatus";
 import ViewHeaderButton from "@components/ViewModalConstructor/ViewHeaderButton/ViewHeaderButton";
-import messageIcon from "@assets/message.svg";
+import { AtSign, Info, Mail, MessageCircle } from "lucide-react";
 import { useGetConversationQuery } from "@api/slices/Chat/chatSlice";
 import DirectConversationButtons from "./components/DirectConversationButtons/DirectConversationButtons";
 
@@ -46,17 +46,19 @@ const OtherUserModal = ({ userPreview, canGoBack }: IOtherUserModal) => {
       <ViewHeader>
         <Avatar
           avatarUrl={userPreview.avatarUrl}
-          width={"100px"}
-          height={"100px"}
+          name={getDisplayName(userPreview)}
+          size={104}
         />
-        <div className={styles.headerInfo}>
+        <div>
           <h2>{getDisplayName(userPreview)}</h2>
-          <h3>{getOnlineStatus((data?.user ?? userPreview).lastSeenAt)}</h3>
+          <p className={ui.caption}>
+            {getOnlineStatus((data?.user ?? userPreview).lastSeenAt)}
+          </p>
         </div>
-        <div className={styles.buttons}>
+        <div className={ui.buttons}>
           <ViewHeaderButton
             title="Message"
-            icon={messageIcon}
+            icon={MessageCircle}
             onClick={() => {
               dispatch(closeModal());
 
@@ -78,12 +80,18 @@ const OtherUserModal = ({ userPreview, canGoBack }: IOtherUserModal) => {
           )}
         </div>
       </ViewHeader>
-      <ViewBody className={styles.profileModalBody}>
+      <ViewBody>
         {data && data.user.biography && (
-          <ViewDetail label="biography" value={data.user.biography} />
+          <ViewDetail icon={Info} label="Bio" value={data.user.biography} />
         )}
-        <ViewDetail label="nickname" value={userPreview.nickname} link />
-        {data && <ViewDetail label="email" value={data.user.email} link />}
+        <ViewDetail
+          icon={AtSign}
+          label="Nickname"
+          value={`@${userPreview.nickname}`}
+        />
+        {data && (
+          <ViewDetail icon={Mail} label="Email" value={data.user.email} />
+        )}
       </ViewBody>
     </Modal>
   );

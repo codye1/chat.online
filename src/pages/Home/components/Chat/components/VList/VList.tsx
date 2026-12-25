@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import styles from "./VList.module.css";
+import styles from "./VList.module.scss";
 import type { Message as MessageType } from "@utils/types";
 import { useInView } from "react-intersection-observer";
 import {
@@ -315,23 +315,13 @@ const VList = ({
         onTouchMove={handleUserInteraction}
         onPointerDown={handleUserInteraction}
       >
-        {hasMoreUp && (
-          <div
-            ref={beforeInView.ref}
-            style={{
-              width: "100%",
-            }}
-          >
-            {topSentinel}
-          </div>
-        )}
+        {hasMoreUp && <div ref={beforeInView.ref}>{topSentinel}</div>}
 
         <div>
           <div
+            className={styles.rows}
             style={{
               height: `${virtualizer.getTotalSize()}px`,
-              width: "100%",
-              position: "relative",
             }}
           >
             {virtualizer
@@ -340,16 +330,7 @@ const VList = ({
           </div>
         </div>
 
-        {hasMoreDown && (
-          <div
-            ref={afterInView.ref}
-            style={{
-              width: "100%",
-            }}
-          >
-            {bottomSentinel}
-          </div>
-        )}
+        {hasMoreDown && <div ref={afterInView.ref}>{bottomSentinel}</div>}
       </div>
       <ScrollToBottom
         component={vlistRef.current}

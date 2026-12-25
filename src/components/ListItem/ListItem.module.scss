@@ -1,0 +1,33 @@
+@use "@styles" as *;
+
+@layer parts {
+  .item {
+    @include row(var(--gap-row));
+    @include focus-inside;
+
+    padding: var(--inset-row-y) var(--inset-row-x);
+    border-radius: var(--radius-md);
+
+    // Only a row one can click.
+    &[tabindex] {
+      cursor: pointer;
+
+      &:hover {
+        background: var(--hover);
+      }
+    }
+  }
+}
+
+.info {
+  h3 {
+    font-weight: var(--weight-medium);
+  }
+
+  // Keeps its line when the text is empty.
+  p {
+    min-height: calc(1em * var(--leading-base));
+    color: var(--ink-soft);
+    font-size: var(--text-md);
+  }
+}

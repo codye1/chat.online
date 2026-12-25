@@ -1,12 +1,11 @@
 import Button from "@components/Button/Button";
-import MenuContent from "@components/MenuConstructor/MenuContent/MenuContent";
 import Modal from "@components/Modal/Modal";
+import { ModalActions, ModalBody } from "@components/Modal/ModalLayout";
 import ParticipantsPicker from "@components/ParticipantsPicker/ParticipantsPicker";
 import { useAppDispatch } from "@hooks/hooks";
 import { closeModal } from "@redux/global";
 import type { Conversation, UserSearchPreview } from "@utils/types";
 import { useState } from "react";
-import styles from "./AddParticipants.module.css";
 import useGetConversationActions from "@hooks/useGetConversationActions";
 
 interface IAddParticipants {
@@ -29,23 +28,26 @@ const AddParticipants = ({
 
   return (
     <Modal
+      title="Add people"
       onClickOutside={() => {
         dispatch(closeModal());
       }}
       closeButton
       backButton={canGoBack}
     >
-      <MenuContent className={styles.content}>
-        <h2>Add Participants</h2>
+      <ModalBody>
         <ParticipantsPicker
           selectedUsers={selectedUsers}
           usersInConversation={usersInConversation}
           onSelectedUsersChange={setSelectedUsers}
         />
-        <div className={styles.buttons}>
-          <Button onClick={() => dispatch(closeModal())}>Cancel</Button>
+        <ModalActions>
+          <Button variant="quiet" onClick={() => dispatch(closeModal())}>
+            Cancel
+          </Button>
           <Button
-            disabled={selectedUsers.length === 0 || isAdding}
+            disabled={selectedUsers.length === 0}
+            isLoading={isAdding}
             onClick={async () => {
               setIsAdding(true);
               await handleAddParticipantToConversation({
@@ -54,10 +56,10 @@ const AddParticipants = ({
               setIsAdding(false);
             }}
           >
-            Add
+            Add to group
           </Button>
-        </div>
-      </MenuContent>
+        </ModalActions>
+      </ModalBody>
     </Modal>
   );
 };

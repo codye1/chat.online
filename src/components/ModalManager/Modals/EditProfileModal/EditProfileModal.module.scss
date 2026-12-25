@@ -1,0 +1,15 @@
+@use "@styles" as *;
+
+.bio {
+  margin-top: var(--space-1);
+  padding: var(--space-3) var(--inset-control-x);
+
+  span {
+    @include steady-digits;
+  }
+}
+
+.value {
+  font-weight: var(--weight-normal);
+  text-align: right;
+}

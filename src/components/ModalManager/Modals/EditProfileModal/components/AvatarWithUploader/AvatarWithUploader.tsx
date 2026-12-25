@@ -3,10 +3,11 @@ import Button from "@components/Button/Button";
 import type { Area } from "react-easy-crop";
 import getCroppedImg from "@utils/helpers/getCroppedImg";
 import { useState } from "react";
+import { ModalActions } from "@components/Modal/ModalLayout";
 import Modal from "@components/Modal/Modal";
-import styles from "./AvatarWithUploader.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./AvatarWithUploader.module.scss";
 import Avatar from "@components/Avatar/Avatar";
-import Spinner from "@components/Spinner/Spinner";
 import {
   useUploadImageMutation,
   type UploadMediaResponse,
@@ -17,21 +18,17 @@ import clsx from "clsx";
 
 interface IAvatarWithUploader {
   onUpload: (result: UploadMediaResponse) => void;
-  width?: string | number;
-  height?: string | number;
+  size?: number;
+  name?: string;
   defaultAvatarUrl?: string | null;
-  buttonClassName?: string;
-  className?: string;
   fullSizeUploader?: boolean;
 }
 
 const AvatarWithUploader = ({
   onUpload,
-  width,
-  height,
+  size,
+  name,
   defaultAvatarUrl = null,
-  buttonClassName,
-  className,
   fullSizeUploader,
 }: IAvatarWithUploader) => {
   const [loadedImage, setLoadedImage] = useState<string | null>(null);
@@ -63,16 +60,13 @@ const AvatarWithUploader = ({
   };
   return (
     <>
-      <Avatar
-        avatarUrl={defaultAvatarUrl}
-        width={width}
-        height={height}
-        className={clsx(styles.avatar, className)}
-      >
+      <Avatar avatarUrl={defaultAvatarUrl} name={name} size={size}>
         <AvatarUploader
-          className={clsx(styles.avatarUploader, buttonClassName, {
-            [styles.fullSize]: fullSizeUploader && !defaultAvatarUrl,
-          })}
+          className={
+            fullSizeUploader && !defaultAvatarUrl
+              ? styles.fullSize
+              : styles.avatarUploader
+          }
           onLoaded={({ src }) => {
             setCrop({ x: 0, y: 0 });
             setZoom(1);
@@ -82,35 +76,36 @@ const AvatarWithUploader = ({
         />
       </Avatar>
       {loadedImage && (
-        <Modal onClickOutside={() => setLoadedImage(null)}>
-          <div className={styles.cropperContainer}>
-            <div className={styles.cropperWrapper}>
-              <Cropper
-                image={loadedImage}
-                crop={crop}
-                zoom={zoom}
-                aspect={1}
-                cropShape="round"
-                onCropChange={setCrop}
-                onZoomChange={setZoom}
-                onCropComplete={onCropComplete}
-              />
-            </div>
+        <Modal wide onClickOutside={() => setLoadedImage(null)}>
+          <div className={styles.cropperWrapper}>
+            <Cropper
+              image={loadedImage}
+              crop={crop}
+              zoom={zoom}
+              aspect={1}
+              classes={{ cropAreaClassName: styles.cropArea }}
+              onCropChange={setCrop}
+              onZoomChange={setZoom}
+              onCropComplete={onCropComplete}
+            />
+          </div>
 
+          <div className={clsx(ui.stack, styles.cropperFooter)}>
             {isError && (
-              <ErrorsList errors="Error uploading photo. Please try again." />
+              <ErrorsList errors="The photo was not uploaded. Check your connection and try again." />
             )}
-            <span className={styles.cropperButtons}>
+            <ModalActions>
               <Button
+                variant="quiet"
                 onClick={() => setLoadedImage(null)}
                 disabled={isUploading}
               >
                 Cancel
               </Button>
-              <Button onClick={handleSaveCroppedImage} disabled={isUploading}>
-                {isUploading ? <Spinner /> : "Save"}
+              <Button onClick={handleSaveCroppedImage} isLoading={isUploading}>
+                Save photo
               </Button>
-            </span>
+            </ModalActions>
           </div>
         </Modal>
       )}

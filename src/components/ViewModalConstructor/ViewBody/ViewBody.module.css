@@ -1,8 +1,0 @@
-@layer {
-  .modalBody {
-    width: 300px;
-    background-color: var(--c-foreground);
-    padding: var(--space-3) 0;
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-  }
-}

@@ -1,14 +1,17 @@
+import clsx from "clsx";
 import { useAppSelector } from "@hooks/hooks";
 import { useCallback, type Dispatch, type SetStateAction } from "react";
 import { useGetMessagesQuery } from "@api/slices/Chat/chatSlice";
-import type { Conversation } from "@utils/types";
+import type { Conversation, Message as MessageType } from "@utils/types";
 import useHandleUnreadMessages from "./hook/useHandleUnreadMessages";
 import Button from "@components/Button/Button";
 import VList, { type VListSnapshot } from "../VList/VList";
 import resetUnreadMessagesCount from "@utils/helpers/resetUnreadMessagesCount";
-import styles from "./Messages.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./Messages.module.scss";
 import MessageSkeleton from "../Message/MessageSkeleton";
 import Message from "../Message/Message";
+import formatDay, { isSameDay } from "@utils/helpers/formatDay";
 
 const skeletonItems = Array.from({ length: 20 }, () => ({
   alignRight: Math.random() > 0.5,
@@ -21,6 +24,19 @@ export interface MessagesPage {
   direction?: "UP" | "DOWN";
   jumpToLatest?: boolean;
 }
+
+const GROUP_GAP = 5 * 60 * 1000;
+
+// Consecutive messages from one person read as one block.
+const isSameBlock = (a?: MessageType, b?: MessageType) => {
+  if (!a || !b || a.sender.id !== b.sender.id) return false;
+  const first = new Date(a.createdAt);
+  const second = new Date(b.createdAt);
+  return (
+    isSameDay(first, second) &&
+    Math.abs(second.getTime() - first.getTime()) < GROUP_GAP
+  );
+};
 
 interface IMessages {
   conversation: Conversation;
@@ -61,19 +77,31 @@ const Messages = ({ conversation, pages, setPages, snapshots }: IMessages) => {
 
   if (isError && !data) {
     return (
-      <div className={styles.error}>
-        <p>Error loading messages.</p>
-        <Button onClick={refetch}>Try again</Button>
+      <div className={clsx(ui.floating, ui.stack, ui.center, styles.error)}>
+        <p>Messages did not load.</p>
+        <Button variant="quiet" onClick={refetch}>
+          Try again
+        </Button>
       </div>
     );
   }
   return (
     <div className={styles.container}>
       {isError && (
-        <div className={styles.pageError} role="alert">
-          <p>Some messages did not load.</p>
-          <Button onClick={refetch}>Try again</Button>
+        <div
+          className={clsx(ui.floating, ui.notice, styles.pageError)}
+          role="alert"
+        >
+          <span>Some messages did not load.</span>
+          <Button variant="quiet" size="small" onClick={refetch}>
+            Try again
+          </Button>
         </div>
+      )}
+      {data?.items.length === 0 && !isFetching && (
+        <p className={clsx(ui.note, styles.empty)}>
+          No messages yet. Write the first one.
+        </p>
       )}
       {data && (
         <VList
@@ -103,6 +131,14 @@ const Messages = ({ conversation, pages, setPages, snapshots }: IMessages) => {
           }}
           renderItem={(item, itemsBuffer, virtualizer) => {
             const message = itemsBuffer[item.index];
+            const previous = itemsBuffer[item.index - 1];
+            const next = itemsBuffer[item.index + 1];
+            const startsDay =
+              !previous ||
+              !isSameDay(
+                new Date(previous.createdAt),
+                new Date(message.createdAt),
+              );
             const isRead = conversation.lastReadIdByParticipants
               ? message.id <= conversation.lastReadIdByParticipants
               : false;
@@ -112,12 +148,11 @@ const Messages = ({ conversation, pages, setPages, snapshots }: IMessages) => {
                 key={message.id}
                 data-index={item.index}
                 message={message}
+                startsBlock={!isSameBlock(previous, message)}
+                endsBlock={!isSameBlock(message, next)}
+                dayLabel={startsDay ? formatDay(message.createdAt) : undefined}
                 isInGroup={conversation.type === "GROUP"}
                 style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  width: "100%",
                   transform: `translateY(${item.start}px)`,
                 }}
                 read={isRead}

@@ -1,0 +1,26 @@
+@use "@styles" as *;
+
+.connectionStatus {
+  position: fixed;
+  bottom: var(--space-3);
+  // Beside the folder rail.
+  left: calc(var(--width-rail) + var(--space-3));
+  z-index: var(--z-notice);
+  // Waits a moment, so a normal page load does not flash the notice.
+  animation-delay: var(--time-notice-delay);
+
+  p {
+    @include column;
+    @include steady-digits;
+  }
+
+  // Above the message field and its padding, so typing stays possible.
+  @include below("tablet") {
+    right: var(--space-2);
+    bottom: calc(
+      var(--size-control-lg) + 2 * var(--space-2) + var(--space-3) +
+        env(safe-area-inset-bottom)
+    );
+    left: var(--space-2);
+  }
+}

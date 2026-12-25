@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import chevron from "@assets/chevron.svg";
-import styles from "./ScrollToBottom.module.css";
+import { ArrowDown } from "lucide-react";
+import ui from "@styles/ui.module.scss";
+import styles from "./ScrollToBottom.module.scss";
 import checkIfNearBottom from "@utils/helpers/checkIfNearBottom";
 
 interface IScrollToBottom {
@@ -45,17 +46,22 @@ const ScrollToBottom = ({
   }, [component, unreadCount, hasMoreDown]);
 
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
-      className={clsx(styles.scrollToBottom, {
-        [styles.show]: isScrollToBottomVisible,
+      aria-label="Go to latest message"
+      tabIndex={isScrollToBottomVisible ? 0 : -1}
+      className={clsx(ui.floating, ui.center, ui.soft, styles.scrollToBottom, {
+        [styles.hidden]: !isScrollToBottomVisible,
       })}
     >
       {unreadCount > 0 && (
-        <span className={styles.unreadCount}>{unreadCount}</span>
+        <span className={clsx(ui.counter, styles.unreadCount)}>
+          {unreadCount}
+        </span>
       )}
-      <img src={chevron} alt="Scroll to bottom" />
-    </div>
+      <ArrowDown size={22} aria-hidden />
+    </button>
   );
 };
 

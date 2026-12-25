@@ -1,0 +1,52 @@
+@use "@styles" as *;
+
+// As wide as the column of messages, so their edges line up.
+.inputWrapper {
+  padding: var(--space-2) var(--inset-column) var(--inset-screen);
+
+  @include below("tablet") {
+    padding: var(--space-2);
+    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  }
+}
+
+// These are shared by WriteMessage and EditMessage.
+.inputContainer {
+  align-items: flex-end;
+}
+
+.box {
+  border-radius: var(--radius-bubble);
+  background: var(--page);
+
+  // Not with a reply or edit header above the field.
+  &:has(> :only-child textarea:focus) {
+    box-shadow: inset 0 0 0 var(--stroke-thick) var(--link);
+  }
+}
+
+// With one line of text the field is as high as the send button: the textarea
+// is as high as the attach button, and the padding here fills the rest.
+.field {
+  display: flex;
+  align-items: flex-end;
+  padding: calc((var(--size-control-lg) - var(--size-control)) / 2)
+    var(--space-2);
+}
+
+.textarea {
+  padding: calc((var(--size-control) - var(--leading-field)) / 2) var(--space-3);
+  line-height: var(--leading-field);
+}
+
+.send {
+  @include square(var(--size-control-lg));
+
+  border-radius: var(--radius-lg);
+
+  &:disabled {
+    background: var(--page);
+    color: var(--ink-soft);
+    cursor: not-allowed;
+  }
+}

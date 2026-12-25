@@ -1,0 +1,62 @@
+@use "@styles" as *;
+
+.conversationsList {
+  display: flex;
+  flex-shrink: 0;
+  border-right: var(--stroke) solid var(--line);
+
+  // !important beats the inline sizes of ResizableSection.
+  @include below("tablet") {
+    flex-direction: column;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    border-right: 0;
+  }
+}
+
+.sheet {
+  @include column;
+
+  min-height: 0;
+}
+
+.searchWrapper {
+  position: relative;
+}
+
+// The icon and the button lie over the field; .bar centres them on its height.
+.searchIcon,
+.closeSearch {
+  position: absolute;
+}
+
+.searchIcon {
+  // In line with the avatars of the rows below.
+  left: calc(var(--inset-bar) + var(--inset-row-x));
+  pointer-events: none;
+}
+
+.closeSearch {
+  @include square(var(--size-control-sm));
+
+  // As far from the side of the field as from its top and bottom.
+  right: calc(
+    var(--inset-bar) + (var(--size-control) - var(--size-control-sm)) / 2
+  );
+}
+
+.searchInput input {
+  height: var(--size-control);
+  // Room for the icon and the button; the border is a part of the distance.
+  padding: 0 calc(var(--size-control-sm) + var(--gap-inline)) 0
+    calc(
+      var(--inset-row-x) + var(--size-search-icon) +
+        var(--gap-row) - var(--stroke-thick)
+    );
+  text-overflow: ellipsis;
+
+  &:focus {
+    background: var(--page);
+  }
+}

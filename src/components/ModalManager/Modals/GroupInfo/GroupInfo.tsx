@@ -1,12 +1,13 @@
+import clsx from "clsx";
 import Avatar from "@components/Avatar/Avatar";
 import Modal from "@components/Modal/Modal";
 import ViewHeader from "@components/ViewModalConstructor/ViewHeader/ViewHeader";
 import { useAppDispatch, useAppSelector } from "@hooks/hooks";
 import { closeModal, pushModal, setConversation } from "@redux/global";
 import type { GroupConversation } from "@utils/types";
-import styles from "./GroupInfo.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./GroupInfo.module.scss";
 import ViewBody from "@components/ViewModalConstructor/ViewBody/ViewBody";
-import groupIcon from "@assets/group.svg";
 import ListItem from "@components/ListItem/ListItem";
 import ListItemInfo from "@components/ListItem/ListItemInfo";
 import getOnlineStatus from "@utils/helpers/getOnlineStatus";
@@ -19,12 +20,16 @@ import InfiniteScrolling from "@components/InfiniteScrolling/InfiniteScrolling";
 import { useState } from "react";
 import useGetConversationActions from "@hooks/useGetConversationActions";
 import ViewHeaderButton from "@components/ViewModalConstructor/ViewHeaderButton/ViewHeaderButton";
-import unmutedIcon from "@assets/unmuted.svg";
-import mutedIcon from "@assets/muted.svg";
-import deleteIcon from "@assets/trash.svg";
-import leaveIcon from "@assets/leave.svg";
-import messageIcon from "@assets/message.svg";
-import addUserIcon from "@assets/addUser.svg";
+import {
+  Bell,
+  BellOff,
+  LogOut,
+  MessageCircle,
+  Trash2,
+  UserPlus,
+} from "lucide-react";
+import Button from "@components/Button/Button";
+import getDisplayName from "@utils/helpers/getDisplayName";
 
 interface IGroupInfo {
   initialConversation: GroupConversation;
@@ -59,17 +64,19 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
       <ViewHeader>
         <Avatar
           avatarUrl={conversation.avatarUrl}
-          width={"100px"}
-          height={"100px"}
+          name={conversation.title}
+          size={104}
         />
-        <div className={styles.headerInfo}>
+        <div>
           <h2>{conversation.title}</h2>
-          <h3>{conversation.participantsCount} participants</h3>
+          <p className={ui.caption}>
+            {conversation.participantsCount} participants
+          </p>
         </div>
-        <div className={styles.headerButtons}>
+        <div className={ui.buttons}>
           <ViewHeaderButton
             title="Message"
-            icon={messageIcon}
+            icon={MessageCircle}
             onClick={() => {
               dispatch(closeModal());
               dispatch(setConversation({ conversationId: conversation.id }));
@@ -77,33 +84,34 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
           />
           <ViewHeaderButton
             title={conversation.isMuted ? "Unmute" : "Mute"}
-            icon={conversation.isMuted ? mutedIcon : unmutedIcon}
+            icon={conversation.isMuted ? Bell : BellOff}
             onClick={toggleMute}
           />
 
           {isUserOwner ? (
             <ViewHeaderButton
+              danger
               title="Delete"
-              icon={deleteIcon}
+              icon={Trash2}
               onClick={handleDeleteConversation}
             />
           ) : (
             <ViewHeaderButton
+              danger
               title="Leave"
-              icon={leaveIcon}
+              icon={LogOut}
               onClick={handleLeaveConversation}
             />
           )}
         </div>
       </ViewHeader>
-      <ViewBody>
-        <section className={styles.participantsSection}>
-          <span className={styles.participantsHeader}>
-            <img src={groupIcon} alt="Group Icon" />
-            <h2>{conversation.participantsCount} participants</h2>
+      <ViewBody className={styles.body}>
+        <section>
+          <span className={clsx(ui.row, styles.participantsHeader)}>
+            <h3 className={ui.grow}>Participants</h3>
 
-            <button
-              className={styles.addButton}
+            <Button
+              variant="quiet"
               onClick={() =>
                 dispatch(
                   pushModal({
@@ -117,8 +125,9 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
                 )
               }
             >
-              <img src={addUserIcon} alt="Add User" />
-            </button>
+              <UserPlus size={19} aria-hidden />
+              Add people
+            </Button>
           </span>
           <InfiniteScrolling
             listId={`groupInfo-${conversation.id}-participants`}
@@ -163,20 +172,22 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
               >
                 <Avatar
                   avatarUrl={participant.avatarUrl}
-                  width={"40px"}
-                  height={"40px"}
+                  name={getDisplayName(participant)}
+                  size={40}
                 />
                 <ListItemInfo
                   title={participant.nickname}
                   subtitle={getOnlineStatus(participant.lastSeenAt)}
                 />
 
-                {participant.role !== "PARTICIPANT" && (
-                  <span className={styles.roleBadge}>{participant.role}</span>
+                {participant.role === "OWNER" && (
+                  <span className={ui.caption}>Owner</span>
                 )}
 
                 {isUserOwner && participant.id !== userId && (
-                  <button
+                  <Button
+                    variant="softDanger"
+                    size="small"
                     className={styles.removeButton}
                     onClick={async (e) => {
                       e.stopPropagation();
@@ -185,9 +196,9 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
                         dispatch(
                           pushModal({
                             type: "warning",
-                            title: "Removing last participant",
+                            title: "Remove the last person",
                             message:
-                              "Removing this participant will delete the conversation. Do you want to proceed?",
+                              "Removing the last person also deletes the group.",
                             canGoBack: true,
                             onContinue: async () => {
                               // Close first: a failure opens its own dialog.
@@ -202,7 +213,7 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
                     }}
                   >
                     Remove
-                  </button>
+                  </Button>
                 )}
               </ListItem>
             )}

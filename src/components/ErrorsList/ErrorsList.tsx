@@ -1,5 +1,8 @@
-import styles from "./ErrorsList.module.css";
-import errorIcon from "@assets/error.svg";
+import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
+import styles from "./ErrorsList.module.scss";
+import { CircleAlert } from "lucide-react";
+
 interface IErrorsList {
   errors: string[] | string;
 }
@@ -7,10 +10,10 @@ interface IErrorsList {
 const ErrorsList = ({ errors }: IErrorsList) => {
   const errorList = Array.isArray(errors) ? errors : [errors];
   return (
-    <ul className={styles.errorsList}>
+    <ul className={clsx(ui.caption, styles.errorsList)} role="alert">
       {errorList.map((error, index) => (
         <li key={index + error}>
-          <img src={errorIcon} alt="Error icon" className={styles.errorIcon} />
+          <CircleAlert size={16} aria-hidden />
           {error}
         </li>
       ))}

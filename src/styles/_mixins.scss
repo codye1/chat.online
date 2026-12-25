@@ -1,0 +1,72 @@
+// ---------- layout ----------
+
+@mixin column($gap: null) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+@mixin row($gap: null) {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+@mixin center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin square($size) {
+  width: $size;
+  height: $size;
+}
+
+/// Covers the nearest positioned parent.
+@mixin cover {
+  position: absolute;
+  inset: 0;
+}
+
+// ---------- text ----------
+
+/// One line, cut with an ellipsis.
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// Digits of the same width, so changing numbers do not shift.
+@mixin steady-digits {
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- surfaces ----------
+
+/// A see-through layer of a colour.
+@mixin wash($strength, $color: currentColor) {
+  background: color-mix(in srgb, #{$color} #{$strength}, transparent);
+}
+
+// ---------- interaction ----------
+
+/// Keeps the focus ring inside elements that fill or touch their container.
+@mixin focus-inside {
+  &:focus-visible,
+  &:has(> input:focus-visible) {
+    outline-offset: var(--focus-inset);
+  }
+}
+
+/// Makes the area that takes a touch bigger than what is drawn.
+@mixin touch-area($y, $x: $y) {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * #{$y}) calc(-1 * #{$x});
+  }
+}

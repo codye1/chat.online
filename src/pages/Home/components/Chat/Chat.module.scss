@@ -1,0 +1,21 @@
+@use "@styles" as *;
+
+.chat {
+  // Keeps a readable column in the middle of a wide window. Percents resolve
+  // where it is used: the messages, the message field and ScrollToBottom.
+  --inset-column: max(var(--inset-screen), 50% - var(--width-chat) / 2);
+
+  @include column;
+
+  height: 100%;
+  background: var(--wall);
+
+  @include below("tablet") {
+    --inset-column: var(--space-3);
+  }
+}
+
+.noConversation {
+  gap: var(--space-4);
+  padding: var(--inset-screen);
+}

@@ -1,14 +1,12 @@
 import login from "@actions/login";
 import Button from "@components/Button/Button";
+import ErrorsList from "@components/ErrorsList/ErrorsList";
 import Input from "@components/Input/Input";
 import { startTransition, useActionState, type FormEvent } from "react";
+import ui from "@styles/ui.module.scss";
 import GoogleButton from "./GoogleButton";
 
-interface ILogin {
-  onHaveAccount: () => void;
-}
-
-const Login = ({ onHaveAccount }: ILogin) => {
+const Login = () => {
   const [state, action, isPending] = useActionState(login, undefined);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -20,30 +18,25 @@ const Login = ({ onHaveAccount }: ILogin) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      Login
-      {isPending && <p>Loading...</p>}
+    <form className={ui.stack} onSubmit={handleSubmit}>
       <Input
+        label="Email"
         type="email"
-        placeholder="example@example.com"
         name="email"
+        autoComplete="email"
         errors={state?.errors?.email}
       />
       <Input
+        label="Password"
         type="password"
-        placeholder="password"
         name="password"
+        autoComplete="current-password"
         errors={state?.errors?.password}
       />
-      {state?.errors?.auth && (
-        <p className="input__error">{state.errors.auth.join(", ")}</p>
-      )}
+      {state?.errors?.auth && <ErrorsList errors={state.errors.auth} />}
       <Button type="submit" isLoading={isPending}>
-        Login
+        Log in
       </Button>
-      <p>
-        Don't have an account? <strong onClick={onHaveAccount}>Register</strong>
-      </p>
       <GoogleButton />
     </form>
   );

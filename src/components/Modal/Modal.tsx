@@ -1,31 +1,39 @@
 import { createPortal } from "react-dom";
-import styles from "./Modal.module.css";
+import ui from "@styles/ui.module.scss";
+import styles from "./Modal.module.scss";
 import type { ReactNode, KeyboardEvent } from "react";
 import { useEffect, useRef } from "react";
 import clsx from "clsx";
-import closeIcon from "@assets/close.svg";
 import { popModal } from "@redux/global";
-import backIcon from "@assets/back.svg";
 import { useAppDispatch } from "@hooks/hooks";
+import ViewControls from "@components/ViewModalConstructor/ViewControls/ViewControls";
 
 interface IModal {
   children: ReactNode;
   onClickOutside: () => void;
-  className?: string;
+  title?: string;
   closeButton?: boolean;
   backButton?: boolean;
+  onEdit?: () => void;
+  /** No panel around the content: for media. */
+  bare?: boolean;
+  wide?: boolean;
 }
 
 const Modal = ({
   children,
   onClickOutside,
-  className,
+  title,
   closeButton,
   backButton,
+  onEdit,
+  bare,
+  wide,
 }: IModal) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (!contentRef.current?.contains(document.activeElement)) {
@@ -68,36 +76,33 @@ const Modal = ({
     }
   };
 
-  const dispatch = useAppDispatch();
-
   return createPortal(
     <div
       ref={modalRef}
-      className={styles.modal}
+      className={clsx(ui.scrim, ui.center, styles.modal)}
       role="dialog"
       aria-modal="true"
+      aria-label={title}
       onMouseDown={onClickOutside}
     >
       <div
         ref={contentRef}
         tabIndex={-1}
-        className={clsx(styles.content, className)}
-        style={{ outline: "none" }}
+        className={clsx(
+          styles.content,
+          !bare && styles.panel,
+          wide && styles.wide,
+        )}
         onMouseDown={(ev) => ev.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        {closeButton && (
-          <button className={styles.closeButton} onClick={onClickOutside}>
-            <img src={closeIcon} alt="Close icon" />
-          </button>
-        )}
-        {backButton && (
-          <button
-            className={styles.backButton}
-            onClick={() => dispatch(popModal())}
-          >
-            <img src={backIcon} alt="Back icon" />
-          </button>
+        {(title || closeButton || backButton || onEdit) && (
+          <ViewControls
+            title={title}
+            onClose={closeButton ? onClickOutside : undefined}
+            onBack={backButton ? () => dispatch(popModal()) : undefined}
+            onEdit={onEdit}
+          />
         )}
         {children}
       </div>

@@ -1,4 +1,4 @@
-import styles from "./ViewHeader.module.css";
+import styles from "./ViewHeader.module.scss";
 
 interface IViewHeader {
   children: React.ReactNode;

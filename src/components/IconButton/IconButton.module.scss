@@ -1,0 +1,15 @@
+@use "@styles" as *;
+
+@layer parts {
+  .iconButton {
+    @include center;
+    @include square(var(--size-control));
+
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+
+    &:hover {
+      @include wash(var(--wash));
+    }
+  }
+}

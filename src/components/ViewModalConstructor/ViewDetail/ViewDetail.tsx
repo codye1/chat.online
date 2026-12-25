@@ -1,16 +1,20 @@
-import clsx from "clsx";
-import styles from "./ViewDetail.module.css";
+import type { LucideIcon } from "lucide-react";
+import ui from "@styles/ui.module.scss";
+import styles from "./ViewDetail.module.scss";
 
 interface IViewDetail {
+  icon: LucideIcon;
   label: string;
   value: string;
-  link?: boolean;
 }
 
-const ViewDetail = ({ label, value, link }: IViewDetail) => (
-  <div className={styles.wrapper}>
-    <h3 className={clsx({ [styles.link]: link })}>{value}</h3>
-    <label>{label}</label>
+const ViewDetail = ({ icon: Icon, label, value }: IViewDetail) => (
+  <div className={ui.panelRow}>
+    <Icon size={22} strokeWidth={1.75} aria-hidden />
+    <dl className={styles.detail}>
+      <dt className={ui.caption}>{label}</dt>
+      <dd>{value}</dd>
+    </dl>
   </div>
 );
 

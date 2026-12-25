@@ -1,9 +1,0 @@
-.conversationsList {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-
-  scrollbar-width: thin;
-
-  padding: var(--space-2) 0 var(--space-2) var(--space-3);
-}

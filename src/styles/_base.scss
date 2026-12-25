@@ -1,0 +1,103 @@
+// Element defaults for the whole app. Loaded once, by index.scss.
+@use "breakpoints" as *;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  ul,
+  menu {
+    list-style: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-size: inherit;
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+
+  img,
+  video,
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent;
+  }
+
+  // A file input is invisible, so the element around it shows the focus.
+  :focus-visible,
+  :has(> input[type="file"]:focus-visible) {
+    // On an accent surface set --focus, or the ring cannot be seen.
+    outline: var(--stroke-thick) solid var(--focus, var(--link));
+    outline-offset: var(--focus-outset);
+  }
+
+  ::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+}
+
+// Below 16px iOS zooms into a focused field.
+@include below("tablet") {
+  input,
+  textarea {
+    font-size: var(--text-touch-field) !important;
+  }
+}
+
+.wait,
+.wait * {
+  cursor: wait !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
