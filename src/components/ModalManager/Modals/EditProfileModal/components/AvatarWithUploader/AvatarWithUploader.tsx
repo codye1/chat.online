@@ -5,6 +5,7 @@ import getCroppedImg from "@utils/helpers/getCroppedImg";
 import { useState } from "react";
 import { ModalActions } from "@components/Modal/ModalLayout";
 import Modal from "@components/Modal/Modal";
+import ui from "@styles/ui.module.scss";
 import styles from "./AvatarWithUploader.module.scss";
 import Avatar from "@components/Avatar/Avatar";
 import {
@@ -61,9 +62,11 @@ const AvatarWithUploader = ({
     <>
       <Avatar avatarUrl={defaultAvatarUrl} name={name} size={size}>
         <AvatarUploader
-          className={clsx(styles.avatarUploader, {
-            [styles.fullSize]: fullSizeUploader && !defaultAvatarUrl,
-          })}
+          className={
+            fullSizeUploader && !defaultAvatarUrl
+              ? styles.fullSize
+              : styles.avatarUploader
+          }
           onLoaded={({ src }) => {
             setCrop({ x: 0, y: 0 });
             setZoom(1);
@@ -87,24 +90,23 @@ const AvatarWithUploader = ({
             />
           </div>
 
-          {isError && (
-            <div className={styles.cropperError}>
+          <div className={clsx(ui.stack, styles.cropperFooter)}>
+            {isError && (
               <ErrorsList errors="The photo was not uploaded. Check your connection and try again." />
-            </div>
-          )}
-
-          <ModalActions className={styles.cropperButtons}>
-            <Button
-              variant="quiet"
-              onClick={() => setLoadedImage(null)}
-              disabled={isUploading}
-            >
-              Cancel
-            </Button>
-            <Button onClick={handleSaveCroppedImage} isLoading={isUploading}>
-              Save photo
-            </Button>
-          </ModalActions>
+            )}
+            <ModalActions>
+              <Button
+                variant="quiet"
+                onClick={() => setLoadedImage(null)}
+                disabled={isUploading}
+              >
+                Cancel
+              </Button>
+              <Button onClick={handleSaveCroppedImage} isLoading={isUploading}>
+                Save photo
+              </Button>
+            </ModalActions>
+          </div>
         </Modal>
       )}
     </>

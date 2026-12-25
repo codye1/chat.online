@@ -20,15 +20,14 @@ const Lightbox = ({ media }: ILightbox) => {
         dispatch(closeModal());
       }}
     >
-      <div className={styles.header}>
-        <IconButton
-          icon={X}
-          label="Close"
-          onClick={() => {
-            dispatch(closeModal());
-          }}
-        />
-      </div>
+      <IconButton
+        icon={X}
+        label="Close"
+        className={styles.close}
+        onClick={() => {
+          dispatch(closeModal());
+        }}
+      />
       <div className={styles.media}>
         {media.type === "image" ? (
           <img src={media.src} alt={media.filename} />

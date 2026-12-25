@@ -29,13 +29,6 @@
   inset: 0;
 }
 
-/// A flex child that scrolls instead of stretching its parent.
-@mixin scroll-area {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-
 // ---------- text ----------
 
 /// One line, cut with an ellipsis.
@@ -43,12 +36,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/// Secondary text: hints, statuses, captions.
-@mixin caption {
-  color: var(--ink-soft);
-  font-size: var(--text-sm);
 }
 
 /// Digits of the same width, so changing numbers do not shift.

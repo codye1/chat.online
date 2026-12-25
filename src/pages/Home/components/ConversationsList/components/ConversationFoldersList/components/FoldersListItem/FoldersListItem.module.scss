@@ -2,7 +2,7 @@
 
 .folder {
   border-radius: 0;
-  background: var(--rail);
+  background: none;
   text-align: center;
 
   &:hover .icon {
@@ -28,7 +28,6 @@
     min-height: var(--size-control-sm);
     padding: 0 var(--inset-control-sm-x);
     border-radius: var(--radius-md);
-    background: var(--page);
     font-size: var(--text-md);
 
     &:hover {
@@ -50,7 +49,6 @@
 // Two lines in the rail, one in a pill.
 .title {
   display: -webkit-box;
-  max-width: 100%;
   overflow: hidden;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;

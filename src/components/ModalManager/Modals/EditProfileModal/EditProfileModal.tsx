@@ -64,7 +64,9 @@ const EditProfileModal = ({ canGoBack }: IEditProfileModal) => {
               name="bioValue"
               trackValue={{ value: bioValue, onChange: handleBioChange }}
             />
-            <span aria-label="Characters left">{70 - bioValue.length}</span>
+            <span className={ui.caption} aria-label="Characters left">
+              {70 - bioValue.length}
+            </span>
           </div>
         </ViewHeader>
         <ViewBody>
@@ -76,7 +78,9 @@ const EditProfileModal = ({ canGoBack }: IEditProfileModal) => {
           >
             <CircleUser size={22} aria-hidden />
             Name
-            <span className={styles.value}>{getDisplayName(user)}</span>
+            <span className={clsx(ui.grow, ui.truncate, styles.value)}>
+              {getDisplayName(user)}
+            </span>
             <ChevronRight size={18} aria-hidden />
           </button>
           <button
@@ -87,7 +91,9 @@ const EditProfileModal = ({ canGoBack }: IEditProfileModal) => {
           >
             <AtSign size={22} aria-hidden />
             Nickname
-            <span className={styles.value}>@{user.nickname}</span>
+            <span className={clsx(ui.grow, ui.truncate, styles.value)}>
+              @{user.nickname}
+            </span>
             <ChevronRight size={18} aria-hidden />
           </button>
         </ViewBody>

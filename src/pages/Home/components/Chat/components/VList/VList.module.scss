@@ -1,9 +1,4 @@
-@use "@styles" as *;
-
 .vlist {
-  @include column;
-
-  position: relative;
   height: 100%;
   overflow-y: auto;
 }

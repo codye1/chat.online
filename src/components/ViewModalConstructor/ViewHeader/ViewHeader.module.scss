@@ -9,11 +9,6 @@
 
   & h2 {
     font-size: var(--text-xl);
-    font-weight: var(--weight-semibold);
     overflow-wrap: anywhere;
-  }
-
-  & p {
-    @include caption;
   }
 }

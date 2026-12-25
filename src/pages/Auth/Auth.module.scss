@@ -9,6 +9,7 @@
 }
 
 .card {
+  gap: var(--space-6);
   width: 100%;
   max-width: var(--width-dialog);
   margin: auto;
@@ -16,14 +17,14 @@
   border-radius: var(--radius-xl);
   background: var(--page);
 
-  form {
-    @include column(var(--gap-section));
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.04em;
+  }
 
-    margin-top: var(--space-6);
-
-    > button {
-      min-height: var(--size-control-lg);
-    }
+  form > button {
+    min-height: var(--size-control-lg);
   }
 
   @include below("phone") {
@@ -31,16 +32,8 @@
   }
 }
 
-.header {
-  h1 {
-    font-size: var(--text-2xl);
-    font-weight: var(--weight-bold);
-    letter-spacing: -0.04em;
-  }
-}
-
-.theme {
-  margin-left: auto;
+.theme,
+.mode {
   color: var(--ink-soft);
 
   &:hover {
@@ -48,25 +41,20 @@
   }
 }
 
+.theme {
+  margin-left: auto;
+}
+
 .modes {
-  display: flex;
-  gap: var(--gap-tight);
-  margin-top: var(--space-6);
   padding: var(--space-1);
   border-radius: var(--radius-lg);
   background: var(--page-2);
 }
 
 .mode {
-  flex: 1;
   height: var(--size-control);
   border-radius: var(--radius-md);
-  color: var(--ink-soft);
   font-weight: var(--weight-semibold);
-
-  &:hover {
-    color: var(--ink);
-  }
 
   &.active {
     background: var(--segment);

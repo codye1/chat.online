@@ -77,7 +77,7 @@ const Messages = ({ conversation, pages, setPages, snapshots }: IMessages) => {
 
   if (isError && !data) {
     return (
-      <div className={clsx(ui.floating, ui.stack, styles.error)}>
+      <div className={clsx(ui.floating, ui.stack, ui.center, styles.error)}>
         <p>Messages did not load.</p>
         <Button variant="quiet" onClick={refetch}>
           Try again

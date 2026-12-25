@@ -10,20 +10,12 @@
   z-index: var(--z-resizer);
   width: var(--space-2);
   height: 100%;
+  border-left: var(--stroke-thick) solid transparent;
   cursor: col-resize;
+  transition: border-color var(--time-fast);
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: var(--stroke-thick);
-    background: var(--pen);
-    opacity: 0;
-    transition: opacity var(--time-fast);
-  }
-
-  &:hover::after,
-  &:active::after {
-    opacity: 1;
+  &:hover,
+  &:active {
+    border-color: var(--pen);
   }
 }

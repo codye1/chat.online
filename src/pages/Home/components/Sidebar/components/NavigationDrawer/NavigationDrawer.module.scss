@@ -6,23 +6,20 @@
   margin-bottom: var(--space-2);
   padding: var(--inset-panel) var(--inset-panel) var(--space-4);
   border-bottom: var(--stroke) solid var(--line);
-
-  h2 {
-    font-size: var(--text-base);
-    overflow-wrap: anywhere;
-  }
+  overflow-wrap: anywhere;
 }
 
+// The drawing of the switch; the knob is higher than its track.
+// The track and the ring of the knob take its text colour.
 .switch {
-  // The drawing of the switch; the knob is higher than its track.
-
   position: relative;
   width: var(--switch-width);
   height: var(--switch-height);
   margin-left: auto;
   border-radius: var(--radius-round);
-  background: var(--field-line);
-  transition: background-color var(--time-fast);
+  background: currentColor;
+  color: var(--field-line);
+  transition: color var(--time-fast);
 
   &::after {
     @include square(var(--switch-knob));
@@ -31,19 +28,16 @@
     position: absolute;
     top: calc((var(--switch-height) - var(--switch-knob)) / 2);
     left: 0;
-    border: var(--stroke-thick) solid var(--field-line);
+    border: var(--stroke-thick) solid;
     border-radius: 50%;
     background: var(--page);
-    transition:
-      translate var(--time-fast),
-      border-color var(--time-fast);
+    transition: translate var(--time-fast);
   }
 
   [aria-checked="true"] > & {
-    background: var(--link);
+    color: var(--link);
 
     &::after {
-      border-color: var(--link);
       translate: calc(var(--switch-width) - var(--switch-knob)) 0;
     }
   }

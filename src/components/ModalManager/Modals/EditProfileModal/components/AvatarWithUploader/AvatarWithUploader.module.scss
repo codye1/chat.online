@@ -6,15 +6,14 @@
   position: absolute;
   right: calc(-1 * var(--space-1));
   bottom: calc(-1 * var(--space-1));
+  border-radius: var(--radius-md);
   box-shadow: 0 0 0 var(--stroke-thick) var(--page);
 }
 
-.avatarUploader.fullSize {
+.fullSize {
   @include cover;
-  @include square(100%);
 
-  border-radius: var(--radius-avatar);
-  box-shadow: none;
+  border-radius: inherit;
 }
 
 // Height kept free for the buttons, an error and the window edges.
@@ -33,10 +32,7 @@
   border-radius: var(--radius-avatar);
 }
 
-.cropperError {
-  padding: var(--space-4) var(--inset-panel) 0;
-}
-
-.cropperButtons {
+.cropperFooter {
+  gap: var(--space-4);
   padding: var(--space-4) var(--inset-panel);
 }

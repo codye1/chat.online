@@ -1,11 +1,8 @@
 .modal {
   z-index: var(--z-modal);
-  display: flex;
   align-items: safe center;
-  justify-content: center;
   padding: var(--inset-screen);
   overflow-y: auto;
-  color: var(--ink);
 }
 
 .content {

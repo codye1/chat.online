@@ -1,16 +1,9 @@
 @use "@styles" as *;
 
 .list {
-  @include column;
-  @include scroll-area;
-
-  min-width: 0;
+  padding: 0;
   overflow-x: hidden;
   scrollbar-width: none;
-
-  & > li {
-    flex-shrink: 0;
-  }
 
   @include below("tablet") {
     @include row(var(--gap-tight));

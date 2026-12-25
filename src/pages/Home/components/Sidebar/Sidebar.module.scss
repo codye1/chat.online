@@ -3,9 +3,7 @@
 .sidebar {
   @include column;
 
-  flex-shrink: 0;
   width: var(--width-rail);
-  min-height: 0;
   background: var(--rail);
   color: var(--ink-soft);
 

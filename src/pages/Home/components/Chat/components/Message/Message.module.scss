@@ -25,31 +25,10 @@
 }
 
 .row {
-  --bubble: var(--bubble-in);
-  --bubble-ink: var(--ink);
-  --bubble-soft: var(--ink-soft);
-  --bubble-author: var(--link);
-
-  display: flex;
   align-items: flex-end;
-  gap: var(--gap-inline);
-}
-
-.sentByCurrentUser {
-  --bubble: var(--bubble-out);
-  --bubble-ink: var(--on-bubble-out);
-  --focus: var(--on-bubble-out);
-  --bubble-soft: var(--bubble-out-soft);
-  --bubble-author: var(--bubble-out-accent);
-  // A chosen reaction turns the bubble inside out.
-  --chosen: var(--bubble-out-chosen);
-  --on-chosen: var(--on-bubble-out-chosen);
-
-  justify-content: flex-end;
 }
 
 .avatarSlot {
-  flex-shrink: 0;
   width: var(--size-avatar-message);
 }
 
@@ -66,49 +45,56 @@
 .message {
   @include column(var(--gap-tight));
 
-  position: relative;
-  min-width: 0;
   max-width: min(80%, var(--width-bubble));
   padding: var(--inset-bubble-y) var(--inset-bubble-x);
   border-radius: var(--corner-top) var(--radius-bubble) var(--radius-bubble)
     var(--corner-bottom);
-  background: var(--bubble);
-  color: var(--bubble-ink);
+  background: var(--bubble-in);
+  overflow-wrap: anywhere;
 }
 
 .endsBlock {
   --corner-bottom: var(--radius-bubble);
 }
 
-.sentByCurrentUser .message {
-  border-radius: var(--radius-bubble) var(--corner-top) var(--corner-bottom)
-    var(--radius-bubble);
-}
-
 .withMedia {
   width: var(--width-media);
 }
 
-.authorName,
-.row:not(.sentByCurrentUser) .reply {
+.reply {
   --name: var(--person);
 }
 
-.sentByCurrentUser .reply {
-  --name: var(--bubble-author);
+.sentByCurrentUser {
+  --focus: var(--on-bubble-out);
+  --bubble-soft: var(--bubble-out-soft);
+  // A chosen reaction turns the bubble inside out.
+  --chosen: var(--bubble-out-chosen);
+  --on-chosen: var(--on-bubble-out-chosen);
+
+  justify-content: flex-end;
+
+  .message {
+    border-radius: var(--radius-bubble) var(--corner-top) var(--corner-bottom)
+      var(--radius-bubble);
+    background: var(--bubble-out);
+    color: var(--on-bubble-out);
+  }
+
+  .reply {
+    --name: var(--bubble-out-accent);
+  }
 }
 
 .authorName {
   align-self: flex-start;
-  color: var(--name);
+  color: var(--person);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   text-align: left;
-  overflow-wrap: anywhere;
 
   &:hover {
     text-decoration: underline;
-    text-underline-offset: var(--space-half);
   }
 
   @include below("tablet") {
@@ -117,15 +103,12 @@
 }
 
 .textContainer {
-  overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
 
-  // Contains the floated time.
-  &::after {
-    content: "";
-    display: block;
-    clear: both;
-  }
+.metaContainer,
+.failed {
+  @include row(var(--gap-tight));
 }
 
 .metaContainer {
@@ -134,19 +117,12 @@
   position: relative;
   top: var(--space-1);
   float: right;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-tight);
-  height: calc(var(--leading-base) * 1em);
   margin-left: var(--space-3);
-  color: var(--bubble-soft);
+  color: var(--bubble-soft, var(--ink-soft));
   font-size: var(--text-xs);
 }
 
 .failed {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-tight);
   padding: 0 var(--space-2);
   border-radius: var(--radius-xs);
   background: var(--danger-fill);

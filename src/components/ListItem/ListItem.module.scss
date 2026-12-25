@@ -20,22 +20,12 @@
 }
 
 .info {
-  @include column;
-
-  flex: 1;
-  min-width: 0;
-
-  & h3,
-  & p {
-    @include truncate;
-  }
-
-  & h3 {
+  h3 {
     font-weight: var(--weight-medium);
   }
 
   // Keeps its line when the text is empty.
-  & p {
+  p {
     min-height: calc(1em * var(--leading-base));
     color: var(--ink-soft);
     font-size: var(--text-md);

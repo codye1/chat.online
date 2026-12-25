@@ -1,8 +1,5 @@
 .header {
-  grid-column: 1;
   padding: var(--space-2) var(--space-2) 0 var(--inset-control-x);
-  border-radius: var(--radius-bubble) var(--radius-bubble) 0 0;
-  background: var(--page);
 
   > svg {
     color: var(--link);

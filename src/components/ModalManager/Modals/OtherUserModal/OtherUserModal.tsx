@@ -51,7 +51,9 @@ const OtherUserModal = ({ userPreview, canGoBack }: IOtherUserModal) => {
         />
         <div>
           <h2>{getDisplayName(userPreview)}</h2>
-          <p>{getOnlineStatus((data?.user ?? userPreview).lastSeenAt)}</p>
+          <p className={ui.caption}>
+            {getOnlineStatus((data?.user ?? userPreview).lastSeenAt)}
+          </p>
         </div>
         <div className={ui.buttons}>
           <ViewHeaderButton

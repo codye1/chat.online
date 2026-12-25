@@ -87,7 +87,11 @@ const ConversationFoldersList = ({
 
   return (
     <DragDropProvider sensors={dndSensors} onDragEnd={handleDragEnd}>
-      <ul className={styles.list} ref={listRef} onWheel={handleWheel}>
+      <ul
+        className={clsx(ui.list, styles.list)}
+        ref={listRef}
+        onWheel={handleWheel}
+      >
         <FoldersListItem
           activeFolder={activeFolder}
           onFolderClick={() => onFolderClick("ACTIVE")}

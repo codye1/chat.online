@@ -41,72 +41,74 @@ const EditMessage = ({
   };
 
   return (
-    <div className={styles.inputContainer}>
-      <InputHeader
-        icon={Pencil}
-        label="Editing message"
-        description={messageToEdit.text}
-        onCancel={onCancelEdit}
-      />
-      <div className={styles.field}>
-        <Textarea
-          trackValue={{
-            value: editingValue,
-            onChange: handleEditingValue,
-          }}
-          onKeyDown={handleEnterKey}
-          placeholder="Edit your message"
-          name="editedMessage"
-          className={styles.textarea}
+    <div className={clsx(ui.buttons, styles.inputContainer)}>
+      <div className={clsx(ui.grow, styles.box)}>
+        <InputHeader
+          icon={Pencil}
+          label="Editing message"
+          description={messageToEdit.text}
+          onCancel={onCancelEdit}
         />
-
-        <span
-          className={styles.attach}
-          onMouseEnter={() => {
-            clearTimeout(timeoutId);
-            setShowPopover(true);
-          }}
-          onMouseLeave={() => {
-            timeoutId = window.setTimeout(() => setShowPopover(false), 200);
-          }}
-        >
-          <IconButton
-            ref={editMediaButtonRef}
-            icon={messageToEdit.mediaToEdit ? ImageUp : Paperclip}
-            label={
-              messageToEdit.mediaToEdit
-                ? "Replace media"
-                : "Attach photo or video"
-            }
-            onClick={() => setShowPopover(true)}
+        <div className={styles.field}>
+          <Textarea
+            trackValue={{
+              value: editingValue,
+              onChange: handleEditingValue,
+            }}
+            onKeyDown={handleEnterKey}
+            placeholder="Edit your message"
+            name="editedMessage"
+            className={styles.textarea}
           />
-          <Popover
-            anchorRef={editMediaButtonRef}
-            isOpen={showPopover}
-            onClose={() => setShowPopover(false)}
-            placement="top"
+
+          <span
+            className={styles.attach}
+            onMouseEnter={() => {
+              clearTimeout(timeoutId);
+              setShowPopover(true);
+            }}
+            onMouseLeave={() => {
+              timeoutId = window.setTimeout(() => setShowPopover(false), 200);
+            }}
           >
-            <MenuContent>
-              <MenuItem label="Photo or video" icon={Image}>
-                <InputFile
-                  allow={["image", "video"]}
-                  multiple
-                  onLoaded={(files) => {
-                    dispatch(
-                      openModal({
-                        type: "preUploadMediaPreview",
-                        files,
-                        initialCaption: editingValue,
-                      }),
-                    );
-                    setShowPopover(false);
-                    setEditingValue("");
-                  }}
-                />
-              </MenuItem>
-            </MenuContent>
-          </Popover>
-        </span>
+            <IconButton
+              ref={editMediaButtonRef}
+              icon={messageToEdit.mediaToEdit ? ImageUp : Paperclip}
+              label={
+                messageToEdit.mediaToEdit
+                  ? "Replace media"
+                  : "Attach photo or video"
+              }
+              onClick={() => setShowPopover(true)}
+            />
+            <Popover
+              anchorRef={editMediaButtonRef}
+              isOpen={showPopover}
+              onClose={() => setShowPopover(false)}
+              placement="top"
+            >
+              <MenuContent>
+                <MenuItem label="Photo or video" icon={Image}>
+                  <InputFile
+                    allow={["image", "video"]}
+                    multiple
+                    onLoaded={(files) => {
+                      dispatch(
+                        openModal({
+                          type: "preUploadMediaPreview",
+                          files,
+                          initialCaption: editingValue,
+                        }),
+                      );
+                      setShowPopover(false);
+                      setEditingValue("");
+                    }}
+                  />
+                </MenuItem>
+              </MenuContent>
+            </Popover>
+          </span>
+        </div>
       </div>
       <IconButton
         icon={Check}

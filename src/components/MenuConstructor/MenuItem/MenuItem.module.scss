@@ -29,8 +29,6 @@
 // Beside its item. The script picks the side and moves it up to fit the screen.
 .sub {
   position: absolute;
-  top: 0;
-  color: var(--ink);
 }
 
 // The submenu opens in the menu itself. It goes above its item because the
@@ -46,19 +44,19 @@
 
     & > .sub {
       position: static;
-    }
 
-    & > .sub > * {
-      @include wash(var(--wash-soft));
+      > * {
+        @include wash(var(--wash-soft));
 
-      max-width: none;
-      max-height: none;
-      margin-bottom: var(--space-1);
-      box-shadow: none;
-    }
+        max-width: none;
+        max-height: none;
+        margin-bottom: var(--space-1);
+        box-shadow: none;
+      }
 
-    & > .sub button:hover {
-      background: var(--page-3);
+      button:hover {
+        background: var(--page-3);
+      }
     }
   }
 }

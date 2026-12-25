@@ -15,8 +15,8 @@ const Auth = () => {
 
   return (
     <main className={styles.auth}>
-      <div className={styles.card}>
-        <header className={clsx(ui.row, styles.header)}>
+      <div className={clsx(ui.stack, styles.card)}>
+        <header className={ui.row}>
           <img src="/favicon.svg" alt="" width={56} height={56} />
           <h1>chat.online</h1>
           <IconButton
@@ -26,11 +26,11 @@ const Auth = () => {
             onClick={toggleTheme}
           />
         </header>
-        <div className={styles.modes}>
+        <div className={clsx(ui.buttons, styles.modes)}>
           <button
             type="button"
             aria-pressed={haveAccount}
-            className={clsx(styles.mode, haveAccount && styles.active)}
+            className={clsx(ui.grow, styles.mode, haveAccount && styles.active)}
             onClick={() => setHaveAccount(true)}
           >
             Log in
@@ -38,7 +38,11 @@ const Auth = () => {
           <button
             type="button"
             aria-pressed={!haveAccount}
-            className={clsx(styles.mode, !haveAccount && styles.active)}
+            className={clsx(
+              ui.grow,
+              styles.mode,
+              !haveAccount && styles.active,
+            )}
             onClick={() => setHaveAccount(false)}
           >
             New account

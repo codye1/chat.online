@@ -4,7 +4,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--gap-tight);
-  padding-bottom: var(--space-half);
 
   @include below("tablet") {
     row-gap: var(--space-3);
@@ -13,18 +12,17 @@
 
 .groupReactions {
   @include row(var(--gap-tight));
-  @include wash(var(--wash), var(--bubble-ink));
+  @include wash(var(--wash));
   @include steady-digits;
 
   height: var(--size-chip);
   padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
-  color: var(--bubble-ink);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
 
   &:hover {
-    @include wash(var(--wash-strong), var(--bubble-ink));
+    @include wash(var(--wash-strong));
   }
 
   // The chip stays small; the area that takes a touch fills half of each gap.

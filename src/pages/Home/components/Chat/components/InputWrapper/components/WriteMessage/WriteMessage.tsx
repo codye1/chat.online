@@ -29,71 +29,73 @@ const WriteMessage = () => {
   const clipButtonRef = useRef<HTMLButtonElement>(null);
   const [showPopover, setShowPopover] = useState(false);
   return (
-    <div className={styles.inputContainer}>
-      {replyMessage && (
-        <InputHeader
-          icon={Reply}
-          label={`Reply to ${getDisplayName(replyMessage.sender)}`}
-          description={replyMessage.text}
-          onCancel={() => {
-            dispatch(setReplyMessage(null));
-          }}
-        />
-      )}
-      <div className={styles.field}>
-        <Textarea
-          trackValue={{
-            value: message,
-            onChange: handleWriteMessage,
-          }}
-          onKeyDown={handleEnterKey}
-          placeholder="Write a message"
-          name="message"
-          className={styles.textarea}
-        />
-        <span
-          className={styles.attach}
-          onMouseEnter={() => {
-            clearTimeout(timeoutId);
-            setShowPopover(true);
-          }}
-          onMouseLeave={() => {
-            timeoutId = window.setTimeout(() => setShowPopover(false), 200);
-          }}
-        >
-          <IconButton
-            ref={clipButtonRef}
-            icon={Paperclip}
-            label={"Attach photo or video"}
-            onClick={() => setShowPopover(true)}
+    <div className={clsx(ui.buttons, styles.inputContainer)}>
+      <div className={clsx(ui.grow, styles.box)}>
+        {replyMessage && (
+          <InputHeader
+            icon={Reply}
+            label={`Reply to ${getDisplayName(replyMessage.sender)}`}
+            description={replyMessage.text}
+            onCancel={() => {
+              dispatch(setReplyMessage(null));
+            }}
           />
-          <Popover
-            anchorRef={clipButtonRef}
-            isOpen={showPopover}
-            onClose={() => setShowPopover(false)}
-            placement="top"
+        )}
+        <div className={styles.field}>
+          <Textarea
+            trackValue={{
+              value: message,
+              onChange: handleWriteMessage,
+            }}
+            onKeyDown={handleEnterKey}
+            placeholder="Write a message"
+            name="message"
+            className={styles.textarea}
+          />
+          <span
+            className={styles.attach}
+            onMouseEnter={() => {
+              clearTimeout(timeoutId);
+              setShowPopover(true);
+            }}
+            onMouseLeave={() => {
+              timeoutId = window.setTimeout(() => setShowPopover(false), 200);
+            }}
           >
-            <MenuContent>
-              <MenuItem label="Photo or video" icon={Image}>
-                <InputFile
-                  allow={["image", "video"]}
-                  multiple
-                  onLoaded={(files) => {
-                    dispatch(
-                      openModal({
-                        type: "preUploadMediaPreview",
-                        files,
-                        initialCaption: message,
-                      }),
-                    );
-                    setShowPopover(false);
-                    setMessage("");
-                  }}
-                />
-              </MenuItem>
-            </MenuContent>
-          </Popover>
-        </span>
+            <IconButton
+              ref={clipButtonRef}
+              icon={Paperclip}
+              label={"Attach photo or video"}
+              onClick={() => setShowPopover(true)}
+            />
+            <Popover
+              anchorRef={clipButtonRef}
+              isOpen={showPopover}
+              onClose={() => setShowPopover(false)}
+              placement="top"
+            >
+              <MenuContent>
+                <MenuItem label="Photo or video" icon={Image}>
+                  <InputFile
+                    allow={["image", "video"]}
+                    multiple
+                    onLoaded={(files) => {
+                      dispatch(
+                        openModal({
+                          type: "preUploadMediaPreview",
+                          files,
+                          initialCaption: message,
+                        }),
+                      );
+                      setShowPopover(false);
+                      setMessage("");
+                    }}
+                  />
+                </MenuItem>
+              </MenuContent>
+            </Popover>
+          </span>
+        </div>
       </div>
       <IconButton
         icon={SendHorizontal}

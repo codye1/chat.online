@@ -52,7 +52,7 @@ const ScrollToBottom = ({
       aria-label="Go to latest message"
       tabIndex={isScrollToBottomVisible ? 0 : -1}
       className={clsx(ui.floating, ui.center, styles.scrollToBottom, {
-        [styles.show]: isScrollToBottomVisible,
+        [styles.hidden]: !isScrollToBottomVisible,
       })}
     >
       {unreadCount > 0 && (

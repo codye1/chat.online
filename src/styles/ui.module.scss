@@ -41,8 +41,10 @@
   /// A column of ListItems that scrolls.
   .list {
     @include column;
-    @include scroll-area;
 
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     padding: 0 var(--inset-list) var(--inset-list);
 
     > li {
@@ -63,8 +65,10 @@
     @include truncate;
   }
 
+  /// Secondary text: hints, statuses.
   .caption {
-    @include caption;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
   }
 
   /// Text in place of a list, in line with the rows it would have.

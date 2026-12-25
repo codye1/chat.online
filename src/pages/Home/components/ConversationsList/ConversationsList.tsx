@@ -81,12 +81,12 @@ const ConversationsList = () => {
             <h2>Archived chats</h2>
           </div>
         ) : (
-          <div className={styles.searchWrapper}>
+          <div className={clsx(ui.bar, styles.searchWrapper)}>
             <Search size={20} className={styles.searchIcon} aria-hidden />
             <Input
               label="Search chats and people"
               hideLabel
-              className={styles.searchInput}
+              className={clsx(ui.grow, styles.searchInput)}
               placeholder="Search"
               type="text"
               name="search"

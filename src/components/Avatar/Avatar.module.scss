@@ -1,7 +1,6 @@
 @use "@styles" as *;
 
 .avatar {
-  @include center;
   @include square(var(--size));
 
   position: relative;
@@ -11,7 +10,6 @@
   color: var(--on-fill);
   font-size: calc(var(--size) * 0.38);
   font-weight: var(--weight-medium);
-  line-height: var(--leading-none);
 }
 
 .plain {
@@ -33,7 +31,6 @@
 }
 
 .badge {
-  @include center;
   @include square(var(--size-counter));
 
   position: absolute;
@@ -41,5 +38,4 @@
   bottom: calc(-1 * var(--space-1));
   border-radius: var(--radius-sm);
   background: var(--selected-color, var(--pen));
-  color: var(--on-fill);
 }

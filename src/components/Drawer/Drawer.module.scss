@@ -10,7 +10,6 @@
   width: min(var(--width-drawer), 86vw);
   height: 100%;
   background: var(--page);
-  color: var(--ink);
   overflow: hidden auto;
   animation: slide var(--time-base) var(--ease-slide);
 }

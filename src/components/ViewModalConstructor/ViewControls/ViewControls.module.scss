@@ -6,7 +6,6 @@ $edge: var(--space-3);
 .controls {
   @include row(var(--gap-tight));
 
-  min-height: var(--size-bar);
   padding: $edge $edge var(--space-2);
 }
 

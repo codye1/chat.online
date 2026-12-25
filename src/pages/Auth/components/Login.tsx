@@ -3,6 +3,7 @@ import Button from "@components/Button/Button";
 import ErrorsList from "@components/ErrorsList/ErrorsList";
 import Input from "@components/Input/Input";
 import { startTransition, useActionState, type FormEvent } from "react";
+import ui from "@styles/ui.module.scss";
 import GoogleButton from "./GoogleButton";
 
 const Login = () => {
@@ -17,7 +18,7 @@ const Login = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={ui.stack} onSubmit={handleSubmit}>
       <Input
         label="Email"
         type="email"

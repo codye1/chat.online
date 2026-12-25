@@ -40,7 +40,7 @@ const Chat = () => {
 
   if (!conversationId && !recipientId) {
     return (
-      <div className={clsx(ui.center, styles.noConversation)}>
+      <div className={clsx(ui.center, styles.chat, styles.noConversation)}>
         <p className={ui.note}>Select a chat to start messaging</p>
       </div>
     );
@@ -48,7 +48,7 @@ const Chat = () => {
 
   if (isLoading) {
     return (
-      <div className={clsx(ui.center, styles.noConversation)}>
+      <div className={clsx(ui.center, styles.chat, styles.noConversation)}>
         <Spinner size={32} />
       </div>
     );
@@ -56,7 +56,7 @@ const Chat = () => {
 
   if (error || !data) {
     return (
-      <div className={clsx(ui.center, styles.noConversation)}>
+      <div className={clsx(ui.center, styles.chat, styles.noConversation)}>
         <p className={ui.note}>
           This chat did not load. Check your connection, then open it from the
           list again.

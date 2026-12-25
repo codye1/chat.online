@@ -73,7 +73,7 @@ const Message = ({
       >
         {dayLabel && <p className={clsx(ui.note, styles.day)}>{dayLabel}</p>}
         <div
-          className={clsx(styles.row, {
+          className={clsx(ui.buttons, styles.row, {
             [styles.sentByCurrentUser]: isSentByCurrentUser,
           })}
         >

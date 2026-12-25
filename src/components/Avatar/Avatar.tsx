@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import ui from "@styles/ui.module.scss";
 import styles from "./Avatar.module.scss";
 import clsx from "clsx";
 import { Check, User, type LucideIcon } from "lucide-react";
@@ -40,7 +41,7 @@ const Avatar = ({
 
   return (
     <div
-      className={clsx(styles.avatar, className, {
+      className={clsx(ui.center, styles.avatar, className, {
         [styles.selected]: selected,
         [styles.plain]: Icon,
       })}
@@ -62,7 +63,7 @@ const Avatar = ({
         <User size={size * 0.5} aria-hidden />
       )}
       {selected && (
-        <span className={styles.badge}>
+        <span className={clsx(ui.center, styles.badge)}>
           <Check size={14} strokeWidth={3} aria-label="Selected" />
         </span>
       )}

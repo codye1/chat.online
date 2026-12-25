@@ -83,7 +83,7 @@ const PreviewItemBase = ({
       <Avatar avatarUrl={avatarUrl} name={title} icon={avatarIcon} />
       <ListItemInfo title={title} subtitle={description} />
       {meta && (
-        <div className={styles.meta}>
+        <div className={clsx(ui.caption, styles.meta)}>
           <time>
             {isMuted && <BellOff size={13} aria-label="Muted" />}
             {formatPreviewTime(meta.lastMessageTime)}

@@ -69,7 +69,9 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
         />
         <div>
           <h2>{conversation.title}</h2>
-          <p>{conversation.participantsCount} participants</p>
+          <p className={ui.caption}>
+            {conversation.participantsCount} participants
+          </p>
         </div>
         <div className={ui.buttons}>
           <ViewHeaderButton
@@ -106,7 +108,7 @@ const GroupInfo = ({ initialConversation }: IGroupInfo) => {
       <ViewBody className={styles.body}>
         <section>
           <span className={clsx(ui.row, styles.participantsHeader)}>
-            <h3>Participants</h3>
+            <h3 className={ui.grow}>Participants</h3>
 
             <Button
               variant="quiet"

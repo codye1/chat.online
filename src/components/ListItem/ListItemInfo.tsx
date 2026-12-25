@@ -1,3 +1,5 @@
+import clsx from "clsx";
+import ui from "@styles/ui.module.scss";
 import styles from "./ListItem.module.scss";
 
 interface IListItemInfo {
@@ -7,9 +9,9 @@ interface IListItemInfo {
 
 const ListItemInfo = ({ title, subtitle }: IListItemInfo) => {
   return (
-    <div className={styles.info}>
-      <h3>{title}</h3>
-      <p>{subtitle}</p>
+    <div className={clsx(ui.grow, styles.info)}>
+      <h3 className={ui.truncate}>{title}</h3>
+      <p className={ui.truncate}>{subtitle}</p>
     </div>
   );
 };

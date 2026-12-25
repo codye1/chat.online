@@ -79,7 +79,7 @@ const Modal = ({
   return createPortal(
     <div
       ref={modalRef}
-      className={clsx(ui.scrim, styles.modal)}
+      className={clsx(ui.scrim, ui.center, styles.modal)}
       role="dialog"
       aria-modal="true"
       aria-label={title}

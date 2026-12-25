@@ -1,6 +1,5 @@
 .reactorsList {
   // The least height keeps the dialog steady while the tabs load.
-
   min-height: min(var(--height-reactors-min), 50vh);
   max-height: min(var(--height-reactors-max), 60vh);
   // The rows add their own padding, so their content lines up with the panel.
@@ -9,6 +8,5 @@
 }
 
 .reactionContent {
-  margin-left: auto;
   font-size: var(--text-emoji);
 }

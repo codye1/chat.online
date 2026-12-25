@@ -4,16 +4,9 @@
   @include column(var(--gap-tight));
 
   color: var(--danger);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-normal);
 
-  & li {
+  li {
     display: flex;
     gap: var(--gap-inline);
   }
-}
-
-// Centres the icon on the first line of its text.
-.errorIcon {
-  margin-top: var(--stroke);
 }

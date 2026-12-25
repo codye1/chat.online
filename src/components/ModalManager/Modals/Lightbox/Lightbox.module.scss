@@ -1,20 +1,16 @@
 @use "@styles" as *;
 
-.header {
+.close {
+  @include square(var(--size-control-lg));
+
   position: fixed;
   top: var(--space-3);
   right: var(--space-3);
-  z-index: var(--z-raised);
+  background: var(--glass);
+  color: var(--on-glass);
 
-  & button {
-    @include square(var(--size-control-lg));
-
-    background: var(--glass);
-    color: var(--on-glass);
-
-    &:hover {
-      background: var(--glass-hover);
-    }
+  &:hover {
+    background: var(--glass-hover);
   }
 }
 

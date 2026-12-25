@@ -6,16 +6,10 @@
 
   span {
     @include steady-digits;
-
-    color: var(--ink-soft);
-    font-size: var(--text-xs);
   }
 }
 
 .value {
-  @include truncate;
-
-  flex: 1;
   color: var(--ink-soft);
   font-weight: var(--weight-normal);
   text-align: right;

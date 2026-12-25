@@ -12,8 +12,6 @@
   p {
     @include column;
     @include steady-digits;
-
-    line-height: var(--leading-tight);
   }
 
   // Above the message field and its padding, so typing stays possible.

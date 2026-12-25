@@ -1,17 +1,9 @@
 @use "@styles" as *;
 
 .container {
-  // Keeps a readable column in the middle of a wide window. Percents resolve
-  // where it is used: here and in ScrollToBottom.
-  --inset-column: max(var(--inset-screen), 50% - var(--width-chat) / 2);
-
   position: relative;
   flex: 1;
   min-height: 0;
-
-  @include below("tablet") {
-    --inset-column: var(--space-3);
-  }
 }
 
 .messages {
@@ -20,33 +12,31 @@
 
 .overlay {
   @include cover;
-  @include column;
+  @include column(var(--space-2));
 
   z-index: var(--z-chat-cover);
   justify-content: flex-end;
-  padding: 0 var(--inset-column) var(--space-2);
+  padding: 0 var(--inset-column) var(--space-3);
   background: var(--wall);
   overflow: hidden;
 }
 
 .error {
-  align-items: center;
   margin: auto;
 }
 
-.empty {
+.empty,
+.pageError {
   @include cover;
 
+  width: fit-content;
   height: fit-content;
   margin: auto;
 }
 
 // The messages already loaded stay readable below it.
 .pageError {
-  position: absolute;
   top: var(--space-2);
-  left: 50%;
+  bottom: auto;
   z-index: var(--z-chat-notice);
-  white-space: nowrap;
-  transform: translateX(-50%);
 }
