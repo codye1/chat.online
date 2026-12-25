@@ -78,7 +78,7 @@ const EditProfileModal = ({ canGoBack }: IEditProfileModal) => {
           >
             <CircleUser size={22} aria-hidden />
             Name
-            <span className={clsx(ui.grow, ui.truncate, styles.value)}>
+            <span className={clsx(ui.grow, ui.truncate, ui.soft, styles.value)}>
               {getDisplayName(user)}
             </span>
             <ChevronRight size={18} aria-hidden />
@@ -91,7 +91,7 @@ const EditProfileModal = ({ canGoBack }: IEditProfileModal) => {
           >
             <AtSign size={22} aria-hidden />
             Nickname
-            <span className={clsx(ui.grow, ui.truncate, styles.value)}>
+            <span className={clsx(ui.grow, ui.truncate, ui.soft, styles.value)}>
               @{user.nickname}
             </span>
             <ChevronRight size={18} aria-hidden />

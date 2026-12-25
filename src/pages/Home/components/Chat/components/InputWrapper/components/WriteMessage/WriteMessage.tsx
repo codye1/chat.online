@@ -53,7 +53,7 @@ const WriteMessage = () => {
             className={styles.textarea}
           />
           <span
-            className={styles.attach}
+            className={ui.soft}
             onMouseEnter={() => {
               clearTimeout(timeoutId);
               setShowPopover(true);

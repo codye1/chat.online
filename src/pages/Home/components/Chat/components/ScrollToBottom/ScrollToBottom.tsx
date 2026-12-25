@@ -51,7 +51,7 @@ const ScrollToBottom = ({
       onClick={onClick}
       aria-label="Go to latest message"
       tabIndex={isScrollToBottomVisible ? 0 : -1}
-      className={clsx(ui.floating, ui.center, styles.scrollToBottom, {
+      className={clsx(ui.floating, ui.center, ui.soft, styles.scrollToBottom, {
         [styles.hidden]: !isScrollToBottomVisible,
       })}
     >

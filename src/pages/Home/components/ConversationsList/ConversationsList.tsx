@@ -82,7 +82,11 @@ const ConversationsList = () => {
           </div>
         ) : (
           <div className={clsx(ui.bar, styles.searchWrapper)}>
-            <Search size={20} className={styles.searchIcon} aria-hidden />
+            <Search
+              size={20}
+              className={clsx(ui.soft, styles.searchIcon)}
+              aria-hidden
+            />
             <Input
               label="Search chats and people"
               hideLabel

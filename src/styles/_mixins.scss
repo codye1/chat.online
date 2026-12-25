@@ -54,7 +54,8 @@
 
 /// Keeps the focus ring inside elements that fill or touch their container.
 @mixin focus-inside {
-  &:focus-visible {
+  &:focus-visible,
+  &:has(> input:focus-visible) {
     outline-offset: var(--focus-inset);
   }
 }

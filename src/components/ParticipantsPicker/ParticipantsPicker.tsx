@@ -36,7 +36,7 @@ const ParticipantsPicker = ({
   const isPending = isFetching || searchValue !== debouncedSearchValue;
 
   return (
-    <div className={styles.participantsPicker}>
+    <>
       <InputWithLabel
         label="People"
         name="participants"
@@ -113,7 +113,7 @@ const ParticipantsPicker = ({
           </ListItem>
         )}
       </ul>
-    </div>
+    </>
   );
 };
 

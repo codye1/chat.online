@@ -8,7 +8,6 @@
   bottom: var(--space-2);
   z-index: var(--z-chat-button);
   border-radius: var(--radius-lg);
-  color: var(--ink-soft);
   transition:
     opacity var(--time-base) var(--ease),
     transform var(--time-base) var(--ease);

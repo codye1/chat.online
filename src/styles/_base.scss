@@ -65,7 +65,9 @@
     scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent;
   }
 
-  :focus-visible {
+  // A file input is invisible, so the element around it shows the focus.
+  :focus-visible,
+  :has(> input[type="file"]:focus-visible) {
     // On an accent surface set --focus, or the ring cannot be seen.
     outline: var(--stroke-thick) solid var(--focus, var(--link));
     outline-offset: var(--focus-outset);

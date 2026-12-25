@@ -22,7 +22,7 @@ const InputHeader = ({
     <div className={clsx(ui.row, styles.header)}>
       {/*TODO: On click scroll to selected message */}
       <Icon size={20} aria-hidden />
-      <div className={clsx(ui.quote, ui.grow)}>
+      <div className={clsx(ui.quote, ui.grow, styles.preview)}>
         <strong>{label}</strong>
         <span>{description}</span>
       </div>

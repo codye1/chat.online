@@ -1,9 +1,3 @@
-@use "@styles" as *;
-
-.participantsPicker {
-  @include column(var(--space-3));
-}
-
 .selectedUsers {
   display: flex;
   flex-wrap: wrap;

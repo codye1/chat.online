@@ -1,10 +1,4 @@
 .popover {
   position: fixed;
   z-index: var(--z-popover);
-
-  // A file input is invisible, so the button around it shows the focus.
-  & button:has(input:focus-visible) {
-    outline: var(--stroke-thick) solid var(--link);
-    outline-offset: var(--focus-inset);
-  }
 }

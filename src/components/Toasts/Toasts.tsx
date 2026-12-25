@@ -46,7 +46,7 @@ const Toasts = () => {
                 );
                 dispatch(removeToast({ id: toast.id }));
               }}
-              className={clsx(ui.floating, styles.toast)}
+              className={clsx(ui.floating, ui.notice, ui.fade)}
             >
               <Avatar
                 avatarUrl={null}
@@ -69,7 +69,12 @@ const Toasts = () => {
             onClick={() => {
               dispatch(removeToast({ id: toast.id }));
             }}
-            className={clsx(ui.floating, styles.toast, styles[toast.type])}
+            className={clsx(
+              ui.floating,
+              ui.notice,
+              ui.fade,
+              styles[toast.type],
+            )}
           >
             <Icon size={22} aria-hidden />
             <div className={ui.grow}>{toast.message}</div>

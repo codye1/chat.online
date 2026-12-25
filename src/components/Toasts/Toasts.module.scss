@@ -10,22 +10,10 @@
   width: min(var(--width-toast), calc(100vw - 2 * var(--inset-screen)));
 }
 
-.toast {
-  font-size: var(--text-sm);
-  animation: drop var(--time-base) var(--ease);
-}
-
 .error > svg {
   color: var(--danger);
 }
 
 .success > svg {
   color: var(--online);
-}
-
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: translateY(calc(-1 * var(--shift)));
-  }
 }

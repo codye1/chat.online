@@ -8,10 +8,6 @@
 .caption {
   padding: var(--space-1) var(--space-1) var(--space-1) var(--inset-control-x);
 
-  > button {
-    color: var(--ink-soft);
-  }
-
   // A long caption scrolls, so the button below stays in view.
   textarea {
     max-height: var(--height-caption);

@@ -62,7 +62,7 @@ const EditMessage = ({
           />
 
           <span
-            className={styles.attach}
+            className={ui.soft}
             onMouseEnter={() => {
               clearTimeout(timeoutId);
               setShowPopover(true);

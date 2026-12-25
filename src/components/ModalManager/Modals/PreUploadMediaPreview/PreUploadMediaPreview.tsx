@@ -124,6 +124,7 @@ const PreUploadMediaPreview = ({
             ref={optionsAnchorRef}
             icon={EllipsisVertical}
             label="Options"
+            className={ui.soft}
             onClick={() => setShowOptions((prev) => !prev)}
           />
           <Popover

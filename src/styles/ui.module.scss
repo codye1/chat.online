@@ -165,6 +165,11 @@
     background: var(--scrim);
   }
 
+  /// Icons and text that matter less. After .floating, which sets a colour too.
+  .soft {
+    color: var(--ink-soft);
+  }
+
   // ---------- controls ----------
 
   /// A full-width line of a dialog or the drawer: an icon and text.

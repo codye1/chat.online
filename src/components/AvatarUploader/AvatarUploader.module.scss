@@ -1,8 +1,0 @@
-.uploader {
-  overflow: hidden;
-
-  &:focus-within {
-    outline: var(--stroke-thick) solid var(--link);
-    outline-offset: var(--focus-outset);
-  }
-}

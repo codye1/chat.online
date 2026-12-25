@@ -39,10 +39,6 @@
   line-height: var(--leading-field);
 }
 
-.attach {
-  color: var(--ink-soft);
-}
-
 .send {
   @include square(var(--size-control-lg));
 
