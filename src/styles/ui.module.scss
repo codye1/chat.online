@@ -271,6 +271,7 @@
     overflow: hidden;
 
     > * {
+      position: relative;
       aspect-ratio: 1;
 
       &:last-child:nth-child(odd) {

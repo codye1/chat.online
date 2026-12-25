@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import Media from "@components/Media/Media";
 import type { MessageMedia } from "@utils/types";
 import ui from "@styles/ui.module.scss";
 import styles from "./MediaContainer.module.scss";
@@ -34,13 +35,7 @@ const MediaContainer = ({
           }}
           data-media-id={media.id}
         >
-          {media.type === "image" ? (
-            <img src={media.src} alt={media.filename} />
-          ) : (
-            <video loop autoPlay muted playsInline>
-              <source src={media.src} type="video/mp4" />
-            </video>
-          )}
+          <Media media={media} />
         </div>
       ))}
     </div>
